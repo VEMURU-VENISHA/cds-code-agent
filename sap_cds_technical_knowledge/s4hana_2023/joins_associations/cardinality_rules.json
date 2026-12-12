@@ -1,0 +1,4 @@
+[
+  {"cardinality": "[0..1]", "role": "TO_ONE", "safe_for_cube_dimension": true, "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false},
+  {"cardinality": "[0..*]", "role": "TO_MANY", "safe_for_cube_dimension": false, "risk": "Measure multiplication if projected on additive fact grain.", "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false}
+]

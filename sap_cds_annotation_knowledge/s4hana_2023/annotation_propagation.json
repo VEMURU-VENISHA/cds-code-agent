@@ -1,0 +1,3 @@
+[
+  {"annotation": "@Metadata.ignorePropagatedAnnotations: true", "behavior": "Switches off inheritance of element/header annotations from underlying sources; mandatory or standard in View Entities so lower-level changes do not disrupt consumers. Semantic currency/unit/aggregation annotations must be explicitly restated."}
+]

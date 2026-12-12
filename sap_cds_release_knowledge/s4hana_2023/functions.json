@@ -1,0 +1,40 @@
+[
+  {
+    "id": "fn_currency_conversion",
+    "feature_name": "CURRENCY_CONVERSION",
+    "feature_type": "FUNCTION",
+    "category": "Currency",
+    "syntax": "CURRENCY_CONVERSION( amount => ..., source_currency => ..., target_currency => ..., exchange_rate_date => ..., exchange_rate_type => 'M', client => $session.client, round => 'X', error_handling => 'SET_TO_NULL' )",
+    "release_compatibility": {"2023": {"status": "SUPPORTED"}, "2025": {"status": "SUPPORTED"}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED"}
+  },
+  {
+    "id": "fn_unit_conversion",
+    "feature_name": "UNIT_CONVERSION",
+    "feature_type": "FUNCTION",
+    "category": "Quantity",
+    "syntax": "UNIT_CONVERSION( quantity => ..., source_unit => ..., target_unit => ..., client => $session.client, error_handling => 'FAIL_ON_ERROR' )",
+    "release_compatibility": {"2023": {"status": "SUPPORTED"}, "2025": {"status": "SUPPORTED"}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED"}
+  },
+  {
+    "id": "fn_get_numeric_value",
+    "feature_name": "GET_NUMERIC_VALUE",
+    "feature_type": "FUNCTION",
+    "category": "Currency/Quantity",
+    "syntax": "get_numeric_value( amount_or_quantity_field )",
+    "introduced_in": "7.56 (Kernel 7.83)",
+    "applicable_entity_types": ["VIEW_ENTITY"],
+    "release_compatibility": {"2023": {"status": "SUPPORTED"}, "2025": {"status": "SUPPORTED"}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED"}
+  },
+  {
+    "id": "fn_curr_to_decfloat_amount",
+    "feature_name": "CURR_TO_DECFLOAT_AMOUNT",
+    "feature_type": "FUNCTION",
+    "category": "Currency",
+    "syntax": "curr_to_decfloat_amount( curr_field )",
+    "release_compatibility": {"2023": {"status": "SUPPORTED"}, "2025": {"status": "SUPPORTED"}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED"}
+  }
+]

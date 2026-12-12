@@ -1,0 +1,11 @@
+[
+  {"evidence_id": "ev_help_vdm_analytics", "source_id": "src_abap_758", "section": "ABAP CDS Analytical & VDM Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_objectmodel", "source_id": "src_abap_758", "section": "ObjectModel Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_semantics", "source_id": "src_abap_758", "section": "Semantics Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_consumption", "source_id": "src_abap_758", "section": "Consumption Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_s4_2025", "source_id": "src_s4_2025", "section": "SAP S/4HANA 2025 ABAP CDS", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_ui_search", "source_id": "src_abap_758", "section": "UI and Search Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_env_client", "source_id": "src_abap_758", "section": "Environment and ClientHandling Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_odata_hierarchy", "source_id": "src_abap_758", "section": "OData and Hierarchy Annotations", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_help_dataaging_es_api", "source_id": "src_abap_758", "section": "DataAging, EnterpriseSearch, and API Annotations", "verified": true, "retrieved_date": "2026-12-10"}
+]

@@ -1,0 +1,9 @@
+{
+  "releases": ["2023", "2025"],
+  "layers": ["BASIC", "CUBE", "CONSUMPTION", "ANALYTICAL_PROJECTION", "DIMENSION", "TEXT"],
+  "templates": {
+    "2023": ["basic_view_entity.json", "cube_view_entity.json", "consumption_query.json", "analytical_projection.json", "dimension_view.json", "text_view.json"],
+    "2025": ["basic_view_entity.json", "cube_view_entity.json", "consumption_query.json", "analytical_projection.json", "dimension_view.json", "text_view.json"]
+  },
+  "registries": ["functions/functions.json", "data_types/data_types.json", "casting/casting_matrix.json", "parameters/parameters.json", "expressions/arithmetic_rules.json", "expressions/case_rules.json", "expressions/typed_literals.json", "system_fields/session_fields.json", "currency_quantity/currency_rules.json", "currency_quantity/quantity_rules.json", "calculated_units/calculated_unit_rules.json", "aggregation/sql_aggregation.json", "aggregation/analytical_aggregation.json", "aggregation/exception_aggregation.json", "analytical_formulas/projection_formulas.json", "analytical_formulas/restricted_measures.json", "analytical_formulas/calculated_measures.json", "kpi_patterns/kpi_patterns.json", "joins_associations/join_rules.json", "joins_associations/association_rules.json", "joins_associations/cardinality_rules.json", "validation_rules/activation_errors.json"]
+}

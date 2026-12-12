@@ -1,0 +1,7 @@
+[
+  {
+    "source_url": "https://me.sap.com/",
+    "reason": "Requires authenticated SAP S-user / SAP for Me login; skipped without bypassing access controls.",
+    "impact": "SAP Notes supplementary evidence marked inaccessible; public SAP Help Portal extraction continues independently."
+  }
+]

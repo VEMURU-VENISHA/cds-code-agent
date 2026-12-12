@@ -1,0 +1,16 @@
+[
+  {
+    "source_type": "abap.cuky",
+    "target_type": "abap.cuky(5)",
+    "supported": true,
+    "syntax": "cast( 'USD' as abap.cuky )",
+    "release_compatibility": {"2023": "SUPPORTED", "2025": "SUPPORTED"}
+  },
+  {
+    "source_type": "abap.decfloat34",
+    "target_type": "abap.curr(16,2)",
+    "supported": false,
+    "workaround": "Two-step cast via abap.dec(16,2): cast( cast( x as abap.dec(16,2) ) as abap.curr(16,2) )",
+    "release_compatibility": {"2023": "CONDITIONAL", "2025": "CONDITIONAL"}
+  }
+]

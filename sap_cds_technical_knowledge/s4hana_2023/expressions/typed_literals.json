@@ -1,0 +1,5 @@
+[
+  {"literal_id": "lit_int4", "syntax": "abap.int4'0'", "purpose": "Typed integer literal for strict CASE/analytical formula type safety", "source_evidence_ids": ["ev_tech_literals_session"], "documentation_verified": true, "adt_verified": false},
+  {"literal_id": "lit_decfloat34", "syntax": "abap.decfloat34'0'", "purpose": "Typed decimal floating-point literal", "source_evidence_ids": ["ev_tech_literals_session"], "documentation_verified": true, "adt_verified": false},
+  {"literal_id": "lit_char", "syntax": "abap.char'ABC'", "purpose": "Typed character literal", "source_evidence_ids": ["ev_tech_literals_session"], "documentation_verified": true, "adt_verified": false}
+]

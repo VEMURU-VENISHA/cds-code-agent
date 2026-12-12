@@ -1,0 +1,14 @@
+{
+  "required_from_adt_or_user": [
+    "Base view: complete DDL source (retrieved via ADT)",
+    "Fields to select, with output aliases",
+    "View type: basic | composite | cube | dimension | consumption"
+  ],
+  "required_if_used": [
+    "Joins or associations: target source, join condition, cardinality",
+    "Parameters: name, type, where applied, default",
+    "Aggregation: which fields are measures and how they aggregate",
+    "DDL of every other referenced source",
+    "Consumer: ABAP SQL | OData/Fiori | analytical query"
+  ]
+}

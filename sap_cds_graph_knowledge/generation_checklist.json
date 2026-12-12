@@ -1,0 +1,11 @@
+[
+  {"check_id": "CHK_01", "rule": "Every field exists in the supplied source", "deterministic": true},
+  {"check_id": "CHK_02", "rule": "Required annotations for the VT_ node are present", "deterministic": true},
+  {"check_id": "CHK_03", "rule": "sqlViewName <= 16 chars (classic DEFINE VIEW only); view name <= 30", "deterministic": true},
+  {"check_id": "CHK_04", "rule": "Keys first and unique", "deterministic": true},
+  {"check_id": "CHK_05", "rule": "Amounts and quantities have references", "deterministic": true},
+  {"check_id": "CHK_06", "rule": "GROUP BY complete", "deterministic": true},
+  {"check_id": "CHK_07", "rule": "Association ON fields projected; cardinality consistent", "deterministic": true},
+  {"check_id": "CHK_08", "rule": "All parameters declared and passed", "deterministic": true},
+  {"check_id": "CHK_09", "rule": "No view-entity-only syntax in classic DEFINE VIEW (and vice versa)", "deterministic": true}
+]

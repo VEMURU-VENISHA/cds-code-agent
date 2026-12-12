@@ -1,0 +1,19 @@
+{
+  "status": "INTEGRATED_EXTERNAL_UNVERIFIED",
+  "source_file": "sap_cds_graph_knowledge/original/abap_cds_knowledge_graph.yaml",
+  "external_records_inspected": {
+    "view_types": 5,
+    "header_annotations": 15,
+    "element_annotations": 15,
+    "syntax_patterns": 5,
+    "rules": 15,
+    "errors": 14,
+    "edges": 10,
+    "examples": 3,
+    "final_checklist": 9
+  },
+  "graph_nodes_created": 25,
+  "graph_edges_created": 10,
+  "conflicts_detected": 1,
+  "verification_status": "EXTERNAL_UNVERIFIED"
+}

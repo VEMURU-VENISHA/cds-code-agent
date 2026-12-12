@@ -1,0 +1,10 @@
+{
+  "template_id": "tech_basic_view_entity_2023",
+  "entity_type": "DEFINE VIEW ENTITY",
+  "layer": "BASIC",
+  "release": "2023",
+  "code_skeleton": "@VDM.viewType: #BASIC\n@AccessControl.authorizationCheck: #CHECK\ndefine view entity <Name> as select from <Table> { key <KeyField>, <Fields> }",
+  "source_evidence_ids": ["ev_tech_functions"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

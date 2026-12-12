@@ -1,0 +1,10 @@
+[
+  {"external_error": "E_REFINFO", "rule": "R_CURRQUAN", "existing_error_ids": ["ERR_MISSING_CURR_REF", "ERR_MISSING_UNIT_REF"]},
+  {"external_error": "E_CAST", "rule": "R_CALCTYPE", "existing_error_ids": ["ERR_CAST_CUKY_UNSUPPORTED"]},
+  {"external_error": "E_DUPLICATE", "rule": "R_ALIAS", "classification": "NEW_KNOWLEDGE"},
+  {"external_error": "E_GROUPBY", "rule": "R_GROUP", "classification": "NEW_KNOWLEDGE"},
+  {"external_error": "E_PROJFIELD", "rule": "R_ASSOC_ON", "classification": "NEW_KNOWLEDGE"},
+  {"external_error": "E_CARD", "rule": "R_CARD", "classification": "NEW_KNOWLEDGE"},
+  {"external_error": "E_PARAM", "rule": "R_PARAM", "classification": "NEW_KNOWLEDGE"},
+  {"external_error": "E_NODCL", "rule": "A_AUTH", "classification": "NEW_KNOWLEDGE"}
+]

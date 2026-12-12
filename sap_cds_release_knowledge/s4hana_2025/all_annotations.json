@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ann_analytics_datacategory",
+    "feature_name": "@Analytics.dataCategory",
+    "feature_type": "ANNOTATION",
+    "namespace": "@Analytics",
+    "allowed_values": ["#CUBE", "#FACT", "#DIMENSION", "#AGGREGATIONLEVEL"],
+    "release_compatibility": {"2025": {"status": "SUPPORTED", "evidence_ids": ["ev_help_s4hana_2025"]}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  },
+  {
+    "id": "ann_aggregation_default",
+    "feature_name": "@Aggregation.default",
+    "feature_type": "ANNOTATION",
+    "namespace": "@Aggregation",
+    "allowed_values": ["#SUM", "#MIN", "#MAX", "#NOP", "#FORMULA"],
+    "release_compatibility": {"2025": {"status": "SUPPORTED", "evidence_ids": ["ev_help_s4hana_2025"]}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  },
+  {
+    "id": "ann_accesscontrol_authorizationcheck",
+    "feature_name": "@AccessControl.authorizationCheck",
+    "feature_type": "ANNOTATION",
+    "namespace": "@AccessControl",
+    "allowed_values": ["#CHECK", "#NOT_REQUIRED", "#NOT_ALLOWED", "#PRIVILEGED_ONLY"],
+    "release_compatibility": {"2025": {"status": "SUPPORTED", "evidence_ids": ["ev_help_s4hana_2025"]}},
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  }
+]

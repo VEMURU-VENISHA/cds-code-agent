@@ -1,0 +1,3 @@
+[
+  {"annotation": "@AnalyticsDetails.exceptionAggregationSteps", "allowed_behaviors": ["#SUM", "#MIN", "#MAX", "#COUNT", "#COUNT_DISTINCT", "#AVG", "#STD", "#FIRST", "#LAST"], "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false}
+]

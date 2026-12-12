@@ -1,0 +1,6 @@
+[
+  {"evidence_id": "ev_tech_functions", "source_id": "src_abap_758", "section": "ABAP CDS Built-In Functions", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_tech_types_cast", "source_id": "src_abap_758", "section": "ABAP CDS Built-In Data Types & CAST", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_tech_literals_session", "source_id": "src_abap_758", "section": "ABAP CDS Typed Literals & Session Variables", "verified": true, "retrieved_date": "2026-12-10"},
+  {"evidence_id": "ev_tech_s4_2025", "source_id": "src_s4_2025", "section": "SAP S/4HANA 2025 ABAP CDS", "verified": true, "retrieved_date": "2026-12-10"}
+]

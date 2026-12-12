@@ -1,0 +1,4 @@
+[
+  {"session_var": "$session.client", "data_type": "CLNT(3)", "abap_equivalent": "sy-mandt", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"session_var": "$session.system_date", "data_type": "DATS(8)", "abap_equivalent": "sy-datum", "note": "Convert with DATS_TO_DATN() for DATN functions", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

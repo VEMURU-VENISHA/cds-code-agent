@@ -1,0 +1,24 @@
+{
+  "releases": [
+    {
+      "sap_s4hana_version": "SAP S/4HANA 2023",
+      "abap_platform_version": "ABAP Platform 2023",
+      "abap_release": "7.58",
+      "sap_basis_component": "758",
+      "abap_kernel": "7.93",
+      "edition": "On-Premise / Private Cloud",
+      "official_source": "https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/index.htm",
+      "verification_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "sap_s4hana_version": "SAP S/4HANA 2025",
+      "abap_platform_version": "ABAP Platform 2025",
+      "abap_release": "8.16",
+      "sap_basis_component": "816",
+      "abap_kernel": "UNKNOWN",
+      "edition": "On-Premise / Private Cloud",
+      "official_source": "https://help.sap.com/s4hana_op_2025",
+      "verification_status": "DOCUMENTATION_VERIFIED"
+    }
+  ]
+}

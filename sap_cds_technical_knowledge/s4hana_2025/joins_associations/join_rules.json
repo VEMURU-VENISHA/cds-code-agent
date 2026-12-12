@@ -1,0 +1,4 @@
+[
+  {"join_type": "INNER JOIN", "risk": "Drops unmatched rows; safe only when foreign key is mandatory and 1:1/N:1.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"join_type": "LEFT OUTER JOIN", "risk": "Preserves fact rows; target must be unique on ON keys to prevent measure multiplication.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

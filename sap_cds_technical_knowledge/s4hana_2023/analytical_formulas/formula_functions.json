@@ -1,0 +1,5 @@
+[
+  {"function_name": "NDIV0", "classic_cds": "UNSUPPORTED", "view_entity": "UNSUPPORTED", "analytical_projection": "UNSUPPORTED", "bw_analytical_engine": "SUPPORTED", "alternative": "CASE WHEN denom <> 0 THEN ... ELSE abap.decfloat34'0' END", "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false},
+  {"function_name": "GET_NUMERIC_VALUE", "classic_cds": "UNSUPPORTED", "view_entity": "SUPPORTED", "analytical_projection": "CONDITIONALLY_SUPPORTED", "introduced_in": "7.56", "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false},
+  {"function_name": "CURR_TO_DECFLOAT_AMOUNT", "classic_cds": "SUPPORTED", "view_entity": "SUPPORTED", "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false}
+]

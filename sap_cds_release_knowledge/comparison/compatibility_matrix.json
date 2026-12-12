@@ -1,0 +1,13 @@
+{
+  "comparison_summary": {
+    "2023_release": "SAP S/4HANA 2023 (ABAP Platform 2023 / ABAP 7.58 / Kernel 7.93)",
+    "2025_release": "SAP S/4HANA 2025 (ABAP Platform 2025)"
+  },
+  "features": [
+    {"feature": "DEFINE VIEW ENTITY", "2023": "SUPPORTED", "2025": "SUPPORTED"},
+    {"feature": "DEFINE TRANSIENT VIEW ENTITY ... PROVIDER CONTRACT ANALYTICAL_QUERY", "2023": "SUPPORTED", "2025": "SUPPORTED"},
+    {"feature": "@Analytics.dataCategory (#CUBE/#FACT/#DIMENSION/#AGGREGATIONLEVEL)", "2023": "SUPPORTED", "2025": "SUPPORTED"},
+    {"feature": "@Aggregation.default (#SUM/#MIN/#MAX/#NOP/#FORMULA)", "2023": "SUPPORTED", "2025": "SUPPORTED"},
+    {"feature": "@AbapCatalog.preserveKey", "2023": "DEPRECATED", "2025": "DEPRECATED"}
+  ]
+}

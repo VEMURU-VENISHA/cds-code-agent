@@ -1,0 +1,4 @@
+[
+  {"rule_id": "CURR_REF_ANNOTATION", "description": "Every CURR amount field must reference a CUKY field via @Semantics.amount.currencyCode.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "CURR_CONVERSION_SYNTAX", "description": "CURRENCY_CONVERSION requires amount, source_currency, target_currency (abap.cuky), and exchange_rate_date.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

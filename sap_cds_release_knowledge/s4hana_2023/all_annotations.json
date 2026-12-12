@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ann_analytics_datacategory",
+    "feature_name": "@Analytics.dataCategory",
+    "feature_type": "ANNOTATION",
+    "namespace": "@Analytics",
+    "description": "Directs the SAP Analytical Engine on how to interpret a CDS entity.",
+    "syntax": "@Analytics.dataCategory: #CUBE",
+    "allowed_values": ["#CUBE", "#FACT", "#DIMENSION", "#AGGREGATIONLEVEL"],
+    "default_value": null,
+    "scope": ["ENTITY"],
+    "applicable_entity_types": ["VIEW_ENTITY", "DDIC_BASED_VIEW"],
+    "applicable_modeling_layers": ["BASIC", "COMPOSITE", "CUBE", "DIMENSION"],
+    "applicable_engines": ["ANALYTICAL_ENGINE"],
+    "release_compatibility": {
+      "2023": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": [], "evidence_ids": ["ev_help_analytics_datacategory"]},
+      "2025": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": [], "evidence_ids": ["ev_help_analytics_datacategory"]}
+    },
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  },
+  {
+    "id": "ann_aggregation_default",
+    "feature_name": "@Aggregation.default",
+    "feature_type": "ANNOTATION",
+    "namespace": "@Aggregation",
+    "description": "Defines default aggregation behavior for measures in analytical CDS views.",
+    "syntax": "@Aggregation.default: #SUM",
+    "allowed_values": ["#SUM", "#MIN", "#MAX", "#NOP", "#FORMULA"],
+    "default_value": null,
+    "scope": ["ELEMENT"],
+    "applicable_entity_types": ["VIEW_ENTITY", "PROJECTION_VIEW"],
+    "applicable_modeling_layers": ["CUBE", "CONSUMPTION"],
+    "applicable_engines": ["ANALYTICAL_ENGINE"],
+    "restrictions": ["#FORMULA is used on query/projection level; AVG/COUNT_DISTINCT are not natively supported at core Cube level."],
+    "release_compatibility": {
+      "2023": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": [], "evidence_ids": ["ev_help_aggregation_default"]},
+      "2025": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": [], "evidence_ids": ["ev_help_aggregation_default"]}
+    },
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  },
+  {
+    "id": "ann_accesscontrol_authorizationcheck",
+    "feature_name": "@AccessControl.authorizationCheck",
+    "feature_type": "ANNOTATION",
+    "namespace": "@AccessControl",
+    "description": "Controls DCL authorization check enforcement. Must be #NOT_ALLOWED on transient analytical_query projection views.",
+    "syntax": "@AccessControl.authorizationCheck: #CHECK",
+    "allowed_values": ["#CHECK", "#NOT_REQUIRED", "#NOT_ALLOWED", "#PRIVILEGED_ONLY"],
+    "default_value": null,
+    "scope": ["ENTITY"],
+    "applicable_entity_types": ["VIEW_ENTITY", "DDIC_BASED_VIEW", "TRANSIENT_VIEW_ENTITY"],
+    "applicable_modeling_layers": ["BASIC", "COMPOSITE", "CUBE", "CONSUMPTION"],
+    "release_compatibility": {
+      "2023": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": ["#NOT_ALLOWED mandatory for provider contract analytical_query"], "evidence_ids": ["ev_help_analytical_query"]},
+      "2025": {"status": "SUPPORTED", "minimum_fps": null, "minimum_sps": null, "conditions": ["#NOT_ALLOWED mandatory for provider contract analytical_query"], "evidence_ids": ["ev_help_analytical_query"]}
+    },
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  },
+  {
+    "id": "ann_abapcatalog_preservekey",
+    "feature_name": "@AbapCatalog.preserveKey",
+    "feature_type": "ANNOTATION",
+    "namespace": "@AbapCatalog",
+    "description": "Legacy DDIC-based CDS view key preservation annotation; obsolete in ABAP Release 7.58.",
+    "syntax": "@AbapCatalog.preserveKey: true",
+    "allowed_values": [true, false],
+    "scope": ["ENTITY"],
+    "applicable_entity_types": ["DDIC_BASED_VIEW"],
+    "deprecated_in": "7.58 (S/4HANA 2023)",
+    "release_compatibility": {
+      "2023": {"status": "DEPRECATED", "minimum_fps": null, "minimum_sps": null, "conditions": ["Triggers syntax check warning in 7.58"], "evidence_ids": ["ev_help_758_cds"]},
+      "2025": {"status": "DEPRECATED", "minimum_fps": null, "minimum_sps": null, "conditions": [], "evidence_ids": ["ev_help_758_cds"]}
+    },
+    "verification": {"documentation_verified": true, "adt_verified": false, "verification_status": "DOCUMENTED", "confidence": "HIGH", "last_verified": "2026-12-09"}
+  }
+]

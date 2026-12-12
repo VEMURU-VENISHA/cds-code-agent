@@ -1,0 +1,28 @@
+{
+  "releases": {
+    "2023": {
+      "abap_release": "7.58",
+      "sap_basis": "758",
+      "index_url": "https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/index.htm"
+    },
+    "2025": {
+      "abap_release": "8.16",
+      "sap_basis": "816",
+      "index_url": "https://help.sap.com/s4hana_op_2025"
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "preferred_browser": "auto",
+    "fallback_order": ["msedge", "chrome", "chromium"],
+    "headless": true,
+    "executable_path": null,
+    "page_timeout_ms": 60000,
+    "content_timeout_ms": 30000,
+    "inspect_frames": true
+  },
+  "request_timeout_seconds": 30,
+  "max_retries": 2,
+  "rate_limit_seconds": 1.0,
+  "user_agent": "SAP-CDS-Knowledge-Extractor/1.0 (Research)"
+}

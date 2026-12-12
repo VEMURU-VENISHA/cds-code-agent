@@ -1,0 +1,29 @@
+# Test Execution Report
+
+Last Updated: 2026-12-08
+
+## Latest Observed Windows CMD Execution Baseline (Prior Run Before Current Fixes)
+- **Backend pytest:** 59 collected | Offline: 55 passed, 3 failed, 1 skipped | Live-enabled: 56 passed, 3 failed
+- **Frontend:** Vite `6.4.6` production build **PASS** | `npm audit`: **0 vulnerabilities**
+- **Live S3D Connectivity:** **PASS** (Client `100`, `SAP_BASIS=758`, `S4CORE=108`, SP=`0000`, `676` ADT services, `96` components, `0` duplicates, `0` conflicts)
+- **Live Scenario A (`P_BILLINGDOCUMENTITEMBASIC` -> `ZI_P_BILLINGDOCUMENTITEMBASIC_`):** Keys=2, Dims=5, Measures=2, `PreValidation=WARNING`, `StaticValidation=PASS`, `Engine=DETERMINISTIC_FALLBACK` (`GEMINI_API_KEY_NOT_CONFIGURED`)
+- **Live Scenario B (`I_PURCHASEORDERITEM` -> `ZI_PURCHASEORDERITEM_CUBE`):** `PreValidation=FAIL` on `AssociationValidator: Field 'Plant' references association '_Plant' which is not defined in the Cube` (DDL not generated)
+
+## Root Causes Diagnosed & Fixed in Current Pass (`NOT_RUN`)
+1. **3 Failed Tests Fixed:**
+   - `test_e2e_runner_nonzero_exit_when_prevalidation_fails_and_passes_on_valid_report` ([test_adt_discovery_and_security.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/tests/test_adt_discovery_and_security.py)): `"WarehouseBin"` triggered `Inventory` vs `Billing` `DOMAIN_MISMATCH` (`pre_validation_status == NOT_RUN`). Added dedicated Sales missing-field test + 6 new domain/ambiguity/exit-code/status regression checks.
+   - `test_numeric_ids_and_years_not_classified_as_additive_measures` ([test_field_classifier.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/tests/test_field_classifier.py)): Updated expectation for `FiscalYear` from `CALENDAR_DIMENSION` to `FISCAL_DIMENSION` and added assertions for `FiscalPeriod`, `CalendarYear`, `CalendarMonth`.
+   - `test_categorical_dimensions_and_non_additive_measures_protected_across_all_patterns` ([field_classifier.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/analysis/field_classifier.py)): Removed blind `MONETARY_AMOUNT` / `#SUM` triggers on bare generic tokens (`value`, `number`, `count`, `total`, `sales`, `cost`, `amount`, `quantity`). Unannotated numeric fields (`NumericBucketValue`, `RankingValue`, `ScoreValue`) stay `UNKNOWN` with `needs_review=True`.
+2. **Association Dependency Closure ([association_closure.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/planning/association_closure.py), [architecture_planner.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/planning/architecture_planner.py), [syntax_and_architecture_validators.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/validators/syntax_and_architecture_validators.py)):**
+   - Added 13-step association closure resolving case-insensitive aliases across `basic_view` and underlying `primary_source` CDS entities, omitting unresolvable optional FK annotations with explicit warnings (without fabricating targets/ON conditions) while blocking mandatory unresolved associations.
+3. **DDIC Repository Object Routing, Table DDL Parser & Reconciled Counters ([adt_connector.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/connectors/adt_connector.py), [adt_client.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/connectors/adt_client.py), [ddic_resolver.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/extraction/ddic_resolver.py), [cli_check.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/connectors/cli_check.py)):**
+   - Added `resolve_repository_object` classifying `TABL/DT`, `TABL/DS`, `DDLS/DF`, `STOB/DO`, `DTEL/DE`, `DOMA/DO` so transparent tables (`VBAK`, `EKPO`) never invoke `/sap/bc/adt/ddic/ddl/sources/{name}/source/main`.
+   - Added ABAP Dictionary table `source/main` parser (`_parse_abap_table_source`) and reconciled final type counters (`sap_verified + source_parsed + semantic_inferred + conflicting + unknown == total_fields`).
+4. **Business Naming, Private CDS Review, Business-Logic Check & Frontend UI ([architecture_planner.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/planning/architecture_planner.py), [source_suitability.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/analysis/source_suitability.py), [gap_analyzer.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/analysis/gap_analyzer.py), [cli_cube_e2e.py](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/backend/app/connectors/cli_cube_e2e.py), [App.tsx](file:///c:/Users/venisha.vemuru/Desktop/New%20folder/project/cds-agets-cube-code/frontend/src/App.tsx)):**
+   - Eliminated `ZI_P_BILLINGDOCUMENTITEMBASIC_` trailing-underscore truncation in favor of clean business naming (`ZI_SALES_PERFORMANCE_CUBE`, `ZI_PROCUREMENT_PERF_CUBE`) with SAP collision checking.
+   - Flagged `P_` / `@VDM.private` sources as `PRIVATE_INTERNAL_REVIEW` (`WARNING`), flagged unfiltered billing cancellation/return fields in `business_logic_validation`, separated 14+ readiness statuses (`GENERATED_WITH_WARNINGS` vs `PASS`), and updated frontend types, badges, and views.
+
+## Current Pass Status (`NOT_RUN` — `run_command` blocked)
+- Full backend pytest suite (including new & fixed regression tests): `NOT_RUN`
+- Frontend `vite build`: `NOT_RUN` after latest UI edits
+- Live S3D DDIC resolution (`I_SALESDOCUMENT`), Scenario A (`sales`), Scenario B (`procurement`), `verify_all.cmd --diagnostic`: `NOT_RUN`

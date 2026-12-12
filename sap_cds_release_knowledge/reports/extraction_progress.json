@@ -1,0 +1,23 @@
+{
+  "last_updated": "2026-12-09T11:35:55.123842+00:00",
+  "batches": {
+    "batch_1_release_mapping": "COMPLETED",
+    "batch_2_annotations": "COMPLETED",
+    "batch_3_functions": "COMPLETED",
+    "batch_4_data_types_casting": "COMPLETED",
+    "batch_5_parameters": "PARTIALLY_COMPLETED",
+    "batch_6_currency_quantity": "COMPLETED",
+    "batch_7_aggregation_formulas": "COMPLETED",
+    "batch_8_kpi_patterns": "PARTIALLY_COMPLETED",
+    "batch_9_associations_syntax": "PARTIALLY_COMPLETED",
+    "batch_10_modeling_layers": "COMPLETED",
+    "batch_11_authorization_dcl": "COMPLETED",
+    "batch_12_known_errors_notes": "PARTIALLY_COMPLETED",
+    "batch_13_release_comparison": "COMPLETED",
+    "batch_14_official_examples": "COMPLETED",
+    "fetch_index_2023": "COMPLETED",
+    "fetch_index_2025": "COMPLETED",
+    "extract_2023_annotations": "PARTIALLY_COMPLETED",
+    "extract_2025_annotations": "PARTIALLY_COMPLETED"
+  }
+}

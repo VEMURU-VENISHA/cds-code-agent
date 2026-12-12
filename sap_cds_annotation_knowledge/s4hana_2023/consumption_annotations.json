@@ -1,0 +1,13 @@
+{
+  "release": "2023",
+  "layer": "CONSUMPTION",
+  "classic_analytical_query": {
+    "header": ["@Analytics.query", "@VDM.viewType", "@AccessControl.authorizationCheck", "@EndUserText.label"],
+    "field": ["@AnalyticsDetails.query.axis", "@AnalyticsDetails.query.display", "@AnalyticsDetails.exceptionAggregationSteps", "@Aggregation.default"]
+  },
+  "fiori_consumption": {
+    "header": ["@Search.searchable", "@VDM.viewType", "@AccessControl.authorizationCheck", "@EndUserText.label"],
+    "field": ["@UI.lineItem", "@UI.selectionField", "@Search.defaultSearchElement", "@Consumption.filter", "@Consumption.derivation", "@Consumption.valueHelpDefinition"]
+  },
+  "canonical_ids": ["vdm_viewType", "analytics_query", "aggregation_default", "accessControl_authorizationCheck", "analyticsDetails_query_axis", "analyticsDetails_query_display", "analyticsDetails_exceptionAggregationSteps", "consumption_defaultValue", "consumption_filter", "consumption_derivation", "consumption_valueHelpDefinition"]
+}

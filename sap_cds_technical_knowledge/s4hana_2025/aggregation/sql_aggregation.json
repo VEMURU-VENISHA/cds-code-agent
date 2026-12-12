@@ -1,0 +1,4 @@
+[
+  {"fn": "SUM", "context": "SQL_AGGREGATION", "requires_group_by": true, "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"fn": "COUNT( DISTINCT )", "context": "SQL_AGGREGATION", "requires_group_by": true, "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

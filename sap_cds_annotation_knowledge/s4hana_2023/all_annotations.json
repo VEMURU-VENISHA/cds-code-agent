@@ -1,0 +1,1619 @@
+[
+  {
+    "annotation_id": "vdm_viewType",
+    "annotation_name": "@VDM.viewType",
+    "namespace": "@VDM",
+    "allowed_values": [
+      "#BASIC",
+      "#COMPOSITE",
+      "#CONSUMPTION"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "COMPOSITE",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analytics_dataCategory",
+    "annotation_name": "@Analytics.dataCategory",
+    "namespace": "@Analytics",
+    "allowed_values": [
+      "#CUBE",
+      "#FACT",
+      "#DIMENSION",
+      "#AGGREGATIONLEVEL"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "DIMENSION"
+    ],
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analytics_query",
+    "annotation_name": "@Analytics.query",
+    "namespace": "@Analytics",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "aggregation_default",
+    "annotation_name": "@Aggregation.default",
+    "namespace": "@Aggregation",
+    "allowed_values": [
+      "#SUM",
+      "#MIN",
+      "#MAX",
+      "#NOP",
+      "#FORMULA"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "accessControl_authorizationCheck",
+    "annotation_name": "@AccessControl.authorizationCheck",
+    "namespace": "@AccessControl",
+    "allowed_values": [
+      "#CHECK",
+      "#NOT_REQUIRED",
+      "#NOT_ALLOWED",
+      "#PRIVILEGED_ONLY"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "metadata_ignorePropagatedAnnotations",
+    "annotation_name": "@Metadata.ignorePropagatedAnnotations",
+    "namespace": "@Metadata",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "abapCatalog_viewEnhancementCategory",
+    "annotation_name": "@AbapCatalog.viewEnhancementCategory",
+    "namespace": "@AbapCatalog",
+    "allowed_values": [
+      "#NONE",
+      "#PROJECTION_LIST",
+      "#GROUP_BY",
+      "#UNION"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_modelingPattern",
+    "annotation_name": "@ObjectModel.modelingPattern",
+    "namespace": "@ObjectModel",
+    "allowed_values": [
+      "#ANALYTICAL_DIMENSION",
+      "#ANALYTICAL_CUBE"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "DIMENSION",
+      "CUBE"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_supportedCapabilities",
+    "annotation_name": "@ObjectModel.supportedCapabilities",
+    "namespace": "@ObjectModel",
+    "allowed_values": [
+      "#SQL_DATA_SOURCE",
+      "#CDS_MODELING_DATA_SOURCE",
+      "#ANALYTICAL_DIMENSION",
+      "#VALUE_HELP_PROVIDER",
+      "#LANGUAGE_DEPENDENT_TEXT"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "DIMENSION",
+      "TEXT",
+      "CUBE"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_representativeKey",
+    "annotation_name": "@ObjectModel.representativeKey",
+    "namespace": "@ObjectModel",
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "DIMENSION",
+      "TEXT"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_amount_currencyCode",
+    "annotation_name": "@Semantics.amount.currencyCode",
+    "namespace": "@Semantics",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_quantity_unitOfMeasure",
+    "annotation_name": "@Semantics.quantity.unitOfMeasure",
+    "namespace": "@Semantics",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_query_axis",
+    "annotation_name": "@AnalyticsDetails.query.axis",
+    "namespace": "@AnalyticsDetails",
+    "allowed_values": [
+      "#ROWS",
+      "#COLUMNS",
+      "#FREE"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_query_display",
+    "annotation_name": "@AnalyticsDetails.query.display",
+    "namespace": "@AnalyticsDetails",
+    "allowed_values": [
+      "#KEY",
+      "#TEXT",
+      "#KEY_TEXT",
+      "#TEXT_KEY"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_exceptionAggregationSteps",
+    "annotation_name": "@AnalyticsDetails.exceptionAggregationSteps",
+    "namespace": "@AnalyticsDetails",
+    "allowed_values": [
+      "#SUM",
+      "#MIN",
+      "#MAX",
+      "#COUNT",
+      "#COUNT_DISTINCT",
+      "#AVG",
+      "#STD",
+      "#FIRST",
+      "#LAST"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_defaultValue",
+    "annotation_name": "@Consumption.defaultValue",
+    "namespace": "@Consumption",
+    "supported_scopes": [
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_filter",
+    "annotation_name": "@Consumption.filter",
+    "namespace": "@Consumption",
+    "supported_scopes": [
+      "FIELD",
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_derivation",
+    "annotation_name": "@Consumption.derivation",
+    "namespace": "@Consumption",
+    "supported_scopes": [
+      "FIELD",
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "dependencies": [
+      "@Consumption.filter"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_valueHelpDefinition",
+    "annotation_name": "@Consumption.valueHelpDefinition",
+    "namespace": "@Consumption",
+    "supported_scopes": [
+      "FIELD",
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_query_decimals",
+    "annotation_name": "@AnalyticsDetails.query.decimals",
+    "parent_annotation": "@AnalyticsDetails.query",
+    "namespace": "@AnalyticsDetails",
+    "value_type": "Integer (0..9)",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_query_scaling",
+    "annotation_name": "@AnalyticsDetails.query.scaling",
+    "parent_annotation": "@AnalyticsDetails.query",
+    "namespace": "@AnalyticsDetails",
+    "value_type": "Integer (0..9)",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "analyticsDetails_query_totals",
+    "annotation_name": "@AnalyticsDetails.query.totals",
+    "parent_annotation": "@AnalyticsDetails.query",
+    "namespace": "@AnalyticsDetails",
+    "allowed_values": [
+      "#SHOW",
+      "#HIDE"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_hidden",
+    "annotation_name": "@Consumption.hidden",
+    "namespace": "@Consumption",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD",
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "consumption_semanticObject",
+    "annotation_name": "@Consumption.semanticObject",
+    "namespace": "@Consumption",
+    "value_type": "String",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_consumption"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "defaultAggregation",
+    "annotation_name": "@DefaultAggregation",
+    "namespace": "@DefaultAggregation",
+    "allowed_values": [
+      "#SUM",
+      "#MIN",
+      "#MAX",
+      "#NOP",
+      "#NONE"
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "endUserText_label",
+    "annotation_name": "@EndUserText.label",
+    "namespace": "@EndUserText",
+    "value_type": "String",
+    "supported_scopes": [
+      "VIEW_HEADER",
+      "FIELD",
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_usageType_serviceQuality",
+    "annotation_name": "@ObjectModel.usageType.serviceQuality",
+    "parent_annotation": "@ObjectModel.usageType",
+    "namespace": "@ObjectModel",
+    "allowed_values": [
+      "#A",
+      "#B",
+      "#C",
+      "#D",
+      "#X",
+      "#P"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_usageType_sizeCategory",
+    "annotation_name": "@ObjectModel.usageType.sizeCategory",
+    "parent_annotation": "@ObjectModel.usageType",
+    "namespace": "@ObjectModel",
+    "allowed_values": [
+      "#S",
+      "#M",
+      "#L",
+      "#XL",
+      "#XXL"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_usageType_dataClass",
+    "annotation_name": "@ObjectModel.usageType.dataClass",
+    "parent_annotation": "@ObjectModel.usageType",
+    "namespace": "@ObjectModel",
+    "allowed_values": [
+      "#MASTER",
+      "#TRANSACTIONAL",
+      "#ORGANIZATIONAL",
+      "#CUSTOMIZING",
+      "#META",
+      "#MIXED"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_text",
+    "annotation_name": "@Semantics.text",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "DIMENSION",
+      "TEXT"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_language",
+    "annotation_name": "@Semantics.language",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "TEXT"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "environment_systemField",
+    "annotation_name": "@Environment.systemField",
+    "namespace": "@Environment",
+    "allowed_values": [
+      "#CLIENT",
+      "#SYSTEM_DATE",
+      "#SYSTEM_LANGUAGE",
+      "#USER"
+    ],
+    "supported_scopes": [
+      "PARAMETER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_env_client"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "clientHandling_type",
+    "annotation_name": "@ClientHandling.type",
+    "namespace": "@ClientHandling",
+    "allowed_values": [
+      "#CLIENT_DEPENDENT",
+      "#CLIENT_INDEPENDENT",
+      "#INHERITED"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_env_client"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "clientHandling_algorithm",
+    "annotation_name": "@ClientHandling.algorithm",
+    "namespace": "@ClientHandling",
+    "allowed_values": [
+      "#AUTOMATED",
+      "#SESSION_VARIABLE",
+      "#NONE"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_env_client"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "ui_lineItem",
+    "annotation_name": "@UI.lineItem",
+    "namespace": "@UI",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_ui_search"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "ui_selectionField",
+    "annotation_name": "@UI.selectionField",
+    "namespace": "@UI",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_ui_search"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "search_searchable",
+    "annotation_name": "@Search.searchable",
+    "namespace": "@Search",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_ui_search"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "odata_publish",
+    "annotation_name": "@OData.publish",
+    "namespace": "@OData",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CONSUMPTION"
+    ],
+    "restrictions": [
+      "Classic OData V2 publishing; RAP Service Definition/Binding preferred for OData V4"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_odata_hierarchy"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "odata_hierarchy_recursiveHierarchy",
+    "annotation_name": "@OData.hierarchy.recursiveHierarchy",
+    "namespace": "@OData",
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_odata_hierarchy"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "hierarchy_parentChild",
+    "annotation_name": "@Hierarchy.parentChild",
+    "namespace": "@Hierarchy",
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "DIMENSION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_odata_hierarchy"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_personalData_dataSubjectRole",
+    "annotation_name": "@Semantics.personalData.dataSubjectRole",
+    "namespace": "@Semantics",
+    "value_type": "String(30)",
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "dataAging_noAgingRestriction",
+    "annotation_name": "@DataAging.noAgingRestriction",
+    "namespace": "@DataAging",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_dataaging_es_api"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "enterpriseSearch_enabled",
+    "annotation_name": "@EnterpriseSearch.enabled",
+    "namespace": "@EnterpriseSearch",
+    "value_type": "Boolean",
+    "deprecated_in": "Newer ABAP releases (use @EnterpriseSearch.model)",
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "DEPRECATED"
+      },
+      "2025": {
+        "status": "DEPRECATED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "source_evidence_ids": [
+      "ev_help_dataaging_es_api"
+    ],
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "api_releaseState",
+    "annotation_name": "@API.releaseState",
+    "namespace": "@API",
+    "allowed_values": [
+      "RELEASED_FOR_KEY_USER_APPS",
+      "RELEASED_FOR_SAP_CLOUD_PLATFORM"
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_currencyCode",
+    "annotation_name": "@Semantics.currencyCode",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW",
+      "PROJECTION_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_unitOfMeasure",
+    "annotation_name": "@Semantics.unitOfMeasure",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION",
+      "ANALYTICAL_PROJECTION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW",
+      "PROJECTION_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_foreignKey_association",
+    "annotation_name": "@ObjectModel.foreignKey.association",
+    "namespace": "@ObjectModel",
+    "value_type": "AssociationName",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "DIMENSION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "objectModel_text_association",
+    "annotation_name": "@ObjectModel.text.association",
+    "namespace": "@ObjectModel",
+    "value_type": "AssociationName",
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "DIMENSION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_objectmodel"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_calendar_year",
+    "annotation_name": "@Semantics.calendar.year",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "DIMENSION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "semantics_businessDate_at",
+    "annotation_name": "@Semantics.businessDate.at",
+    "namespace": "@Semantics",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_semantics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "metadata_allowExtensions",
+    "annotation_name": "@Metadata.allowExtensions",
+    "namespace": "@Metadata",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "VIEW_HEADER"
+    ],
+    "applicable_layers": [
+      "BASIC",
+      "CUBE",
+      "CONSUMPTION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW",
+      "PROJECTION_VIEW"
+    ],
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  },
+  {
+    "annotation_id": "search_defaultSearchElement",
+    "annotation_name": "@Search.defaultSearchElement",
+    "namespace": "@Search",
+    "value_type": "Boolean",
+    "allowed_values": [
+      true,
+      false
+    ],
+    "supported_scopes": [
+      "FIELD"
+    ],
+    "applicable_layers": [
+      "CONSUMPTION"
+    ],
+    "supported_entity_types": [
+      "VIEW_ENTITY",
+      "DDIC_BASED_VIEW",
+      "PROJECTION_VIEW"
+    ],
+    "dependencies": [
+      "@Search.searchable: true"
+    ],
+    "source_evidence_ids": [
+      "ev_help_vdm_analytics"
+    ],
+    "release_compatibility": {
+      "2023": {
+        "status": "SUPPORTED"
+      },
+      "2025": {
+        "status": "SUPPORTED"
+      }
+    },
+    "documentation_verified": true,
+    "adt_verified": false,
+    "verification_status": "DOCUMENTATION_VERIFIED"
+  }
+]

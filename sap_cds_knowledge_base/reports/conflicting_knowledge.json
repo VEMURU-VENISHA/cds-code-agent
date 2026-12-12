@@ -1,0 +1,8 @@
+[
+  {
+    "external_id": "view_entity_delta.remove.@Semantics.currencyCode",
+    "existing_id": "semantics_currencyCode",
+    "classification": "CONFLICTING_KNOWLEDGE",
+    "note": "External YAML claims @Semantics.currencyCode is removed in View Entities, but S/4HANA Cube/Basic View Entities still use @Semantics.currencyCode: true on currency key fields."
+  }
+]

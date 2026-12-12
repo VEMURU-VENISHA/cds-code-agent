@@ -1,0 +1,15 @@
+{
+  "template_id": "analytical_projection_2023",
+  "entity_type": "DEFINE TRANSIENT VIEW ENTITY ... PROVIDER CONTRACT ANALYTICAL_QUERY",
+  "mandatory_header": [
+    "@EndUserText.label",
+    "@AccessControl.authorizationCheck: #NOT_ALLOWED"
+  ],
+  "optional_field": [
+    "@AnalyticsDetails.query.axis: #ROWS | #COLUMNS | #FREE",
+    "@AnalyticsDetails.query.display: #KEY | #TEXT | #KEY_TEXT | #TEXT_KEY",
+    "@AnalyticsDetails.exceptionAggregationSteps",
+    "@Aggregation.default: #FORMULA"
+  ],
+  "verification_status": "DOCUMENTATION_VERIFIED"
+}

@@ -1,0 +1,6 @@
+{
+  "release": "2025",
+  "layer": "CONSUMPTION",
+  "field": ["@AnalyticsDetails.query.axis", "@AnalyticsDetails.query.display", "@AnalyticsDetails.exceptionAggregationSteps", "@Aggregation.default", "@Consumption.filter", "@Consumption.derivation", "@Consumption.valueHelpDefinition"],
+  "canonical_ids": ["vdm_viewType", "aggregation_default", "accessControl_authorizationCheck", "analyticsDetails_query_axis", "analyticsDetails_query_display", "analyticsDetails_exceptionAggregationSteps", "consumption_defaultValue", "consumption_filter", "consumption_derivation", "consumption_valueHelpDefinition"]
+}

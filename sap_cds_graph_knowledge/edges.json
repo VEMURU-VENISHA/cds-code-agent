@@ -1,0 +1,12 @@
+[
+  {"edge_id": "EDGE_01", "source": "VT_BASIC", "relation": "FEEDS", "target": "VT_COMPOSITE"},
+  {"edge_id": "EDGE_02", "source": "VT_COMPOSITE", "relation": "FEEDS", "target": "VT_CONSUMPTION"},
+  {"edge_id": "EDGE_03", "source": "VT_DIMENSION", "relation": "ASSOCIATED_WITH", "target": "VT_CUBE"},
+  {"edge_id": "EDGE_04", "source": "VT_CUBE", "relation": "FEEDS", "target": "VT_CONSUMPTION"},
+  {"edge_id": "EDGE_05", "source": "VT_CUBE", "relation": "REQUIRES", "target": "A_AGG"},
+  {"edge_id": "EDGE_06", "source": "A_AGG", "relation": "GOVERNED_BY", "target": "R_CUBE"},
+  {"edge_id": "EDGE_07", "source": "A_QUERY", "relation": "GOVERNED_BY", "target": "R_QUERY"},
+  {"edge_id": "EDGE_08", "source": "S_PARAMETERS", "relation": "GOVERNED_BY", "target": "R_PARAM"},
+  {"edge_id": "EDGE_09", "source": "S_ASSOCIATION", "relation": "GOVERNED_BY", "target": "R_ASSOC_ON"},
+  {"edge_id": "EDGE_10", "source": "S_ASSOCIATION", "relation": "GOVERNED_BY", "target": "R_CARD"}
+]

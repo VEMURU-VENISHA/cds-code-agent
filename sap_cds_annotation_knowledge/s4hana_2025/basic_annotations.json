@@ -1,0 +1,12 @@
+{
+  "release": "2025",
+  "layer": "BASIC",
+  "header_annotations": {
+    "mandatory": ["@EndUserText.label", "@VDM.viewType", "@AccessControl.authorizationCheck", "@AbapCatalog.viewEnhancementCategory", "@Metadata.ignorePropagatedAnnotations"],
+    "optional": ["@ObjectModel.usageType.serviceQuality", "@ObjectModel.usageType.sizeCategory", "@ObjectModel.usageType.dataClass", "@ObjectModel.representativeKey", "@ObjectModel.supportedCapabilities"]
+  },
+  "field_annotations": {
+    "conditional": ["@Semantics.amount.currencyCode", "@Semantics.quantity.unitOfMeasure"]
+  },
+  "canonical_ids": ["vdm_viewType", "accessControl_authorizationCheck", "metadata_ignorePropagatedAnnotations", "abapCatalog_viewEnhancementCategory", "objectModel_supportedCapabilities", "semantics_amount_currencyCode", "semantics_quantity_unitOfMeasure"]
+}

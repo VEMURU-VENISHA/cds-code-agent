@@ -1,0 +1,12 @@
+{
+  "release": "2025",
+  "entity_type": "DEFINE TRANSIENT VIEW ENTITY ... PROVIDER CONTRACT ANALYTICAL_QUERY",
+  "header_annotations": {
+    "mandatory": ["@EndUserText.label", "@AccessControl.authorizationCheck"],
+    "mandatory_values": {"@AccessControl.authorizationCheck": "#NOT_ALLOWED"}
+  },
+  "field_annotations": {
+    "optional": ["@AnalyticsDetails.query.axis", "@AnalyticsDetails.query.display", "@AnalyticsDetails.exceptionAggregationSteps", "@Aggregation.default", "@Semantics.amount.currencyCode", "@Semantics.quantity.unitOfMeasure"]
+  },
+  "canonical_ids": ["accessControl_authorizationCheck", "aggregation_default", "analyticsDetails_query_axis", "analyticsDetails_query_display", "analyticsDetails_exceptionAggregationSteps", "semantics_amount_currencyCode", "semantics_quantity_unitOfMeasure"]
+}

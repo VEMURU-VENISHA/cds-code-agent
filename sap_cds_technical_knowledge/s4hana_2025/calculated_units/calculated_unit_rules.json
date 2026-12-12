@@ -1,0 +1,4 @@
+[
+  {"rule_id": "CALC_UNIT_PERCENTAGE", "description": "Percentage/ratio calculations in analytical queries use @Aggregation.default: #FORMULA and do not require ordinary abap.unit fields.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "CALC_UNIT_AMT_DIV_QTY", "description": "Amount divided by quantity in CDS View Entities requires GET_NUMERIC_VALUE() or CURR_TO_DECFLOAT_AMOUNT() to strip CURR/QUAN semantics.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

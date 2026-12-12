@@ -1,0 +1,11 @@
+{
+  "template_id": "tech_dimension_view_2025",
+  "entity_type": "DEFINE VIEW ENTITY",
+  "layer": "DIMENSION",
+  "release": "2025",
+  "code_skeleton": "@EndUserText.label: '<Label>'\n@Analytics.dataCategory: #DIMENSION\n@ObjectModel.representativeKey: '<KeyField>'\n@ObjectModel.modelingPattern: #ANALYTICAL_DIMENSION\n@AccessControl.authorizationCheck: #CHECK\ndefine view entity <DimensionViewName>\n  as select from <MasterTable> as Source\n  association [0..*] to <TextViewName> as _Text on $projection.<KeyField> = _Text.<KeyField>\n{\n  @ObjectModel.text.association: '_Text'\n  key Source.<KeyField>,\n      Source.<AttributeField>,\n      _Text\n}",
+  "placeholders": ["<Label>", "<DimensionViewName>", "<MasterTable>", "<TextViewName>", "<KeyField>", "<AttributeField>"],
+  "source_evidence_ids": ["ev_tech_s4_2025"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

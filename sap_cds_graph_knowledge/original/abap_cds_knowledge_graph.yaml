@@ -1,0 +1,275 @@
+# ABAP CDS KNOWLEDGE GRAPH - DDIC-based views (DEFINE VIEW), S/4HANA, ADT (Eclipse)
+# Node ids: VT_ view type, A_ annotation, S_ syntax, R_ rule, E_ error. "edges" links them.
+
+meta:
+  target_syntax: DEFINE VIEW
+  status_note: >
+    DEFINE VIEW is obsolete from ABAP 7.57 (S/4HANA 2022). It is covered because it was requested.
+    DEFINE VIEW ENTITY is the successor (see view_entity_delta). Never mix the two.
+  limits: >
+    Not verified against a live system. Release and support-package level change behaviour.
+    ADT syntax check and activation are the final authority.
+
+llm_instructions:
+  - "Use only fields, types, keys and associations present in the supplied base view source. Never invent a field."
+  - "If an input below is missing and affects correctness, ask for it instead of guessing."
+  - "Pick one VT_ node, apply its required annotations, then every R_ rule whose condition matches."
+  - "Run final_checklist before answering. Return the DDL, then list assumptions."
+  - "If the user returns an activation log, match it to an E_ node, fix only that cause, return the full DDL."
+
+input_contract:
+  required:
+    - "Base view: complete DDL source (not only its name)"
+    - "Fields to select, with output aliases"
+    - "View type: basic | composite | cube | dimension | consumption"
+  required_if_used:
+    - "Joins or associations: target source, join condition, cardinality"
+    - "Parameters: name, type, where applied, default"
+    - "Aggregation: which fields are measures and how they aggregate"
+    - "DDL of every other referenced source"
+    - "Consumer: ABAP SQL | OData/Fiori | analytical query"
+
+view_types:
+  VT_BASIC:
+    purpose: "Reusable view close to the tables; renaming and semantics; no business aggregation"
+    source: "Database tables"
+    name_prefix: "ZI_"
+    required: [A_SQLVIEW, A_AUTH, A_LABEL, A_VDM]
+    vdm: "#BASIC"
+  VT_COMPOSITE:
+    purpose: "Combine basic or composite views by joins, associations and calculations"
+    source: "VT_BASIC or VT_COMPOSITE"
+    name_prefix: "ZI_"
+    required: [A_SQLVIEW, A_AUTH, A_LABEL, A_VDM]
+    vdm: "#COMPOSITE"
+  VT_DIMENSION:
+    purpose: "Master data used by cubes"
+    name_prefix: "ZI_"
+    required: [A_SQLVIEW, A_AUTH, A_LABEL, A_VDM, A_DATACAT, A_REPKEY]
+    vdm: "#BASIC or #COMPOSITE"
+    data_category: "#DIMENSION"
+  VT_CUBE:
+    purpose: "Facts: measures plus dimension keys for analytics"
+    name_prefix: "ZI_"
+    required: [A_SQLVIEW, A_AUTH, A_LABEL, A_VDM, A_DATACAT, A_AGG]
+    vdm: "#COMPOSITE"
+    data_category: "#CUBE"
+  VT_CONSUMPTION:
+    purpose: "Built for one app, service or report"
+    name_prefix: "ZC_"
+    required: [A_SQLVIEW, A_AUTH, A_LABEL, A_VDM]
+    vdm: "#CONSUMPTION"
+    variants:
+      transactional_or_list: "May use @UI, @Search, @OData.publish"
+      analytical_query: "Add @Analytics.query: true; source must be a CUBE or DIMENSION view"
+
+annotations:
+  header:
+    A_SQLVIEW: {syntax: "@AbapCatalog.sqlViewName: 'ZVSALESI'", rule: "Mandatory. Max 16 characters. Globally unique. Different from the view name."}
+    A_COMPARE: {syntax: "@AbapCatalog.compiler.compareFilter: true", rule: "Reuses joins for identical path filters"}
+    A_PRESKEY: {syntax: "@AbapCatalog.preserveKey: true", rule: "SQL view takes its key from the key elements of the CDS view"}
+    A_AUTH: {syntax: "@AccessControl.authorizationCheck: #CHECK", values: ["#CHECK", "#NOT_REQUIRED", "#NOT_ALLOWED"], rule: "#CHECK expects a DCL role"}
+    A_LABEL: {syntax: "@EndUserText.label: 'Sales Item'", rule: "Max 60 characters"}
+    A_VDM: {syntax: "@VDM.viewType: #BASIC", values: ["#BASIC", "#COMPOSITE", "#CONSUMPTION", "#TRANSACTIONAL", "#EXTENSION"]}
+    A_USAGE:
+      syntax: "@ObjectModel.usageType: { serviceQuality: #C, sizeCategory: #L, dataClass: #TRANSACTIONAL }"
+      values:
+        serviceQuality: ["#A", "#B", "#C", "#D", "#P", "#X"]
+        sizeCategory: ["#S", "#M", "#L", "#XL", "#XXL"]
+        dataClass: ["#TRANSACTIONAL", "#MASTER", "#ORGANIZATIONAL", "#CUSTOMIZING", "#META", "#MIXED"]
+    A_DATACAT: {syntax: "@Analytics.dataCategory: #CUBE", values: ["#CUBE", "#DIMENSION", "#FACT"]}
+    A_QUERY: {syntax: "@Analytics.query: true", rule: "Only on the consumption query view"}
+    A_REPKEY: {syntax: "@ObjectModel.representativeKey: 'Material'", rule: "Names the key element the dimension represents"}
+    A_TEXTCAT: {syntax: "@ObjectModel.dataCategory: #TEXT", rule: "Text views; needs a language key and a text field"}
+    A_ODATA: {syntax: "@OData.publish: true", rule: "Optional. Service must still be activated in /IWFND/MAINT_SERVICE"}
+    A_SEARCH: {syntax: "@Search.searchable: true", rule: "Needs at least one element with @Search.defaultSearchElement: true"}
+    A_METAEXT: {syntax: "@Metadata.allowExtensions: true"}
+    A_IGNOREPROP: {syntax: "@Metadata.ignorePropagatedAnnotations: true", rule: "Stops inheriting element annotations from the source; re-declare needed ones"}
+
+  element:
+    semantics:
+      currency_key: "@Semantics.currencyCode: true"
+      amount: "@Semantics.amount.currencyCode: 'Currency'"
+      unit_key: "@Semantics.unitOfMeasure: true"
+      quantity: "@Semantics.quantity.unitOfMeasure: 'BaseUnit'"
+      text: "@Semantics.text: true"
+      language: "@Semantics.language: true"
+      rule: "Quoted value is the OUTPUT ALIAS in this view, same case, and that element must be selected"
+    A_AGG: {syntax: "@DefaultAggregation: #SUM", values: ["#SUM", "#MIN", "#MAX", "#NONE", "#FORMULA"], rule: "On every cube measure"}
+    relations:
+      foreign_key: "@ObjectModel.foreignKey.association: '_Material'"
+      text_association: "@ObjectModel.text.association: '_Text'"
+      text_element: "@ObjectModel.text.element: ['MaterialName']"
+    query:
+      axis: "@AnalyticsDetails.query.axis: #ROWS   # or #COLUMNS, #FREE"
+      display: "@AnalyticsDetails.query.display: #KEY_TEXT"
+      totals: "@AnalyticsDetails.query.totals: #SHOW"
+      formula: "@AnalyticsDetails.query.formula: 'Revenue - Cost'"
+    consumption:
+      filter: "@Consumption.filter: { selectionType: #INTERVAL, multipleSelections: false, mandatory: false }"
+      value_help: "@Consumption.valueHelpDefinition: [{ entity: { name: 'I_CompanyCode', element: 'CompanyCode' } }]"
+    ui:
+      list_column: "@UI.lineItem: [{ position: 10 }]"
+      filter_field: "@UI.selectionField: [{ position: 10 }]"
+
+syntax:
+  S_STRUCTURE: |
+    @<header annotations>
+    define view <ViewName>
+      with parameters <p1> : <type>, <p2> : <type>      -- optional
+      as select [distinct] from <source> as <alias>
+      [inner join | left outer join <source2> as <a2> on <cond>]
+      association [0..1] to <Target> as _Name on $projection.<Elem> = _Name.<Key>
+    {
+      key <alias>.<field> as <Alias>,
+          <alias>.<field> as <Alias>,
+          _Name
+    }
+    where <cond>
+    group by <all non-aggregated fields>
+    having <cond>
+  S_PARAMETERS: |
+    with parameters
+      p_FromDate : abap.dats,
+      @Environment.systemField: #SYSTEM_LANGUAGE
+      p_Language : abap.lang
+    as select from ...
+    where erdat >= $parameters.p_FromDate        -- ":p_FromDate" also works
+  S_PARAMETER_PASSING: |
+    CDS:       as select from ZI_Src( p_Date : $parameters.p_Date ) as s
+    ABAP SQL:  SELECT FROM zi_src( p_date = @lv_date ) FIELDS ...
+  S_PARAMETER_TYPES: [abap.char(n), abap.numc(n), abap.dats, abap.tims, abap.int4, "abap.dec(p,s)", abap.cuky(5), abap.unit(3), abap.lang, "<data element>"]
+  S_ASSOCIATION: |
+    association [0..1] to I_Material as _Material on $projection.Material = _Material.Material
+    Expose:  _Material            Use a field: _Material.MaterialType (creates a left outer join)
+  S_EXPRESSIONS:
+    case: "case when a.x = 'A' then 'Open' else 'Closed' end as Status"
+    cast: "cast( a.x as abap.char(10) ) as X"
+    null: "coalesce( b.name, '' ) as Name"
+    divide: "case when a.qty <> 0 then division( a.val, a.qty, 2 ) end as Ratio"
+    aggregate: "sum( a.netwr ) as NetValue, count( distinct a.vbeln ) as Orders, avg( a.dec_field as abap.dec(15,2) ) as AvgValue"
+    string: [concat, concat_with_space, substring, left, right, length, replace, lpad, ltrim, rtrim, instr]
+    date: [dats_days_between, dats_add_days, dats_add_months, dats_is_valid]
+    session: ["$session.system_date", "$session.system_language", "$session.user", "$session.client"]
+    currency: "currency_conversion( amount => a.netwr, source_currency => a.waerk, target_currency => $parameters.p_Curr, exchange_rate_date => a.audat )"
+    unit: "unit_conversion( quantity => a.menge, source_unit => a.meins, target_unit => $parameters.p_Unit )"
+
+rules:
+  R_NAMES: "View name max 30 chars; SQL view name max 16; both unique"
+  R_ALIAS: "Element names are unique; qualify every field with its source alias when there is more than one source"
+  R_KEY: "Key elements come first, contiguous, and must make rows unique. Re-check keys after joins and aggregation"
+  R_CLIENT: "Do not select MANDT; client handling is automatic"
+  R_CURRQUAN: "Every amount or quantity needs its currency or unit element selected and linked by annotation"
+  R_ASSOC_ON: "Fields used through $projection in ON conditions must be in the element list"
+  R_CARD: "Cardinality must match the data. If the ON condition does not cover all target keys, use [0..*] or [1..*]"
+  R_GROUP: "With any aggregate, list every non-aggregated field in GROUP BY, including fields used in CASE or functions"
+  R_AGGCURR: "When summing amounts or quantities, group by currency or unit, or convert first"
+  R_UNION: "All branches have the same element count, order, names and compatible types; annotate in the first branch"
+  R_PARAM: "Every parameter of a source view must be passed. CDS parameters are not optional"
+  R_CALCTYPE: "Give every calculated element an alias; cast where the result type must be fixed"
+  R_CUBE: "Cube measures have DefaultAggregation; dimensions use foreignKey associations to DIMENSION views"
+  R_QUERY: "Query view selects from a cube/dimension, sets axis annotations, and normally has no GROUP BY"
+  R_RELEASED: "Prefer released SAP views (I_*) to raw tables where one exists and fits"
+
+# Message wording is paraphrased and varies by release. Add real logs from your system here.
+errors:
+  E_REFINFO: {log: "<view>-<element> reference information missing or data type wrong (SD_CDS_ENTITY086)", cause: "CURR/QUAN element lacks its currency/unit reference", fix: "Select the currency/unit and add the Semantics annotations", rule: R_CURRQUAN}
+  E_SQLNAME_MISSING: {log: "SQL view name annotation is missing", cause: "No sqlViewName", fix: "Add it", rule: A_SQLVIEW}
+  E_NAME_EXISTS: {log: "Name already used by another object", cause: "SQL view or entity name taken", fix: "Choose a new unique name", rule: R_NAMES}
+  E_UNKNOWN_FIELD: {log: "Column or field is unknown", cause: "Misspelled, wrong alias, or not exposed by the base view", fix: "Copy the name from the base view source", rule: llm_instructions}
+  E_AMBIGUOUS: {log: "Column name is ambiguous", cause: "Unqualified field exists in two sources", fix: "Prefix the source alias", rule: R_ALIAS}
+  E_DUPLICATE: {log: "Element name defined more than once", cause: "Two outputs share an alias", fix: "Rename one", rule: R_ALIAS}
+  E_GROUPBY: {log: "Field must appear in GROUP BY or in an aggregate", cause: "Incomplete GROUP BY", fix: "Add the field or use ADT quick fix (Ctrl+1)", rule: R_GROUP}
+  E_PROJFIELD: {log: "Field used in association condition is not in the projection list", cause: "$projection reference to an unselected element", fix: "Select it using the same alias", rule: R_ASSOC_ON}
+  E_CARD: {log: "Warning: cardinality does not fit the ON condition", cause: "Declared cardinality and target keys disagree", fix: "Correct cardinality or condition", rule: R_CARD}
+  E_PARAM: {log: "Parameter was not supplied", cause: "Parameterized source used without values", fix: "Pass every parameter", rule: R_PARAM}
+  E_UNION: {log: "Union branches have incompatible types or names", cause: "Mismatched branches", fix: "Align and cast", rule: R_UNION}
+  E_CAST: {log: "Type conversion not supported / lengths incompatible", cause: "Invalid source-target cast", fix: "Cast to a compatible, long enough type; check the cast table for your release", rule: R_CALCTYPE}
+  E_DUPKEY: {log: "Duplicate keys or wrong row counts at runtime", cause: "Keys not unique after join", fix: "Extend keys, tighten join, or aggregate", rule: R_KEY}
+  E_NODCL: {log: "Warning: authorization check declared but no access control exists", cause: "#CHECK without DCL", fix: "Create a DCL role, or set #NOT_REQUIRED only if the data needs no protection", rule: A_AUTH}
+
+view_entity_delta:   # apply ONLY if the target is switched to DEFINE VIEW ENTITY
+  remove: ["@AbapCatalog.sqlViewName", "@AbapCatalog.preserveKey", "@AbapCatalog.compiler.compareFilter", "@Semantics.currencyCode", "@Semantics.unitOfMeasure"]
+  change:
+    - "define view -> define view entity; data definition name equals entity name"
+    - "@DefaultAggregation -> @Aggregation.default"
+    - "Amount and quantity reference annotations are strictly enforced"
+    - "Element annotations go before the element only"
+    - "Analytical query: define transient view entity <name> provider contract analytical_query as projection on <cube>; do not use @Analytics.query. Check availability on your release"
+
+edges:
+  - [VT_BASIC, feeds, VT_COMPOSITE]
+  - [VT_COMPOSITE, feeds, VT_CONSUMPTION]
+  - [VT_DIMENSION, associated_by, VT_CUBE]
+  - [VT_CUBE, feeds, VT_CONSUMPTION]
+  - [VT_CUBE, requires, A_AGG]
+  - [A_AGG, governed_by, R_CUBE]
+  - [A_QUERY, governed_by, R_QUERY]
+  - [S_PARAMETERS, governed_by, R_PARAM]
+  - [S_ASSOCIATION, governed_by, R_ASSOC_ON]
+  - [S_ASSOCIATION, governed_by, R_CARD]
+
+examples:
+  basic: |
+    @AbapCatalog.sqlViewName: 'ZVISOITEM'
+    @AbapCatalog.compiler.compareFilter: true
+    @AbapCatalog.preserveKey: true
+    @AccessControl.authorizationCheck: #NOT_REQUIRED
+    @EndUserText.label: 'Sales Order Item - Basic'
+    @VDM.viewType: #BASIC
+    define view ZI_SoItem
+      as select from vbap
+    {
+      key vbeln as SalesOrder,
+      key posnr as SalesOrderItem,
+          matnr as Material,
+          @Semantics.amount.currencyCode: 'Currency'
+          netwr as NetAmount,
+          @Semantics.currencyCode: true
+          waerk as Currency
+    }
+  cube: |
+    @AbapCatalog.sqlViewName: 'ZVISOCUBE'
+    @AccessControl.authorizationCheck: #NOT_REQUIRED
+    @EndUserText.label: 'Sales Order Item - Cube'
+    @VDM.viewType: #COMPOSITE
+    @Analytics.dataCategory: #CUBE
+    define view ZI_SoItemCube
+      as select from ZI_SoItem
+    {
+      key SalesOrder,
+      key SalesOrderItem,
+          Material,
+          @DefaultAggregation: #SUM
+          @Semantics.amount.currencyCode: 'Currency'
+          NetAmount,
+          @Semantics.currencyCode: true
+          Currency
+    }
+  query: |
+    @AbapCatalog.sqlViewName: 'ZVCSOQRY'
+    @AccessControl.authorizationCheck: #NOT_REQUIRED
+    @EndUserText.label: 'Sales by Material - Query'
+    @VDM.viewType: #CONSUMPTION
+    @Analytics.query: true
+    define view ZC_SalesByMaterialQry
+      as select from ZI_SoItemCube
+    {
+          @AnalyticsDetails.query.axis: #ROWS
+          Material,
+          @AnalyticsDetails.query.axis: #COLUMNS
+          @Semantics.amount.currencyCode: 'Currency'
+          NetAmount,
+          Currency
+    }
+
+final_checklist:
+  - "Every field exists in the supplied source"
+  - "Required annotations for the VT_ node are present"
+  - "sqlViewName <= 16 chars; view name <= 30"
+  - "Keys first and unique"
+  - "Amounts and quantities have references"
+  - "GROUP BY complete"
+  - "Association ON fields projected; cardinality consistent"
+  - "All parameters declared and passed"
+  - "No view-entity-only syntax"

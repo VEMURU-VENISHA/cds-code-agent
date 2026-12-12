@@ -1,0 +1,11 @@
+{
+  "2023_release": "SAP S/4HANA 2023 (ABAP 7.58 / SAP_BASIS 758)",
+  "2025_release": "SAP S/4HANA 2025 (ABAP 8.16 / SAP_BASIS 816)",
+  "common_annotation_names_count": 50,
+  "common_supported_count": 50,
+  "common_verified_count": 50,
+  "unknown_compatibility_count": 2,
+  "confirmed_release_difference_count": 0,
+  "not_extracted_in_2025": ["@Analytics.query", "@ObjectModel.representativeKey"],
+  "notes": "50 common annotation names across 2023 (52) and 2025 (50); @Analytics.query and @ObjectModel.representativeKey are NOT_EXTRACTED in 2025 (not marked unsupported)."
+}

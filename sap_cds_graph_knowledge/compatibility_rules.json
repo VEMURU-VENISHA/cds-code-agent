@@ -1,0 +1,17 @@
+{
+  "classic_define_view": {
+    "status": "OBSOLETE_FROM_757",
+    "required": ["@AbapCatalog.sqlViewName"],
+    "aggregation": "@DefaultAggregation"
+  },
+  "modern_define_view_entity": {
+    "status": "RECOMMENDED",
+    "forbidden": ["@AbapCatalog.sqlViewName", "@AbapCatalog.preserveKey", "@AbapCatalog.compiler.compareFilter"],
+    "aggregation": "@Aggregation.default"
+  },
+  "transient_analytical_projection": {
+    "syntax": "define transient view entity <name> provider contract analytical_query as projection on <cube>",
+    "forbidden": ["@Analytics.query"],
+    "mandatory_auth": "@AccessControl.authorizationCheck: #NOT_ALLOWED"
+  }
+}

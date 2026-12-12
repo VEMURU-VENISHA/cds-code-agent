@@ -1,0 +1,12 @@
+[
+  {"external_id": "A_AUTH", "existing_id": "accessControl_authorizationCheck", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "A_LABEL", "existing_id": "endUserText_label", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "A_VDM", "existing_id": "vdm_viewType", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "A_DATACAT", "existing_id": "analytics_dataCategory", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "A_AGG", "existing_id": "aggregation_default", "classification": "RELEASE_DEPENDENT"},
+  {"external_id": "A_QUERY", "existing_id": "analytics_query", "classification": "CLASSIC_CDS_ONLY"},
+  {"external_id": "A_SQLVIEW", "existing_id": "abapCatalog_sqlViewName", "classification": "CLASSIC_CDS_ONLY"},
+  {"external_id": "E_REFINFO", "existing_id": "ERR_MISSING_CURR_REF", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "E_CAST", "existing_id": "ERR_CAST_CUKY_UNSUPPORTED", "classification": "ALREADY_AVAILABLE"},
+  {"external_id": "view_entity_delta.remove.@Semantics.currencyCode", "existing_id": "semantics_currencyCode", "classification": "CONFLICTING_KNOWLEDGE", "note": "External YAML claims @Semantics.currencyCode is removed in View Entities, but S/4HANA Cube/Basic View Entities still use @Semantics.currencyCode: true on currency key fields."}
+]
