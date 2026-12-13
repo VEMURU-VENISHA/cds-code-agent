@@ -29,3 +29,9 @@ frontend/.vite/
 .vscode/
 .idea/
 *.swp
+
+# Confidential reference archives & extracted corporate sources
+reference_archives/*.zip
+reference_examples/imported/
+Sales Performance-1.zip
+Collections_Spec_Package.zip

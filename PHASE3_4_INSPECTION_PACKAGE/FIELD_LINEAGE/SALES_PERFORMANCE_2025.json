@@ -1,0 +1,840 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "VBRP"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "BillingDocument",
+        "source_entity": "VBRP",
+        "source_field": "VBELN",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDocumentItem",
+        "source_entity": "VBRP",
+        "source_field": "POSNR",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Product",
+        "source_entity": "VBRP",
+        "source_field": "MATNR",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "VBRP",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "VRKME",
+        "source_entity": "VBRP",
+        "source_field": "VRKME",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BilledQuantity",
+        "source_entity": "VBRP",
+        "source_field": "FKIMG",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "NetRevenue",
+        "source_entity": "VBRP",
+        "source_field": "NETWR",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "VBRK"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "VBELN",
+        "source_entity": "VBRK",
+        "source_field": "VBELN",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDate",
+        "source_entity": "VBRK",
+        "source_field": "FKDAT",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "VBRK",
+        "source_field": "VKORG",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "VBRK",
+        "source_field": "KUNAG",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Fksto",
+        "source_entity": "VBRK",
+        "source_field": "FKSTO",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "KNA1"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "KUNNR",
+        "source_entity": "KNA1",
+        "source_field": "KUNNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "CustomerName",
+        "source_entity": "KNA1",
+        "source_field": "NAME1",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "sources": [
+      "MAKT"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "MATNR",
+        "source_entity": "MAKT",
+        "source_field": "MATNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "SPRAS",
+        "source_entity": "MAKT",
+        "source_field": "SPRAS",
+        "inferred_type": "LANG",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "ProductDescription",
+        "source_entity": "MAKT",
+        "source_field": "MAKTX",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "sources": [
+      "TVKOT"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "SPRAS",
+        "source_entity": "TVKOT",
+        "source_field": "SPRAS",
+        "inferred_type": "LANG",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "VKORG",
+        "source_entity": "TVKOT",
+        "source_field": "VKORG",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganizationDescription",
+        "source_entity": "TVKOT",
+        "source_field": "VTEXT",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "sources": [
+      "ZI_KNA1_B"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "KUNNR",
+        "source_entity": "ZI_KNA1_B",
+        "source_field": "KUNNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "CustomerName",
+        "source_entity": "ZI_KNA1_B",
+        "source_field": "CustomerName",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "sources": [
+      "ZI_VBRP_B",
+      "ZI_VBRK_B",
+      "ZI_TVKOT_T",
+      "ZI_MAKT_T",
+      "ZI_KNA1_D"
+    ],
+    "joins": [
+      {
+        "join_type": "INNER JOIN",
+        "target_entity": "ZI_VBRK_B",
+        "alias": "J1_VBRK",
+        "on_condition": "Source.BillingDocument = J1_VBRK.VBELN",
+        "qualified_refs": [
+          [
+            "Source",
+            "BillingDocument"
+          ],
+          [
+            "J1_VBRK",
+            "VBELN"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_TVKOT_T",
+        "alias": "J2_TVKOT",
+        "on_condition": "J1_VBRK.SalesOrganization = J2_TVKOT.VKORG and J2_TVKOT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "J1_VBRK",
+            "SalesOrganization"
+          ],
+          [
+            "J2_TVKOT",
+            "VKORG"
+          ],
+          [
+            "J2_TVKOT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J3_MAKT",
+        "on_condition": "Source.Product = J3_MAKT.MATNR and J3_MAKT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "Source",
+            "Product"
+          ],
+          [
+            "J3_MAKT",
+            "MATNR"
+          ],
+          [
+            "J3_MAKT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_KNA1_D",
+        "alias": "J4_KNA1",
+        "on_condition": "J1_VBRK.Customer = J4_KNA1.KUNNR",
+        "qualified_refs": [
+          [
+            "J1_VBRK",
+            "Customer"
+          ],
+          [
+            "J4_KNA1",
+            "KUNNR"
+          ]
+        ],
+        "unqualified_refs": []
+      }
+    ],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "BillingDocument",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "BillingDocument",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDocumentItem",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "BillingDocumentItem",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Product",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "Product",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDate",
+        "source_entity": "ZI_VBRK_B",
+        "source_field": "BillingDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_VBRK_B",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_VBRK_B",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Fksto",
+        "source_entity": "ZI_VBRK_B",
+        "source_field": "Fksto",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganizationDescription",
+        "source_entity": "ZI_TVKOT_T",
+        "source_field": "SalesOrganizationDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ProductDescription",
+        "source_entity": "ZI_MAKT_T",
+        "source_field": "ProductDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CustomerName",
+        "source_entity": "ZI_KNA1_D",
+        "source_field": "CustomerName",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "VRKME",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "VRKME",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BilledQuantity",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "BilledQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "NetRevenue",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "NetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "sources": [
+      "ZI_SALES_COMP"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "BillingDocument",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "BillingDocument",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDocumentItem",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "BillingDocumentItem",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CustomerName",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "CustomerName",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Product",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "Product",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ProductDescription",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "ProductDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganizationDescription",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "SalesOrganizationDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDate",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "BillingDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalendarYear",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "CalendarYear",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalendarMonth",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "CalendarMonth",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DisplayCurrency",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "DisplayCurrency",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "VRKME",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "VRKME",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "NetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "NetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "BilledQuantity",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "BilledQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "NetRevenueInDisplayCurrency",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "NetRevenueInDisplayCurrency",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "CurrentYearNetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "CurrentYearNetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "PreviousYearNetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "PreviousYearNetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "sources": [
+      "ZI_SALES_PERFORMANCE_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "BillingDocument",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "BillingDocument",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDocumentItem",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "BillingDocumentItem",
+        "inferred_type": "NUMC",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CustomerName",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CustomerName",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Product",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "Product",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ProductDescription",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "ProductDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "SalesOrganizationDescription",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "SalesOrganizationDescription",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BillingDate",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "BillingDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalendarYear",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CalendarYear",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalendarMonth",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CalendarMonth",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DisplayCurrency",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "DisplayCurrency",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "VRKME",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "VRKME",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalcPriceUnit",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CalcPriceUnit",
+        "inferred_type": "DD_CDS_CALCULATED_UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "PercentUnit",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "PercentUnit",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "NetRevenue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "NetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BilledQuantity",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "BilledQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "NetRevenueInDisplayCurrency",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "NetRevenueInDisplayCurrency",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CurrentYearNetRevenue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CurrentYearNetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "PreviousYearNetRevenue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "PreviousYearNetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DistinctBillingDocumentCount",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "DistinctBillingDocumentCount",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      },
+      {
+        "alias": "DistinctCustomerCount",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "DistinctCustomerCount",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      },
+      {
+        "alias": "AverageSellingPrice",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "AverageSellingPrice",
+        "inferred_type": "DECFLOAT34",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      },
+      {
+        "alias": "YoYGrowthPercentage",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "YoYGrowthPercentage",
+        "inferred_type": "DECFLOAT34",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      },
+      {
+        "alias": "AverageInvoiceValue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "AverageInvoiceValue",
+        "inferred_type": "DECFLOAT34",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "cds_layer": "DCL",
+    "sources": [
+      "ZI_SALES_PERFORMANCE_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": []
+  }
+]

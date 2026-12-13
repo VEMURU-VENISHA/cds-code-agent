@@ -1,0 +1,2249 @@
+{
+  "static_validation": {
+    "passed": true,
+    "verification_label": "OFFLINE_VALIDATED",
+    "stages_executed": 20,
+    "errors": [],
+    "warnings": [],
+    "issues": [],
+    "per_object": {
+      "ZI_SALES_PERFORMANCE_CUBE": {
+        "validator": "StaticSyntaxValidator",
+        "status": "PASS",
+        "errors": [],
+        "warnings": [],
+        "evidence": [
+          "Re-parsed entity 'ZI_SALES_PERFORMANCE_CUBE' with 19 projected fields and 4 parameters."
+        ],
+        "suggested_correction": [],
+        "blocking": true
+      },
+      "ZI_VBRP_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_VBRK_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_KNA1_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_MAKT_T": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_TVKOT_T": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_KNA1_D": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_SALES_COMP": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZC_SALES_PERFORMANCE_Q": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZDCL_ZI_SALES_PERFORMANCE_CUBE": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      }
+    }
+  },
+  "cross_layer_validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "activation_order": [
+      "ZI_VBRP_B",
+      "ZI_VBRK_B",
+      "ZI_KNA1_B",
+      "ZI_MAKT_T",
+      "ZI_TVKOT_T",
+      "ZI_KNA1_D",
+      "ZI_SALES_COMP",
+      "ZI_SALES_PERFORMANCE_CUBE",
+      "ZC_SALES_PERFORMANCE_Q",
+      "ZDCL_ZI_SALES_PERFORMANCE_CUBE"
+    ],
+    "field_lineage": [
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.VBELN",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.POSNR",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.MATNR",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.FKIMG",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.NETWR",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.VBELN",
+        "target_alias": "VBELN",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.FKDAT",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.VKORG",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.KUNAG",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.FKSTO",
+        "target_alias": "Fksto",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_B",
+        "layer": "BASIC",
+        "source_object": "KNA1",
+        "source_expression": "Source.KUNNR",
+        "target_alias": "KUNNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_B",
+        "layer": "BASIC",
+        "source_object": "KNA1",
+        "source_expression": "Source.NAME1",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.MATNR",
+        "target_alias": "MATNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.SPRAS",
+        "target_alias": "SPRAS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.MAKTX",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.SPRAS",
+        "target_alias": "SPRAS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.VKORG",
+        "target_alias": "VKORG",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.VTEXT",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_D",
+        "layer": "DIMENSION",
+        "source_object": "ZI_KNA1_B",
+        "source_expression": "Source.KUNNR",
+        "target_alias": "KUNNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_D",
+        "layer": "DIMENSION",
+        "source_object": "ZI_KNA1_B",
+        "source_expression": "Source.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.Fksto",
+        "target_alias": "Fksto",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J2_TVKOT.SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J3_MAKT.ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J4_KNA1.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 )",
+        "target_alias": "CalendarYear",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 5, 2 )",
+        "target_alias": "CalendarMonth",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "$parameters.P_DisplayCurrency",
+        "target_alias": "DisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' )",
+        "target_alias": "NetRevenueInDisplayCurrency",
+        "currency_reference": "DisplayCurrency",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_CurrentYear then Source.NetRevenue else cast( 0 as abap.curr(15,2) ) end",
+        "target_alias": "CurrentYearNetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_PreviousYear then Source.NetRevenue else cast( 0 as abap.curr(15,2) ) end",
+        "target_alias": "PreviousYearNetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalendarYear",
+        "target_alias": "CalendarYear",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalendarMonth",
+        "target_alias": "CalendarMonth",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "DisplayCurrency",
+        "target_alias": "DisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalcPriceUnit",
+        "target_alias": "CalcPriceUnit",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( '%' as abap.unit( 3 ) )",
+        "target_alias": "PercentUnit",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "NetRevenueInDisplayCurrency",
+        "target_alias": "NetRevenueInDisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CurrentYearNetRevenue",
+        "target_alias": "CurrentYearNetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "PreviousYearNetRevenue",
+        "target_alias": "PreviousYearNetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( 1 as abap.int4 )",
+        "target_alias": "DistinctBillingDocumentCount",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( 1 as abap.int4 )",
+        "target_alias": "DistinctCustomerCount",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenue ), total => BilledQuantity )",
+        "target_alias": "AverageSellingPrice",
+        "currency_reference": null,
+        "quantity_unit_reference": "CalcPriceUnit",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( CurrentYearNetRevenue ) - curr_to_decfloat_amount( PreviousYearNetRevenue ), total => curr_to_decfloat_amount( PreviousYearNetRevenue ) ) * 100",
+        "target_alias": "YoYGrowthPercentage",
+        "currency_reference": null,
+        "quantity_unit_reference": "PercentUnit",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenue ), total => $projection.DistinctBillingDocumentCount )",
+        "target_alias": "AverageInvoiceValue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      }
+    ],
+    "kpi_lineage": [
+      {
+        "kpi_name": "AverageSellingPrice",
+        "business_formula": "Aggregated Revenue / Compatible Aggregated Quantity.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "YoYGrowthPercentage",
+        "business_formula": "(Current Year Revenue - Previous Year Revenue) / Previous Year Revenue * 100.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "DistinctBillingDocumentCount",
+        "business_formula": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "DistinctCustomerCount",
+        "business_formula": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "AverageInvoiceValue",
+        "business_formula": "Aggregated Revenue / Distinct Invoice Count.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      }
+    ]
+  }
+}

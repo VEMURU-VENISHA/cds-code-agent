@@ -1,0 +1,53 @@
+{
+  "scenario_id": "INVENTORY",
+  "sap_release": "2025",
+  "workflow_id": "wf-33618293cc",
+  "execution_mode": "DETERMINISTIC_BASELINE",
+  "gemini_status": "PENDING_QUOTA_RESET",
+  "pause1_status": "WAITING_FOR_REQUIREMENT_APPROVAL",
+  "pause1_stage": "waiting_for_requirement_approval",
+  "selected_tables": [
+    "MARD",
+    "MBEW"
+  ],
+  "rejected_tables": [],
+  "gap_unresolved": [],
+  "arch_objects": [
+    {
+      "object_name": "ZI_MARD_B",
+      "cds_layer": "BASIC",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_MBEW_B",
+      "cds_layer": "BASIC",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_INVENTORY_COMP",
+      "cds_layer": "COMPOSITE",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+      "cds_layer": "CUBE",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+      "cds_layer": "CONSUMPTION",
+      "entity_type": "PROJECTION_VIEW"
+    },
+    {
+      "object_name": "ZDCL_ZI_INVENTORY_ANALYTICS_CU",
+      "cds_layer": "DCL",
+      "entity_type": "VIEW_ENTITY"
+    }
+  ],
+  "pause2_status": "WAITING_FOR_DEPLOYMENT_APPROVAL",
+  "pause2_stage": "waiting_for_deployment_approval",
+  "artifact_count": 6,
+  "static_validation_passed": true,
+  "cross_layer_passed": true,
+  "sap_verification_status": "PENDING_LIVE_SAP_S3D_CONNECTION"
+}

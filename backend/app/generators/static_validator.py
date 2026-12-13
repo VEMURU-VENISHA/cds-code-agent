@@ -4,6 +4,8 @@ import re
 
 from app.analysis.field_classifier import FieldClassifier
 from app.extraction.ddl_parser import DDLParser
+from app.knowledge.datatypes_casts_registry import evaluate_cast_compatibility
+from app.knowledge.functions_expressions_registry import check_function_usage
 from app.knowledge.registry_service import KnowledgeBaseService
 from app.models.common import AnalyticalRole, CheckStatus
 from app.models.planning import CubeGenerationPlan
@@ -11,12 +13,12 @@ from app.models.validation import ValidatorResult
 
 
 class StaticDDLValidator:
-    """Re-parses generated Cube DDL and validates syntax structure and plan conformance."""
+    """Re-parses generated Cube DDL and validates syntax structure, KB rules, and plan conformance."""
 
     def __init__(self, kb: KnowledgeBaseService) -> None:
         self.kb = kb
 
-    def validate(self, ddl_code: str, plan: CubeGenerationPlan) -> ValidatorResult:
+    def validate(self, ddl_code: str, plan: CubeGenerationPlan, release: str = "2023") -> ValidatorResult:
         errors: list[str] = []
         warnings: list[str] = []
         evidence: list[str] = []
@@ -27,6 +29,8 @@ class StaticDDLValidator:
             errors.append("Generated DDL contains unresolved template placeholders.")
         if re.search(r"(?is)\bwith\s+parameters\s+as\s+select\b", ddl_code):
             errors.append("Empty 'with parameters' clause detected.")
+        if re.search(r"^\s*@[^\n]+,\s*$", ddl_code, re.MULTILINE):
+            errors.append("Trailing comma detected after annotation line.")
 
         # 2. Balanced parentheses & braces outside string literals
         paren_depth = 0
@@ -54,16 +58,34 @@ class StaticDDLValidator:
         if re.search(r",\s*\}", ddl_code):
             errors.append("Trailing comma detected before closing projection brace '}'.")
 
-        # 4. Forbidden functions / annotations in Cube scope
+        # 4. Forbidden functions / annotations in Cube scope & KB function checks
         if re.search(r"(?i)\bndiv0\s*\(", ddl_code):
+            fn_chk = check_function_usage("NDIV0", release=release, expression_context="ABAP_CDS_SELECT_LIST")
             errors.append("Unsupported function NDIV0() detected in ABAP CDS DDL.")
-            suggestions.append("Use CASE WHEN divisor <> 0 THEN ... or defer ratio to Consumption.")
+            if fn_chk.get("reason"):
+                suggestions.append(fn_chk["reason"])
+            else:
+                suggestions.append("Use CASE WHEN divisor <> 0 THEN ... or defer ratio to Consumption.")
         if re.search(r"(?i)@Analytics\.query\s*:", ddl_code):
             errors.append("Consumption annotation @Analytics.query is forbidden inside Cube DDL.")
         if re.search(r"(?i)PERCENTAGEUNIT|CALCULATEDCURRENCYUNIT", ddl_code):
             errors.append("Unverified synthetic unit PERCENTAGEUNIT/CALCULATEDCURRENCYUNIT referenced.")
         if re.search(r"(?i)@Datasphere", ddl_code):
             errors.append("Datasphere annotations are out of scope.")
+
+        # 4b. Direct CAST to DECFLOAT/FLTP or ABAP.CUKY checks via KB datatypes_casts_registry
+        for m in re.finditer(r"(?i)cast\s*\(\s*([^)]+?)\s+as\s+abap\.([a-z0-9_]+)", ddl_code):
+            inner_expr, target_type = m.group(1).strip(), m.group(2).upper()
+            if target_type == "CUKY":
+                allowed, _, reason = evaluate_cast_compatibility("CURR", "CUKY")
+                if not allowed:
+                    loc = DDLParser.find_location(ddl_code, m.group(0))
+                    errors.append(
+                        f"Line {loc[0] if loc else '?'}: CAST to abap.cuky on '{inner_expr}' is disallowed ({reason})."
+                    )
+        # Check untyped CASE zero literals when monetary/decimal branch exists
+        if re.search(r"(?is)\belse\s+0\b", ddl_code) and re.search(r"(?is)\bcase\b", ddl_code):
+            warnings.append("Untyped integer literal '0' inside CASE ELSE branch; cast explicitly if monetary/decimal branches coexist.")
 
         # 5. Re-parse DDL and verify alignment with plan
         parsed = DDLParser.parse(ddl_code, cds_name_hint=plan.cube_name, sap_system_id=plan.target_system)

@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "bsid_only_historical_blocked": true,
+  "bsid_blocking_errors": [
+    "COLLECTIONS_HISTORICAL_SOURCE_UNAVAILABLE: Historical open-item / outstanding balance reporting requires cleared-item history (e.g. BSAD/ACDOCA/BSEG with AUGDT clearing date); BSID holds current open items only and cannot reconstruct past snapshots."
+  ],
+  "bsad_historical_status": "WAITING_FOR_DEPLOYMENT_APPROVAL",
+  "bsad_augdt_filter_emitted": true,
+  "bsad_basic_ddl": "@EndUserText.label: 'Basic view over BSAD (ITEM)'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_BSAD_B\n  with parameters\n    P_KeyDate : abap.dats\n  as select from BSAD as Source\n{\n  key Source.BUKRS as Companycode,\n  key Source.GJAHR as Fiscalyear,\n  key Source.BELNR as BELNR,\n  key Source.BUZEI as BUZEI,\n      Source.KUNNR as Customer,\n      Source.BUDAT as Budat,\n      Source.AUGDT as ClearingDate,\n      Source.NETDT as DueDate,\n      @Semantics.currencyCode: true\n      Source.WAERS as WAERS,\n      @Semantics.amount.currencyCode: 'WAERS'\n      Source.DMBTR as OpenAmount\n}\nwhere BUDAT <= $parameters.P_KeyDate and ( AUGDT is initial or AUGDT > $parameters.P_KeyDate )\n",
+  "numerical_open_balance_2024_02_28": 2500.0,
+  "numerical_open_balance_2024_04_01": 0
+}

@@ -1,0 +1,5126 @@
+{
+  "cross_layer_validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "activation_order": [
+      "ZI_VBRP_B",
+      "ZI_VBRK_B",
+      "ZI_KNA1_B",
+      "ZI_MAKT_T",
+      "ZI_TVKOT_T",
+      "ZI_KNA1_D",
+      "ZI_SALES_COMP",
+      "ZI_SALES_PERFORMANCE_CUBE",
+      "ZC_SALES_PERFORMANCE_Q",
+      "ZDCL_SALES_PERFORMANCE"
+    ],
+    "field_lineage": [
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.VBELN",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.POSNR",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.MATNR",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.FKIMG",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRP_B",
+        "layer": "BASIC",
+        "source_object": "VBRP",
+        "source_expression": "Source.NETWR",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.VBELN",
+        "target_alias": "VBELN",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.FKDAT",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.VKORG",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.KUNAG",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_VBRK_B",
+        "layer": "BASIC",
+        "source_object": "VBRK",
+        "source_expression": "Source.FKSTO",
+        "target_alias": "Fksto",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_B",
+        "layer": "BASIC",
+        "source_object": "KNA1",
+        "source_expression": "Source.KUNNR",
+        "target_alias": "KUNNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_B",
+        "layer": "BASIC",
+        "source_object": "KNA1",
+        "source_expression": "Source.NAME1",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.MATNR",
+        "target_alias": "MATNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.SPRAS",
+        "target_alias": "SPRAS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MAKT_T",
+        "layer": "TEXT",
+        "source_object": "MAKT",
+        "source_expression": "Source.MAKTX",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.SPRAS",
+        "target_alias": "SPRAS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.VKORG",
+        "target_alias": "VKORG",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_TVKOT_T",
+        "layer": "TEXT",
+        "source_object": "TVKOT",
+        "source_expression": "Source.VTEXT",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_D",
+        "layer": "DIMENSION",
+        "source_object": "ZI_KNA1_B",
+        "source_expression": "Source.KUNNR",
+        "target_alias": "KUNNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_KNA1_D",
+        "layer": "DIMENSION",
+        "source_object": "ZI_KNA1_B",
+        "source_expression": "Source.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J1_VBRK.Fksto",
+        "target_alias": "Fksto",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J2_TVKOT.SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J3_MAKT.ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "J4_KNA1.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_VBRP_B",
+        "source_expression": "Source.NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 )",
+        "target_alias": "CalendarYear",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 5, 2 )",
+        "target_alias": "CalendarMonth",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "$parameters.P_DisplayCurrency",
+        "target_alias": "DisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "Source.BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "VRKME",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' )",
+        "target_alias": "NetRevenueInDisplayCurrency",
+        "currency_reference": "DisplayCurrency",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_CurrentYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+        "target_alias": "CurrentYearNetRevenue",
+        "currency_reference": "DisplayCurrency",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_SALES_COMP",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_PreviousYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+        "target_alias": "PreviousYearNetRevenue",
+        "currency_reference": "DisplayCurrency",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDocument",
+        "target_alias": "BillingDocument",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDocumentItem",
+        "target_alias": "BillingDocumentItem",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "Customer",
+        "target_alias": "Customer",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CustomerName",
+        "target_alias": "CustomerName",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "Product",
+        "target_alias": "Product",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ProductDescription",
+        "target_alias": "ProductDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "SalesOrganization",
+        "target_alias": "SalesOrganization",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "SalesOrganizationDescription",
+        "target_alias": "SalesOrganizationDescription",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BillingDate",
+        "target_alias": "BillingDate",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalendarYear",
+        "target_alias": "CalendarYear",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalendarMonth",
+        "target_alias": "CalendarMonth",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "WAERK",
+        "target_alias": "WAERK",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "DisplayCurrency",
+        "target_alias": "DisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "VRKME",
+        "target_alias": "VRKME",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CalcPriceUnit",
+        "target_alias": "CalcPriceUnit",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( '%' as abap.unit( 3 ) )",
+        "target_alias": "PercentUnit",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "NetRevenue",
+        "target_alias": "NetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "BilledQuantity",
+        "target_alias": "BilledQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "NetRevenueInDisplayCurrency",
+        "target_alias": "NetRevenueInDisplayCurrency",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "CurrentYearNetRevenue",
+        "target_alias": "CurrentYearNetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "PreviousYearNetRevenue",
+        "target_alias": "PreviousYearNetRevenue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( 1 as abap.int4 )",
+        "target_alias": "DistinctBillingDocumentCount",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "cast( 1 as abap.int4 )",
+        "target_alias": "DistinctCustomerCount",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenueInDisplayCurrency ), total => BilledQuantity )",
+        "target_alias": "AverageSellingPrice",
+        "currency_reference": null,
+        "quantity_unit_reference": "CalcPriceUnit",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( CurrentYearNetRevenue ) - curr_to_decfloat_amount( PreviousYearNetRevenue ), total => curr_to_decfloat_amount( PreviousYearNetRevenue ) ) * 100",
+        "target_alias": "YoYGrowthPercentage",
+        "currency_reference": null,
+        "quantity_unit_reference": "PercentUnit",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenueInDisplayCurrency ), total => $projection.DistinctBillingDocumentCount )",
+        "target_alias": "AverageInvoiceValue",
+        "currency_reference": "DisplayCurrency",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      }
+    ],
+    "kpi_lineage": [
+      {
+        "kpi_name": "AverageSellingPrice",
+        "business_formula": "Aggregated Revenue / Compatible Aggregated Quantity.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "YoYGrowthPercentage",
+        "business_formula": "(Current Year Revenue - Previous Year Revenue) / Previous Year Revenue * 100.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "DistinctBillingDocumentCount",
+        "business_formula": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "DistinctCustomerCount",
+        "business_formula": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      },
+      {
+        "kpi_name": "AverageInvoiceValue",
+        "business_formula": "Aggregated Revenue / Distinct Invoice Count.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_SALES_PERFORMANCE_Q"
+        ],
+        "covered": true
+      }
+    ]
+  },
+  "validation_20_stage": {
+    "passed": true,
+    "verification_label": "OFFLINE_VALIDATED",
+    "stages_executed": 20,
+    "errors": [],
+    "warnings": [],
+    "issues": [],
+    "per_object": {
+      "ZI_VBRP_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_VBRK_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_KNA1_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_MAKT_T": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_TVKOT_T": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_KNA1_D": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_SALES_COMP": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_SALES_PERFORMANCE_CUBE": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZC_SALES_PERFORMANCE_Q": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZDCL_SALES_PERFORMANCE": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      }
+    },
+    "parsed_output_schemas": {
+      "ZI_VBRP_B": {
+        "object_name": "ZI_VBRP_B",
+        "cds_layer": "BASIC",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "VBRP",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "VBRP"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "BillingDocument",
+            "source_entity": "VBRP",
+            "source_field": "VBELN",
+            "source_expression": "Source.VBELN",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VBELN"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDocumentItem",
+            "source_entity": "VBRP",
+            "source_field": "POSNR",
+            "source_expression": "Source.POSNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "POSNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Product",
+            "source_entity": "VBRP",
+            "source_field": "MATNR",
+            "source_expression": "Source.MATNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MATNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERK",
+            "source_entity": "VBRP",
+            "source_field": "WAERK",
+            "source_expression": "Source.WAERK",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERK"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "VRKME",
+            "source_entity": "VBRP",
+            "source_field": "VRKME",
+            "source_expression": "Source.VRKME",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VRKME"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BilledQuantity",
+            "source_entity": "VBRP",
+            "source_field": "FKIMG",
+            "source_expression": "Source.FKIMG",
+            "referenced_qualified": [
+              [
+                "Source",
+                "FKIMG"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "VRKME",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenue",
+            "source_entity": "VBRP",
+            "source_field": "NETWR",
+            "source_expression": "Source.NETWR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "NETWR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERK",
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "BillingDocument",
+          "BillingDocumentItem",
+          "Product",
+          "WAERK",
+          "VRKME",
+          "BilledQuantity",
+          "NetRevenue"
+        ],
+        "keys": [
+          "BillingDocument",
+          "BillingDocumentItem"
+        ],
+        "currency_references": [
+          "WAERK"
+        ],
+        "unit_references": [
+          "VRKME"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_VBRK_B": {
+        "object_name": "ZI_VBRK_B",
+        "cds_layer": "BASIC",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "VBRK",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "VBRK"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "FKSTO <> 'X'",
+        "where_referenced_identifiers": [
+          [
+            "Source",
+            "FKSTO"
+          ]
+        ],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "VBELN",
+            "source_entity": "VBRK",
+            "source_field": "VBELN",
+            "source_expression": "Source.VBELN",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VBELN"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDate",
+            "source_entity": "VBRK",
+            "source_field": "FKDAT",
+            "source_expression": "Source.FKDAT",
+            "referenced_qualified": [
+              [
+                "Source",
+                "FKDAT"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganization",
+            "source_entity": "VBRK",
+            "source_field": "VKORG",
+            "source_expression": "Source.VKORG",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VKORG"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Customer",
+            "source_entity": "VBRK",
+            "source_field": "KUNAG",
+            "source_expression": "Source.KUNAG",
+            "referenced_qualified": [
+              [
+                "Source",
+                "KUNAG"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Fksto",
+            "source_entity": "VBRK",
+            "source_field": "FKSTO",
+            "source_expression": "Source.FKSTO",
+            "referenced_qualified": [
+              [
+                "Source",
+                "FKSTO"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "VBELN",
+          "BillingDate",
+          "SalesOrganization",
+          "Customer",
+          "Fksto"
+        ],
+        "keys": [
+          "VBELN"
+        ],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_KNA1_B": {
+        "object_name": "ZI_KNA1_B",
+        "cds_layer": "BASIC",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "KNA1",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "KNA1"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "KUNNR",
+            "source_entity": "KNA1",
+            "source_field": "KUNNR",
+            "source_expression": "Source.KUNNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "KUNNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CustomerName",
+            "source_entity": "KNA1",
+            "source_field": "NAME1",
+            "source_expression": "Source.NAME1",
+            "referenced_qualified": [
+              [
+                "Source",
+                "NAME1"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "KUNNR",
+          "CustomerName"
+        ],
+        "keys": [
+          "KUNNR"
+        ],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_MAKT_T": {
+        "object_name": "ZI_MAKT_T",
+        "cds_layer": "TEXT",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "MAKT",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "MAKT"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "MATNR",
+            "source_entity": "MAKT",
+            "source_field": "MATNR",
+            "source_expression": "Source.MATNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MATNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SPRAS",
+            "source_entity": "MAKT",
+            "source_field": "SPRAS",
+            "source_expression": "Source.SPRAS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "SPRAS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ProductDescription",
+            "source_entity": "MAKT",
+            "source_field": "MAKTX",
+            "source_expression": "Source.MAKTX",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MAKTX"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "MATNR",
+          "SPRAS",
+          "ProductDescription"
+        ],
+        "keys": [
+          "MATNR",
+          "SPRAS"
+        ],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "#NOT_REQUIRED",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_TVKOT_T": {
+        "object_name": "ZI_TVKOT_T",
+        "cds_layer": "TEXT",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "TVKOT",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "TVKOT"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "SPRAS",
+            "source_entity": "TVKOT",
+            "source_field": "SPRAS",
+            "source_expression": "Source.SPRAS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "SPRAS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "VKORG",
+            "source_entity": "TVKOT",
+            "source_field": "VKORG",
+            "source_expression": "Source.VKORG",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VKORG"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganizationDescription",
+            "source_entity": "TVKOT",
+            "source_field": "VTEXT",
+            "source_expression": "Source.VTEXT",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VTEXT"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "SPRAS",
+          "VKORG",
+          "SalesOrganizationDescription"
+        ],
+        "keys": [
+          "SPRAS",
+          "VKORG"
+        ],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "#NOT_REQUIRED",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_KNA1_D": {
+        "object_name": "ZI_KNA1_D",
+        "cds_layer": "DIMENSION",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_KNA1_B",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "ZI_KNA1_B"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "KUNNR",
+            "source_entity": "ZI_KNA1_B",
+            "source_field": "KUNNR",
+            "source_expression": "Source.KUNNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "KUNNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CustomerName",
+            "source_entity": "ZI_KNA1_B",
+            "source_field": "CustomerName",
+            "source_expression": "Source.CustomerName",
+            "referenced_qualified": [
+              [
+                "Source",
+                "CustomerName"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "KUNNR",
+          "CustomerName"
+        ],
+        "keys": [
+          "KUNNR"
+        ],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_SALES_COMP": {
+        "object_name": "ZI_SALES_COMP",
+        "cds_layer": "COMPOSITE",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_VBRP_B",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "ZI_VBRP_B",
+          "ZI_VBRK_B",
+          "ZI_TVKOT_T",
+          "ZI_MAKT_T",
+          "ZI_KNA1_D"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [
+          {
+            "join_type": "INNER JOIN",
+            "target_entity": "ZI_VBRK_B",
+            "alias": "J1_VBRK",
+            "on_condition": "Source.BillingDocument = J1_VBRK.VBELN",
+            "qualified_refs": [
+              [
+                "Source",
+                "BillingDocument"
+              ],
+              [
+                "J1_VBRK",
+                "VBELN"
+              ]
+            ],
+            "unqualified_refs": []
+          },
+          {
+            "join_type": "LEFT OUTER JOIN",
+            "target_entity": "ZI_TVKOT_T",
+            "alias": "J2_TVKOT",
+            "on_condition": "J1_VBRK.SalesOrganization = J2_TVKOT.VKORG and J2_TVKOT.SPRAS = $session.system_language",
+            "qualified_refs": [
+              [
+                "J1_VBRK",
+                "SalesOrganization"
+              ],
+              [
+                "J2_TVKOT",
+                "VKORG"
+              ],
+              [
+                "J2_TVKOT",
+                "SPRAS"
+              ]
+            ],
+            "unqualified_refs": []
+          },
+          {
+            "join_type": "LEFT OUTER JOIN",
+            "target_entity": "ZI_MAKT_T",
+            "alias": "J3_MAKT",
+            "on_condition": "Source.Product = J3_MAKT.MATNR and J3_MAKT.SPRAS = $session.system_language",
+            "qualified_refs": [
+              [
+                "Source",
+                "Product"
+              ],
+              [
+                "J3_MAKT",
+                "MATNR"
+              ],
+              [
+                "J3_MAKT",
+                "SPRAS"
+              ]
+            ],
+            "unqualified_refs": []
+          },
+          {
+            "join_type": "LEFT OUTER JOIN",
+            "target_entity": "ZI_KNA1_D",
+            "alias": "J4_KNA1",
+            "on_condition": "J1_VBRK.Customer = J4_KNA1.KUNNR",
+            "qualified_refs": [
+              [
+                "J1_VBRK",
+                "Customer"
+              ],
+              [
+                "J4_KNA1",
+                "KUNNR"
+              ]
+            ],
+            "unqualified_refs": []
+          }
+        ],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "BillingDocument",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "BillingDocument",
+            "source_expression": "Source.BillingDocument",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDocument"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDocumentItem",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "BillingDocumentItem",
+            "source_expression": "Source.BillingDocumentItem",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDocumentItem"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Product",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "Product",
+            "source_expression": "Source.Product",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Product"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDate",
+            "source_entity": "ZI_VBRK_B",
+            "source_field": "BillingDate",
+            "source_expression": "J1_VBRK.BillingDate",
+            "referenced_qualified": [
+              [
+                "J1_VBRK",
+                "BillingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganization",
+            "source_entity": "ZI_VBRK_B",
+            "source_field": "SalesOrganization",
+            "source_expression": "J1_VBRK.SalesOrganization",
+            "referenced_qualified": [
+              [
+                "J1_VBRK",
+                "SalesOrganization"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Customer",
+            "source_entity": "ZI_VBRK_B",
+            "source_field": "Customer",
+            "source_expression": "J1_VBRK.Customer",
+            "referenced_qualified": [
+              [
+                "J1_VBRK",
+                "Customer"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Fksto",
+            "source_entity": "ZI_VBRK_B",
+            "source_field": "Fksto",
+            "source_expression": "J1_VBRK.Fksto",
+            "referenced_qualified": [
+              [
+                "J1_VBRK",
+                "Fksto"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganizationDescription",
+            "source_entity": "ZI_TVKOT_T",
+            "source_field": "SalesOrganizationDescription",
+            "source_expression": "J2_TVKOT.SalesOrganizationDescription",
+            "referenced_qualified": [
+              [
+                "J2_TVKOT",
+                "SalesOrganizationDescription"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ProductDescription",
+            "source_entity": "ZI_MAKT_T",
+            "source_field": "ProductDescription",
+            "source_expression": "J3_MAKT.ProductDescription",
+            "referenced_qualified": [
+              [
+                "J3_MAKT",
+                "ProductDescription"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CustomerName",
+            "source_entity": "ZI_KNA1_D",
+            "source_field": "CustomerName",
+            "source_expression": "J4_KNA1.CustomerName",
+            "referenced_qualified": [
+              [
+                "J4_KNA1",
+                "CustomerName"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERK",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "WAERK",
+            "source_expression": "Source.WAERK",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERK"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "VRKME",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "VRKME",
+            "source_expression": "Source.VRKME",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VRKME"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BilledQuantity",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "BilledQuantity",
+            "source_expression": "Source.BilledQuantity",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BilledQuantity"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "VRKME",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenue",
+            "source_entity": "ZI_VBRP_B",
+            "source_field": "NetRevenue",
+            "source_expression": "Source.NetRevenue",
+            "referenced_qualified": [
+              [
+                "Source",
+                "NetRevenue"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERK",
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "BillingDocument",
+          "BillingDocumentItem",
+          "Product",
+          "BillingDate",
+          "SalesOrganization",
+          "Customer",
+          "Fksto",
+          "SalesOrganizationDescription",
+          "ProductDescription",
+          "CustomerName",
+          "WAERK",
+          "VRKME",
+          "BilledQuantity",
+          "NetRevenue"
+        ],
+        "keys": [
+          "BillingDocument",
+          "BillingDocumentItem"
+        ],
+        "currency_references": [
+          "WAERK"
+        ],
+        "unit_references": [
+          "VRKME"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_SALES_PERFORMANCE_CUBE": {
+        "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+        "cds_layer": "CUBE",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_SALES_COMP",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "ZI_SALES_COMP"
+        ],
+        "parameters": {
+          "P_DisplayCurrency": "vdm_v_display_currency",
+          "P_ExchangeRateType": "kurst",
+          "P_CurrentYear": "abap.numc(4)",
+          "P_PreviousYear": "abap.numc(4)"
+        },
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "BillingDocument",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "BillingDocument",
+            "source_expression": "Source.BillingDocument",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDocument"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDocumentItem",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "BillingDocumentItem",
+            "source_expression": "Source.BillingDocumentItem",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDocumentItem"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Customer",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "Customer",
+            "source_expression": "Source.Customer",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Customer"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CustomerName",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "CustomerName",
+            "source_expression": "Source.CustomerName",
+            "referenced_qualified": [
+              [
+                "Source",
+                "CustomerName"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Product",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "Product",
+            "source_expression": "Source.Product",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Product"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ProductDescription",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "ProductDescription",
+            "source_expression": "Source.ProductDescription",
+            "referenced_qualified": [
+              [
+                "Source",
+                "ProductDescription"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganization",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "SalesOrganization",
+            "source_expression": "Source.SalesOrganization",
+            "referenced_qualified": [
+              [
+                "Source",
+                "SalesOrganization"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganizationDescription",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "SalesOrganizationDescription",
+            "source_expression": "Source.SalesOrganizationDescription",
+            "referenced_qualified": [
+              [
+                "Source",
+                "SalesOrganizationDescription"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDate",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "BillingDate",
+            "source_expression": "Source.BillingDate",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalendarYear",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "CalendarYear",
+            "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 )",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalendarMonth",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "CalendarMonth",
+            "source_expression": "substring( cast( Source.BillingDate as abap.char(8) ), 5, 2 )",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERK",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "WAERK",
+            "source_expression": "Source.WAERK",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERK"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "DisplayCurrency",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "DisplayCurrency",
+            "source_expression": "$parameters.P_DisplayCurrency",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_TARGET",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "VRKME",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "VRKME",
+            "source_expression": "Source.VRKME",
+            "referenced_qualified": [
+              [
+                "Source",
+                "VRKME"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenue",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "NetRevenue",
+            "source_expression": "Source.NetRevenue",
+            "referenced_qualified": [
+              [
+                "Source",
+                "NetRevenue"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERK",
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BilledQuantity",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "BilledQuantity",
+            "source_expression": "Source.BilledQuantity",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BilledQuantity"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "VRKME",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenueInDisplayCurrency",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "NetRevenueInDisplayCurrency",
+            "source_expression": "currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' )",
+            "referenced_qualified": [
+              [
+                "Source",
+                "NetRevenue"
+              ],
+              [
+                "Source",
+                "WAERK"
+              ],
+              [
+                "Source",
+                "BillingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": "DisplayCurrency",
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentYearNetRevenue",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "CurrentYearNetRevenue",
+            "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_CurrentYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDate"
+              ],
+              [
+                "Source",
+                "NetRevenue"
+              ],
+              [
+                "Source",
+                "WAERK"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": "DisplayCurrency",
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "PreviousYearNetRevenue",
+            "source_entity": "ZI_SALES_COMP",
+            "source_field": "PreviousYearNetRevenue",
+            "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_PreviousYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BillingDate"
+              ],
+              [
+                "Source",
+                "NetRevenue"
+              ],
+              [
+                "Source",
+                "WAERK"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": "DisplayCurrency",
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "BillingDocument",
+          "BillingDocumentItem",
+          "Customer",
+          "CustomerName",
+          "Product",
+          "ProductDescription",
+          "SalesOrganization",
+          "SalesOrganizationDescription",
+          "BillingDate",
+          "CalendarYear",
+          "CalendarMonth",
+          "WAERK",
+          "DisplayCurrency",
+          "VRKME",
+          "NetRevenue",
+          "BilledQuantity",
+          "NetRevenueInDisplayCurrency",
+          "CurrentYearNetRevenue",
+          "PreviousYearNetRevenue"
+        ],
+        "keys": [
+          "BillingDocument",
+          "BillingDocumentItem"
+        ],
+        "currency_references": [
+          "WAERK",
+          "DisplayCurrency"
+        ],
+        "unit_references": [
+          "VRKME"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZC_SALES_PERFORMANCE_Q": {
+        "object_name": "ZC_SALES_PERFORMANCE_Q",
+        "cds_layer": "CONSUMPTION",
+        "entity_type": "PROJECTION_VIEW",
+        "primary_source": "ZI_SALES_PERFORMANCE_CUBE",
+        "primary_alias": "",
+        "source_dependencies": [
+          "ZI_SALES_PERFORMANCE_CUBE"
+        ],
+        "parameters": {
+          "P_DisplayCurrency": "vdm_v_display_currency",
+          "P_ExchangeRateType": "kurst",
+          "P_CurrentYear": "abap.numc(4)",
+          "P_PreviousYear": "abap.numc(4)"
+        },
+        "parameter_forwarding_calls": {
+          "ZI_SALES_PERFORMANCE_CUBE": {
+            "P_DisplayCurrency": "$parameters.P_DisplayCurrency",
+            "P_ExchangeRateType": "$parameters.P_ExchangeRateType",
+            "P_CurrentYear": "$parameters.P_CurrentYear",
+            "P_PreviousYear": "$parameters.P_PreviousYear"
+          }
+        },
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "BillingDocument",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "BillingDocument",
+            "source_expression": "BillingDocument",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "BillingDocument"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDocumentItem",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "BillingDocumentItem",
+            "source_expression": "BillingDocumentItem",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "BillingDocumentItem"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Customer",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "Customer",
+            "source_expression": "Customer",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "Customer"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CustomerName",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "CustomerName",
+            "source_expression": "CustomerName",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CustomerName"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Product",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "Product",
+            "source_expression": "Product",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "Product"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ProductDescription",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "ProductDescription",
+            "source_expression": "ProductDescription",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "ProductDescription"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganization",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "SalesOrganization",
+            "source_expression": "SalesOrganization",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "SalesOrganization"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "SalesOrganizationDescription",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "SalesOrganizationDescription",
+            "source_expression": "SalesOrganizationDescription",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "SalesOrganizationDescription"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BillingDate",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "BillingDate",
+            "source_expression": "BillingDate",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "BillingDate"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalendarYear",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "CalendarYear",
+            "source_expression": "CalendarYear",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CalendarYear"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalendarMonth",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "CalendarMonth",
+            "source_expression": "CalendarMonth",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CalendarMonth"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERK",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "WAERK",
+            "source_expression": "WAERK",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "WAERK"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "DisplayCurrency",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "DisplayCurrency",
+            "source_expression": "DisplayCurrency",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "DisplayCurrency"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_TARGET",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "VRKME",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "VRKME",
+            "source_expression": "VRKME",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "VRKME"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalcPriceUnit",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "CalcPriceUnit",
+            "source_expression": "CalcPriceUnit",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DD_CDS_CALCULATED_UNIT",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "PercentUnit",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "PercentUnit",
+            "source_expression": "cast( '%' as abap.unit( 3 ) )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenue",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "NetRevenue",
+            "source_expression": "NetRevenue",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "NetRevenue"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BilledQuantity",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "BilledQuantity",
+            "source_expression": "BilledQuantity",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "BilledQuantity"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "NetRevenueInDisplayCurrency",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "NetRevenueInDisplayCurrency",
+            "source_expression": "NetRevenueInDisplayCurrency",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "NetRevenueInDisplayCurrency"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentYearNetRevenue",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "CurrentYearNetRevenue",
+            "source_expression": "CurrentYearNetRevenue",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CurrentYearNetRevenue"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "PreviousYearNetRevenue",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "PreviousYearNetRevenue",
+            "source_expression": "PreviousYearNetRevenue",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "PreviousYearNetRevenue"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "DISPLAY_CONVERTED",
+            "is_converted_currency": true,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "DistinctBillingDocumentCount",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "DistinctBillingDocumentCount",
+            "source_expression": "cast( 1 as abap.int4 )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "INT4",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": [
+              {
+                "exceptionAggregationSteps": "[{ exceptionAggregationBehavior: #COUNT_DISTINCT"
+              },
+              {
+                "exceptionAggregationElements": "['BillingDocument'"
+              }
+            ]
+          },
+          {
+            "alias": "DistinctCustomerCount",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "DistinctCustomerCount",
+            "source_expression": "cast( 1 as abap.int4 )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "INT4",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": [
+              {
+                "exceptionAggregationSteps": "[{ exceptionAggregationBehavior: #COUNT_DISTINCT"
+              },
+              {
+                "exceptionAggregationElements": "['Customer'"
+              }
+            ]
+          },
+          {
+            "alias": "AverageSellingPrice",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "AverageSellingPrice",
+            "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenueInDisplayCurrency ), total => BilledQuantity )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "NetRevenueInDisplayCurrency",
+              "BilledQuantity"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DECFLOAT34",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": "CalcPriceUnit",
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "YoYGrowthPercentage",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "YoYGrowthPercentage",
+            "source_expression": "ratio_of( portion => curr_to_decfloat_amount( CurrentYearNetRevenue ) - curr_to_decfloat_amount( PreviousYearNetRevenue ), total => curr_to_decfloat_amount( PreviousYearNetRevenue ) ) * 100",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CurrentYearNetRevenue",
+              "PreviousYearNetRevenue"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DECFLOAT34",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": "PercentUnit",
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "AverageInvoiceValue",
+            "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+            "source_field": "AverageInvoiceValue",
+            "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenueInDisplayCurrency ), total => $projection.DistinctBillingDocumentCount )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "NetRevenueInDisplayCurrency"
+            ],
+            "referenced_projection_fields": [
+              "DistinctBillingDocumentCount"
+            ],
+            "inferred_data_type": "DECFLOAT34",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": "DisplayCurrency",
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "BillingDocument",
+          "BillingDocumentItem",
+          "Customer",
+          "CustomerName",
+          "Product",
+          "ProductDescription",
+          "SalesOrganization",
+          "SalesOrganizationDescription",
+          "BillingDate",
+          "CalendarYear",
+          "CalendarMonth",
+          "WAERK",
+          "DisplayCurrency",
+          "VRKME",
+          "CalcPriceUnit",
+          "PercentUnit",
+          "NetRevenue",
+          "BilledQuantity",
+          "NetRevenueInDisplayCurrency",
+          "CurrentYearNetRevenue",
+          "PreviousYearNetRevenue",
+          "DistinctBillingDocumentCount",
+          "DistinctCustomerCount",
+          "AverageSellingPrice",
+          "YoYGrowthPercentage",
+          "AverageInvoiceValue"
+        ],
+        "keys": [],
+        "currency_references": [],
+        "unit_references": [
+          "CalcPriceUnit"
+        ],
+        "authorization_check": "#NOT_ALLOWED",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZDCL_SALES_PERFORMANCE": {
+        "object_name": "ZDCL_SALES_PERFORMANCE",
+        "cds_layer": "DCL",
+        "entity_type": "ACCESS_CONTROL",
+        "primary_source": "ZI_SALES_PERFORMANCE_CUBE",
+        "primary_alias": "",
+        "source_dependencies": [
+          "ZI_SALES_PERFORMANCE_CUBE"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [],
+        "exposed_fields": [],
+        "keys": [],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "UNKNOWN",
+        "dcl_role_name": "ZDCL_SALES_PERFORMANCE",
+        "dcl_grant_target": "ZI_SALES_PERFORMANCE_CUBE",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "V_VBRK_VKO",
+        "dcl_pfcg_fields": [
+          "SalesOrganization"
+        ],
+        "dcl_auth_fields": [
+          "VKORG"
+        ],
+        "union_branches_count": 1,
+        "union_branches": [],
+        "parse_warnings": [],
+        "sap_verified": false
+      }
+    },
+    "business_rule_coverage": {
+      "total_rules": 8,
+      "implemented_count": 8,
+      "missing_count": 0,
+      "passed": true,
+      "missing_rules": [],
+      "rules": [
+        {
+          "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+          "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+          "rule_category": "CANCELLATION",
+          "required_source_fields": [
+            "FKSTO"
+          ],
+          "required_transformation": "where FKSTO <> 'X'",
+          "applicable_cds_layer": "BASIC",
+          "expected_expression_pattern": "FKSTO <> 'X'",
+          "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "Verified effective exclusion predicate in ['ZI_VBRK_B'] (no outer-join neutralization)."
+        },
+        {
+          "rule_id": "RULE_DISPLAY_CURRENCY_CONVERSION",
+          "business_meaning": "Convert monetary amounts consistently into P_DisplayCurrency via currency_conversion().",
+          "rule_category": "CURRENCY_CONVERSION",
+          "required_source_fields": [
+            "P_DisplayCurrency",
+            "P_ExchangeRateType"
+          ],
+          "required_transformation": "currency_conversion(...) in Cube + DisplayCurrency semantics in Query only on converted measures",
+          "applicable_cds_layer": "CUBE",
+          "expected_expression_pattern": "currency_conversion(",
+          "functional_test_expectation": "Multi-currency billing totals convert accurately using exchange rate type and document date.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "currency_conversion() verified in Cube ['ZI_SALES_PERFORMANCE_CUBE']."
+        },
+        {
+          "rule_id": "RULE_PERIOD_YOY_RESTRICTION",
+          "business_meaning": "Separate Current Year and Previous Year restricted measures via $parameters.P_CurrentYear and P_PreviousYear.",
+          "rule_category": "PERIOD_RESTRICTION",
+          "required_source_fields": [
+            "P_CurrentYear",
+            "P_PreviousYear"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CUBE",
+          "expected_expression_pattern": "P_CurrentYear",
+          "functional_test_expectation": "YoY Growth compares aggregated CurrentYear vs PreviousYear measures.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "P_CurrentYear and P_PreviousYear period restrictions verified in ['ZI_SALES_PERFORMANCE_CUBE']."
+        },
+        {
+          "rule_id": "RULE_KPI_AVERAGESELLINGPRICE",
+          "business_meaning": "Aggregated Revenue / Compatible Aggregated Quantity.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Revenue",
+            "Quantity"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "AverageSellingPrice",
+          "functional_test_expectation": "KPI 'AverageSellingPrice' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'AverageSellingPrice' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+        },
+        {
+          "rule_id": "RULE_KPI_YOYGROWTHPERCENTAGE",
+          "business_meaning": "(Current Year Revenue - Previous Year Revenue) / Previous Year Revenue * 100.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Revenue",
+            "FiscalOrCalendarYear"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "YoYGrowthPercentage",
+          "functional_test_expectation": "KPI 'YoYGrowthPercentage' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'YoYGrowthPercentage' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+        },
+        {
+          "rule_id": "RULE_KPI_DISTINCTBILLINGDOCUMENTCOUNT",
+          "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Key"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "DistinctBillingDocumentCount",
+          "functional_test_expectation": "KPI 'DistinctBillingDocumentCount' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'DistinctBillingDocumentCount' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+        },
+        {
+          "rule_id": "RULE_KPI_DISTINCTCUSTOMERCOUNT",
+          "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Key"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "DistinctCustomerCount",
+          "functional_test_expectation": "KPI 'DistinctCustomerCount' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'DistinctCustomerCount' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+        },
+        {
+          "rule_id": "RULE_KPI_AVERAGEINVOICEVALUE",
+          "business_meaning": "Aggregated Revenue / Distinct Invoice Count.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Revenue",
+            "BillingDocument"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "AverageInvoiceValue",
+          "functional_test_expectation": "KPI 'AverageInvoiceValue' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'AverageInvoiceValue' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+        }
+      ]
+    }
+  },
+  "prompt_audits": {
+    "ZI_VBRP_B": {
+      "prompt_chars": 23310,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_VBRK_B": {
+      "prompt_chars": 21251,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_KNA1_B": {
+      "prompt_chars": 19601,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_MAKT_T": {
+      "prompt_chars": 16331,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_TVKOT_T": {
+      "prompt_chars": 16380,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_KNA1_D": {
+      "prompt_chars": 17158,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_SALES_COMP": {
+      "prompt_chars": 30074,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZI_SALES_PERFORMANCE_CUBE": {
+      "prompt_chars": 44464,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZC_SALES_PERFORMANCE_Q": {
+      "prompt_chars": 49085,
+      "consistency_passed": true,
+      "contradictions": []
+    },
+    "ZDCL_SALES_PERFORMANCE": {
+      "prompt_chars": 15592,
+      "consistency_passed": true,
+      "contradictions": []
+    }
+  }
+}

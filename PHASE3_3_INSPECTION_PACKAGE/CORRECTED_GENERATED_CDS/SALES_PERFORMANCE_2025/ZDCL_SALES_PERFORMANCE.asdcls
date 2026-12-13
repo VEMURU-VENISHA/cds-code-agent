@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_SALES_PERFORMANCE_CUBE'
+@MappingRole: true
+define role ZDCL_SALES_PERFORMANCE {
+  grant select on ZI_SALES_PERFORMANCE_CUBE
+    where (SalesOrganization) = aspect pfcg_auth( V_VBRK_VKO, VKORG, actvt = '03' );
+}

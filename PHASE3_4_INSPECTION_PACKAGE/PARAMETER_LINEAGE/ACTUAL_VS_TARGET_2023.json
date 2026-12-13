@@ -1,0 +1,27 @@
+[
+  {
+    "object_name": "ZI_ZACTUAL_TGT_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_COMP",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_CUBE",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZC_ACTUAL_TGT_Q",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZDCL_ACTUAL_TGT",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  }
+]

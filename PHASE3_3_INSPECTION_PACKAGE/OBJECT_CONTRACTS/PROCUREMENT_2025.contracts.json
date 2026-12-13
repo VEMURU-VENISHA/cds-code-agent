@@ -1,0 +1,588 @@
+{
+  "ZI_EKPO_B": {
+    "object_name": "ZI_EKPO_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_ITEM",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "EKPO"
+    ],
+    "required_source_fields": {
+      "EKPO": [
+        "EBELN",
+        "EBELP",
+        "MATNR"
+      ]
+    },
+    "required_output_aliases": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "PurchaseOrder": "CHAR",
+      "PoItem": "NUMC",
+      "Material": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "PurchaseOrderValue": "CURR",
+      "OrderQuantity": "QUAN"
+    },
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "PurchaseOrderValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "OrderQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_EKKO_B": {
+    "object_name": "ZI_EKKO_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_HEADER",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "EKKO"
+    ],
+    "required_source_fields": {
+      "EKKO": [
+        "EBELN",
+        "LIFNR",
+        "EKORG"
+      ]
+    },
+    "required_output_aliases": [
+      "EBELN",
+      "Supplier",
+      "PurchasingOrganization"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "EBELN": "CHAR",
+      "Supplier": "CHAR",
+      "PurchasingOrganization": "CHAR"
+    },
+    "keys": [
+      "EBELN"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_LFA1_B": {
+    "object_name": "ZI_LFA1_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_MASTER_DATA",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "LFA1"
+    ],
+    "required_source_fields": {
+      "LFA1": [
+        "LIFNR",
+        "NAME1"
+      ]
+    },
+    "required_output_aliases": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "LIFNR": "CHAR",
+      "SupplierName": "CHAR"
+    },
+    "keys": [
+      "LIFNR"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_LFA1_D": {
+    "object_name": "ZI_LFA1_D",
+    "cds_layer": "DIMENSION",
+    "object_type": "DIMENSION",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "ZI_LFA1_B"
+    ],
+    "required_source_fields": {
+      "ZI_LFA1_B": [
+        "LIFNR",
+        "SupplierName"
+      ]
+    },
+    "required_output_aliases": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "LIFNR": "CHAR",
+      "SupplierName": "CHAR"
+    },
+    "keys": [
+      "LIFNR"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_MAKT_T": {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "object_type": "TEXT",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "MAKT"
+    ],
+    "required_source_fields": {
+      "MAKT": [
+        "MATNR",
+        "SPRAS"
+      ]
+    },
+    "required_output_aliases": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "MATNR": "CHAR",
+      "SPRAS": "LANG"
+    },
+    "keys": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#NOT_REQUIRED"
+    }
+  },
+  "ZI_PROCUREMENT_COMP": {
+    "object_name": "ZI_PROCUREMENT_COMP",
+    "cds_layer": "COMPOSITE",
+    "object_type": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "ZI_EKPO_B"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "Supplier",
+      "PurchasingOrganization",
+      "SupplierName",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "PurchaseOrder": "CHAR",
+      "PoItem": "NUMC",
+      "Material": "CHAR",
+      "Supplier": "CHAR",
+      "PurchasingOrganization": "CHAR",
+      "SupplierName": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "PurchaseOrderValue": "CURR",
+      "OrderQuantity": "QUAN"
+    },
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "PurchaseOrderValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "OrderQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [
+      {
+        "target_entity": "ZI_EKKO_B",
+        "alias": "J1_EKKO",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      },
+      {
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J2_MAKT",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      },
+      {
+        "target_entity": "ZI_LFA1_D",
+        "alias": "J3_LFA1",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      }
+    ],
+    "associations": [],
+    "measures": [
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_PROCUREMENT_PERF_CUBE": {
+    "object_name": "ZI_PROCUREMENT_PERF_CUBE",
+    "cds_layer": "CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "ZI_PROCUREMENT_COMP"
+    ],
+    "required_source_fields": {
+      "ZI_PROCUREMENT_COMP": [
+        "PurchaseOrder",
+        "PoItem",
+        "Supplier",
+        "SupplierName",
+        "Material",
+        "PurchasingOrganization"
+      ]
+    },
+    "required_output_aliases": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "PurchaseOrder": "CHAR",
+      "PoItem": "NUMC",
+      "Supplier": "CHAR",
+      "SupplierName": "CHAR",
+      "Material": "CHAR",
+      "PurchasingOrganization": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "PurchaseOrderValue": "CURR",
+      "OrderQuantity": "QUAN"
+    },
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "PurchaseOrderValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "OrderQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZC_PROCUREMENT_PERF_Q": {
+    "object_name": "ZC_PROCUREMENT_PERF_Q",
+    "cds_layer": "CONSUMPTION",
+    "object_type": "CONSUMPTION_QUERY",
+    "entity_type": "PROJECTION_VIEW",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "ZI_PROCUREMENT_PERF_CUBE"
+    ],
+    "required_source_fields": {
+      "ZI_PROCUREMENT_PERF_CUBE": [
+        "PurchaseOrder",
+        "PoItem",
+        "Supplier",
+        "SupplierName",
+        "Material",
+        "PurchasingOrganization"
+      ]
+    },
+    "required_output_aliases": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity",
+      "AverageUnitPrice",
+      "CalcPriceUnit"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "PurchaseOrder": "CHAR",
+      "PoItem": "NUMC",
+      "Supplier": "CHAR",
+      "SupplierName": "CHAR",
+      "Material": "CHAR",
+      "PurchasingOrganization": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "PurchaseOrderValue": "CURR",
+      "OrderQuantity": "QUAN"
+    },
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "PurchaseOrderValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "OrderQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "PurchaseOrderValue",
+      "OrderQuantity",
+      "AverageUnitPrice"
+    ],
+    "formula_dependencies": {
+      "AverageUnitPrice": [
+        "Measure"
+      ]
+    },
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_KPI_AVERAGEUNITPRICE",
+        "business_meaning": "Aggregated numerator / aggregated denominator or exception AVG.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Measure"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "AverageUnitPrice",
+        "functional_test_expectation": "KPI 'AverageUnitPrice' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#NOT_ALLOWED",
+      "inherited_from": "ZI_PROCUREMENT_PERF_CUBE"
+    }
+  },
+  "ZDCL_PROCUREMENT_PERF": {
+    "object_name": "ZDCL_PROCUREMENT_PERF",
+    "cds_layer": "DCL",
+    "object_type": "DCL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Procurement",
+    "source_objects": [
+      "ZI_PROCUREMENT_PERF_CUBE"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [],
+    "strict_aliases_only": false,
+    "output_data_types": {},
+    "keys": [],
+    "grain": "EKPO(MANDT, EBELN, EBELP); EKKO(MANDT, EBELN); LFA1(MANDT, LIFNR); MAKT(MANDT, MATNR, SPRAS)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "grant_select_on": "ZI_PROCUREMENT_PERF_CUBE",
+      "pfcg_object": "M_BEST_EKO",
+      "auth_field": "EKORG",
+      "pfcg_field": "PurchasingOrganization"
+    }
+  }
+}

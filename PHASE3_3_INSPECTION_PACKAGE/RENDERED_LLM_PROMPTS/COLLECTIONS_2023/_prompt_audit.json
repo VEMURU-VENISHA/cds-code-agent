@@ -1,0 +1,137 @@
+{
+  "ZI_BSID_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 18532,
+    "estimated_tokens": 4633,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 43,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "currency",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_COLLECTIONS_COMP": {
+    "consistent": true,
+    "issues": [],
+    "layer": "COMPOSITE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "COMPOSITE_VIEW",
+    "prompt_chars": 18973,
+    "estimated_tokens": 4743,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 30,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_COLLECTIONS_CUBE": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CUBE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "CUBE_VIEW",
+    "prompt_chars": 30171,
+    "estimated_tokens": 7542,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 59,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "calculated_units",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "parameters",
+        "sap_release_compatibility",
+        "typed_literals"
+      ]
+    }
+  },
+  "ZC_COLLECTIONS_Q": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CONSUMPTION",
+    "entity_type": "CDSENTITYTYPE.PROJECTION_VIEW",
+    "release": "2023",
+    "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY",
+    "prompt_chars": 29814,
+    "estimated_tokens": 7453,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 57,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "calculated_units",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "parameters",
+        "sap_release_compatibility",
+        "typed_literals"
+      ]
+    }
+  },
+  "ZDCL_COLLECTIONS": {
+    "consistent": true,
+    "issues": [],
+    "layer": "DCL",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "DCL_ACCESS_CONTROL",
+    "prompt_chars": 9744,
+    "estimated_tokens": 2436,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 7,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  }
+}

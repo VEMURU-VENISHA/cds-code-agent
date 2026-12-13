@@ -1,0 +1,110 @@
+{
+  "ZI_EKPO_B": {
+    "cds_layer": "BASIC",
+    "template_ids": [
+      "BASIC_ITEM"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['BASIC_ITEM'] for layer=BASIC, release=2025",
+      "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+      "mandatory_rules_retained": 33,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_EKKO_B": {
+    "cds_layer": "BASIC",
+    "template_ids": [
+      "BASIC_HEADER"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['BASIC_HEADER'] for layer=BASIC, release=2025",
+      "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+      "mandatory_rules_retained": 33,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_LFA1_B": {
+    "cds_layer": "BASIC",
+    "template_ids": [
+      "BASIC_MASTER_DATA"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['BASIC_MASTER_DATA'] for layer=BASIC, release=2025",
+      "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+      "mandatory_rules_retained": 33,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_MAKT_T": {
+    "cds_layer": "TEXT",
+    "template_ids": [
+      "TEXT_LANGUAGE_DEPENDENT"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['TEXT_LANGUAGE_DEPENDENT'] for layer=TEXT, release=2025",
+      "object_type": "Resolved compatibility matrix for TEXT/VIEW_ENTITY",
+      "mandatory_rules_retained": 27,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_LFA1_D": {
+    "cds_layer": "DIMENSION",
+    "template_ids": [
+      "DIMENSION_STANDARD"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['DIMENSION_STANDARD'] for layer=DIMENSION, release=2025",
+      "object_type": "Resolved compatibility matrix for DIMENSION/VIEW_ENTITY",
+      "mandatory_rules_retained": 32,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_PROCUREMENT_COMP": {
+    "cds_layer": "COMPOSITE",
+    "template_ids": [
+      "COMPOSITE_JOIN"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['COMPOSITE_JOIN'] for layer=COMPOSITE, release=2025",
+      "object_type": "Resolved compatibility matrix for COMPOSITE/VIEW_ENTITY",
+      "mandatory_rules_retained": 35,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_PROCUREMENT_PERF_CUBE": {
+    "cds_layer": "CUBE",
+    "template_ids": [
+      "CUBE_STANDARD"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['CUBE_STANDARD'] for layer=CUBE, release=2025",
+      "object_type": "Resolved compatibility matrix for CUBE/VIEW_ENTITY",
+      "mandatory_rules_retained": 43,
+      "conflicts_detected": 1
+    }
+  },
+  "ZC_PROCUREMENT_PERF_Q": {
+    "cds_layer": "CONSUMPTION",
+    "template_ids": [
+      "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY'] for layer=CONSUMPTION, release=2025",
+      "object_type": "Resolved compatibility matrix for CONSUMPTION/PROJECTION_VIEW",
+      "mandatory_rules_retained": 32,
+      "conflicts_detected": 1
+    }
+  },
+  "ZDCL_ZI_PROCUREMENT_PERF_CUBE": {
+    "cds_layer": "DCL",
+    "template_ids": [
+      "DCL_PFCG_AUTHORIZATION"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['DCL_PFCG_AUTHORIZATION'] for layer=DCL, release=2025",
+      "object_type": "Resolved compatibility matrix for DCL/VIEW_ENTITY",
+      "mandatory_rules_retained": 24,
+      "conflicts_detected": 1
+    }
+  }
+}

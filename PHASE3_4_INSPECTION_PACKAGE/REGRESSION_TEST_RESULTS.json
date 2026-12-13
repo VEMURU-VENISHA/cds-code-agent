@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-13T18:08:30+05:30",
+  "scope": "OFFLINE_VERIFICATION_ONLY (SAP_LIVE_TEST=false, SAP_LIVE_READ_ONLY=true)",
+  "full_backend_pytest": {
+    "command": "set PYTHONPATH=backend&& set SAP_LIVE_TEST=false&& python -m pytest backend\\tests -q --tb=short",
+    "passed": 154,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_reason": "test_live_s3d_read_only_connection skipped when SAP_LIVE_TEST=false",
+    "duration_seconds": 50.57
+  },
+  "phase2_offline_suite": {
+    "command": "scripts\\test_phase2_offline.cmd",
+    "passed": 64,
+    "failed": 0,
+    "duration_seconds": 28.84
+  },
+  "knowledge_and_coverage": {
+    "command": "scripts\\validate_knowledge.cmd && scripts\\coverage_report.cmd",
+    "consolidated_validation_errors": 0,
+    "annotation_structural_errors": 0,
+    "annotation_documentation_verified": 102,
+    "technical_knowledge_errors": 0,
+    "technical_knowledge_documentation_verified": 276,
+    "total_knowledge_records": 390,
+    "templates_total": 47,
+    "templates_generation_ready": 47,
+    "compatible_annotations_2023": 51,
+    "compatible_annotations_2025": 49,
+    "formulas_total": 39,
+    "sap_syntax_verified_count": 0,
+    "sap_activated_count": 0
+  },
+  "frontend_build": {
+    "command": "cd frontend && npm run build",
+    "status": "PASSED",
+    "modules_transformed": 36,
+    "duration_seconds": 1.06
+  }
+}

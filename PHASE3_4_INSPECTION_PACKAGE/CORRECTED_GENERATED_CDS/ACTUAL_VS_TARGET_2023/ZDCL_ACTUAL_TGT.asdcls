@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_ACTUAL_TGT_CUBE'
+@MappingRole: true
+define role ZDCL_ACTUAL_TGT {
+  grant select on ZI_ACTUAL_TGT_CUBE
+    where (SalesOrganization) = aspect pfcg_auth( V_VBAK_VKO, VKORG, actvt = '03' );
+}

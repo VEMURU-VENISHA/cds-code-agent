@@ -1,0 +1,33 @@
+{
+  "phase3_2_baseline": {
+    "prompt_trims_detected": 20,
+    "csrf_etag_leaks_detected": 0,
+    "revalidation_errors_across_10_det_packages": 26,
+    "revalidation_errors_on_recovered_gemini": 44
+  },
+  "phase3_3_verified": {
+    "deterministic_scenarios_passed": "10/10",
+    "total_generated_artifacts": 70,
+    "prompt_trims_detected": 0,
+    "csrf_etag_leaks_detected": 0,
+    "secret_leaks_detected": 0,
+    "revalidation_errors_across_10_packages": 0,
+    "domain_cube_names": {
+      "SALES_PERFORMANCE_2023": [
+        "ZI_SALES_PERFORMANCE_CUBE"
+      ],
+      "COLLECTIONS_2023": [
+        "ZI_COLLECTIONS_CUBE"
+      ],
+      "PROCUREMENT_2023": [
+        "ZI_PROCUREMENT_PERF_CUBE"
+      ],
+      "INVENTORY_2023": [
+        "ZI_INVENTORY_ANALYTICS_CUBE"
+      ],
+      "ACTUAL_VS_TARGET_2023": [
+        "ZI_ACTUAL_TGT_CUBE"
+      ]
+    }
+  }
+}

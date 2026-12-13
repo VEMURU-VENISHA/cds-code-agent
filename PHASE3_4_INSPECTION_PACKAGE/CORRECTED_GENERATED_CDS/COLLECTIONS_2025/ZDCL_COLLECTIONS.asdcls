@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_COLLECTIONS_CUBE'
+@MappingRole: true
+define role ZDCL_COLLECTIONS {
+  grant select on ZI_COLLECTIONS_CUBE
+    where (CompanyCode) = aspect pfcg_auth( F_BKPF_BUK, BUKRS, actvt = '03' );
+}

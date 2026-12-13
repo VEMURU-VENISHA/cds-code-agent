@@ -1,0 +1,47 @@
+[
+  {
+    "object_name": "ZI_EKPO_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_EKKO_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_LFA1_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_LFA1_D",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_COMP",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_PERF_CUBE",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZC_PROCUREMENT_PERF_Q",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZDCL_PROCUREMENT_PERF",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  }
+]

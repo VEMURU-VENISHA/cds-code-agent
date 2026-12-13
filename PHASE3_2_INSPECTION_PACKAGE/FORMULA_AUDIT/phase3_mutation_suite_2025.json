@@ -1,0 +1,103 @@
+{
+  "OFFLINE_TEST_ONLY": true,
+  "SAP_VERIFIED": false,
+  "total_mutations": 10,
+  "mutations_caught": 10,
+  "catch_rate": 100.0,
+  "results": [
+    {
+      "mutation_id": "MUT_P3_TRANSIENT_CLASSIC_FLAG",
+      "description": "Classic @Analytics.query: true mixed into transient query",
+      "caught": true,
+      "rules_triggered": [
+        "ANN_TRANSIENT_MIXED_QUERY_FLAG"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_TRANSIENT_CLASSIC_FORMULA_ANN",
+      "description": "Classic @AnalyticsDetails.query.formula + NDIV0 + dummy cast(0) mixed into modern analytical projection",
+      "caught": true,
+      "rules_triggered": [
+        "ANN_TRANSIENT_CLASSIC_FORMULA_FORBIDDEN",
+        "FN_NDIV0_IN_PROJECTION",
+        "FML_PLACEHOLDER_STUB"
+      ],
+      "error_count": 3
+    },
+    {
+      "mutation_id": "MUT_P3_TRANSIENT_CHECK_AUTH",
+      "description": "@AccessControl.authorizationCheck: #CHECK instead of #NOT_ALLOWED on transient query",
+      "caught": true,
+      "rules_triggered": [
+        "ANN_TRANSIENT_AUTH_REQUIRED"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_TRANSIENT_KEY_KEYWORD",
+      "description": "SQL 'key' element declared in transient analytical projection query",
+      "caught": true,
+      "rules_triggered": [
+        "OBJ_TRANSIENT_NO_KEY_KEYWORD"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_RATIO_OF_MISSING_AGG_FORMULA",
+      "description": "ratio_of() emitted without paired @Aggregation.default: #FORMULA",
+      "caught": true,
+      "rules_triggered": [
+        "FML_RATIO_OF_MISSING_FORMULA_AGG"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_TRANSIENT_DUMMY_CAST_ZERO",
+      "description": "Dummy constant cast( 0 as abap.decfloat34 ) emitted instead of real analytical formula",
+      "caught": true,
+      "rules_triggered": [
+        "FML_PLACEHOLDER_STUB"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_CURRENCY_ON_PCT",
+      "description": "Dimensionless GrossMarginPct assigned @Semantics.amount.currencyCode",
+      "caught": true,
+      "rules_triggered": [
+        "SEM_CURRENCY_ON_PERCENTAGE",
+        "SEM_MISSING_CURR_REF"
+      ],
+      "error_count": 2
+    },
+    {
+      "mutation_id": "MUT_P3_INVALID_EXC_AGG_ENUM",
+      "description": "Unsupported exceptionAggregationBehavior enum #INVALID_AGG",
+      "caught": true,
+      "rules_triggered": [
+        "FML_INVALID_EXC_AGG_BEHAVIOR"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_UNUSED_PARAMETER",
+      "description": "Declared P_CurrentYear with zero filter, formula, or forwarding usage",
+      "caught": true,
+      "rules_triggered": [
+        "PARAM_UNUSED"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_P3_HEADER_FIELD_ON_ITEM_TABLE",
+      "description": "Header fields FKDAT/KUNAG erroneously mapped onto item table VBRP",
+      "caught": true,
+      "rules_triggered": [
+        "SRC_FIELD_NOT_IN_TABLE",
+        "SRC_FIELD_NOT_IN_TABLE"
+      ],
+      "error_count": 2
+    }
+  ]
+}

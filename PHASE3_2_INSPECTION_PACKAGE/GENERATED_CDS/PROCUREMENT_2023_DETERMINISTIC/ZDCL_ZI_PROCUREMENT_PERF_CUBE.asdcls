@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_PROCUREMENT_PERF_CUBE'
+@MappingRole: true
+define role ZDCL_ZI_PROCUREMENT_PERF_CUBE {
+  grant select on ZI_PROCUREMENT_PERF_CUBE
+    where inheriting conditions from entity;
+}

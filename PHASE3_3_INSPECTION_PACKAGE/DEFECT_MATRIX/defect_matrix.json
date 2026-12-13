@@ -1,0 +1,428 @@
+{
+  "source_audit_file": "data/phase3_3/phase3_2_initial_audit.json",
+  "phase3_2_prompt_trims_detected": 20,
+  "phase3_2_csrf_etag_prompt_leaks": 0,
+  "total_defects_detected": 70,
+  "defects": [
+    {
+      "scenario_package": "ACTUAL_VS_TARGET_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZDCL_ZI_SALES_ANALYTICS_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_ANALYTICS_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "ACTUAL_VS_TARGET_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZDCL_ZI_SALES_ANALYTICS_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_ANALYTICS_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_SALES_COMP S9:PARAM_UNDECLARED_IN_UPSTREAM_CALL] ZI_SALES_COMP: Passes parameter 'P_KeyDate' to 'ZI_BSID_B', which declares only [].",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_SALES_ANALYTICS_CUBE S18:XLYR_UNKNOWN_UNQUALIFIED_FIELD] ZI_SALES_ANALYTICS_CUBE: Unqualified field 'NETDT' inside expression for 'AgingBucket' does not exist in upstream 'ZI_SALES_COMP' (exposed: ['belnr', 'companycode', 'customer', 'openamount', 'postingdate', 'waers']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZDCL_ZI_SALES_ANALYTICS_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_ANALYTICS_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_SALES_COMP S9:PARAM_UNDECLARED_IN_UPSTREAM_CALL] ZI_SALES_COMP: Passes parameter 'P_KeyDate' to 'ZI_BSID_B', which declares only [].",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_SALES_ANALYTICS_CUBE S18:XLYR_UNKNOWN_UNQUALIFIED_FIELD] ZI_SALES_ANALYTICS_CUBE: Unqualified field 'NETDT' inside expression for 'AgingBucket' does not exist in upstream 'ZI_SALES_COMP' (exposed: ['belnr', 'companycode', 'customer', 'openamount', 'postingdate', 'waers']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "COLLECTIONS_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZDCL_ZI_SALES_ANALYTICS_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_ANALYTICS_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_INVENTORY_COMP S9:PARAM_UNDECLARED_IN_UPSTREAM_CALL] ZI_INVENTORY_COMP: Passes parameter 'P_KeyDate' to 'ZI_MARD_B', which declares only [].",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_INVENTORY_COMP S8:XLYR_INCOMPLETE_JOIN_KEYS] ZI_INVENTORY_COMP: Join to 'ZI_MBEW_B' covers only ['MATNR'] out of target key(s) ['MATNR', 'BWKEY'] (missing ['BWKEY']), causing M:N row multiplication.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZDCL_ZI_INVENTORY_ANALYTICS_CU S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_INVENTORY_ANALYTICS_CU: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_INVENTORY_COMP S9:PARAM_UNDECLARED_IN_UPSTREAM_CALL] ZI_INVENTORY_COMP: Passes parameter 'P_KeyDate' to 'ZI_MARD_B', which declares only [].",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_INVENTORY_COMP S8:XLYR_INCOMPLETE_JOIN_KEYS] ZI_INVENTORY_COMP: Join to 'ZI_MBEW_B' covers only ['MATNR'] out of target key(s) ['MATNR', 'BWKEY'] (missing ['BWKEY']), causing M:N row multiplication.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "INVENTORY_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZDCL_ZI_INVENTORY_ANALYTICS_CU S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_INVENTORY_ANALYTICS_CU: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "PROCUREMENT_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZDCL_ZI_PROCUREMENT_PERF_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_PROCUREMENT_PERF_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "PROCUREMENT_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZDCL_ZI_PROCUREMENT_PERF_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_PROCUREMENT_PERF_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_SALES_PERFORMANCE_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_PERFORMANCE_CUBE: Period measure 'CurrentYearNetRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZI_SALES_PERFORMANCE_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_PERFORMANCE_CUBE: Period measure 'PreviousYearNetRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZC_SALES_PERFORMANCE_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_PERFORMANCE_Q: KPI 'AverageSellingPrice' uses unconverted measure 'NetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZC_SALES_PERFORMANCE_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_PERFORMANCE_Q: KPI 'AverageInvoiceValue' uses unconverted measure 'NetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_DETERMINISTIC",
+      "release": "2023",
+      "defect": "[ZDCL_ZI_SALES_PERFORMANCE_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_PERFORMANCE_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J1_VBRK.BillingDocumentDate' in 'BillingDocumentDate' does not exist in upstream 'ZI_VBRK_B' (exposed: ['calendaryear', 'iscancelled', 'salesorganization', 'vbeln']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J1_VBRK.BillingDocumentDate' in 'CalendarYear' does not exist in upstream 'ZI_VBRK_B' (exposed: ['calendaryear', 'iscancelled', 'salesorganization', 'vbeln']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J1_VBRK.BillingDocumentDate' in 'CalendarMonth' does not exist in upstream 'ZI_VBRK_B' (exposed: ['calendaryear', 'iscancelled', 'salesorganization', 'vbeln']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J2_TVKOT.VTEXT' in 'SalesOrganizationDescription' does not exist in upstream 'ZI_TVKOT_T' (exposed: ['language', 'salesorganization', 'salesorganizationdescription']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J1_VBRK.KUNAG' in 'CustomerID' does not exist in upstream 'ZI_VBRK_B' (exposed: ['calendaryear', 'iscancelled', 'salesorganization', 'vbeln']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J4_KNA1.NAME1' in 'CustomerName' does not exist in upstream 'ZI_KNA1_D' (exposed: ['customerid', 'customername']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'J3_MAKT.MAKTX' in 'ProductDescription' does not exist in upstream 'ZI_MAKT_T' (exposed: ['matnr', 'productdescription', 'spras']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'Source.TransactionCurrency' in 'TransactionCurrency' does not exist in upstream 'ZI_VBRP_B' (exposed: ['billingdocument', 'billingdocumentitem', 'currentyearrevenue', 'productid', 'totalbilledquantity', 'vrkme', 'waerk']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'Source.NetAmount' in 'NetAmount' does not exist in upstream 'ZI_VBRP_B' (exposed: ['billingdocument', 'billingdocumentitem', 'currentyearrevenue', 'productid', 'totalbilledquantity', 'vrkme', 'waerk']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'Source.BillingQuantityUnit' in 'BillingQuantityUnit' does not exist in upstream 'ZI_VBRP_B' (exposed: ['billingdocument', 'billingdocumentitem', 'currentyearrevenue', 'productid', 'totalbilledquantity', 'vrkme', 'waerk']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: Reference 'Source.BillingQuantity' in 'BillingQuantity' does not exist in upstream 'ZI_VBRP_B' (exposed: ['billingdocument', 'billingdocumentitem', 'currentyearrevenue', 'productid', 'totalbilledquantity', 'vrkme', 'waerk']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_JOIN_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: JOIN ON reference 'J2_TVKOT.VKORG' does not exist in 'ZI_TVKOT_T' (exposed: ['language', 'salesorganization', 'salesorganizationdescription']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_JOIN_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: JOIN ON reference 'J2_TVKOT.SPRAS' does not exist in 'ZI_TVKOT_T' (exposed: ['language', 'salesorganization', 'salesorganizationdescription']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S8:XLYR_INCOMPLETE_JOIN_KEYS] ZI_SALES_AND_DISTRIBUTION_COMP: Join to 'ZI_TVKOT_T' covers only [] out of target key(s) ['Language', 'SalesOrganization'] (missing ['Language', 'SalesOrganization']), causing M:N row multiplication.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_JOIN_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: JOIN ON reference 'J1_VBRK.KUNAG' does not exist in 'ZI_VBRK_B' (exposed: ['calendaryear', 'iscancelled', 'salesorganization', 'vbeln']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBUTION_COMP S18:XLYR_UNKNOWN_JOIN_FIELD] ZI_SALES_AND_DISTRIBUTION_COMP: JOIN ON reference 'J4_KNA1.KUNNR' does not exist in 'ZI_KNA1_D' (exposed: ['customerid', 'customername']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'BillingDate' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'CalendarYear' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'CalendarMonth' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.WAERK' in 'WAERK' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.VRKME' in 'VRKME' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.TotalNetRevenue' in 'TotalNetRevenue' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.TotalNetRevenue' in 'TotalNetRevenueInDisplayCurrency' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.WAERK' in 'TotalNetRevenueInDisplayCurrency' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'TotalNetRevenueInDisplayCurrency' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.TotalBilledQuantity' in 'TotalBilledQuantity' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'CurrentYearRevenue' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.TotalNetRevenue' in 'CurrentYearRevenue' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.BillingDate' in 'PreviousYearRevenue' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S18:XLYR_UNKNOWN_UPSTREAM_FIELD] ZI_SALES_AND_DISTRIBU_CUBE: Reference 'Source.TotalNetRevenue' in 'PreviousYearRevenue' does not exist in upstream 'ZI_SALES_AND_DISTRIBUTION_COMP' (exposed: ['billingdocument', 'billingdocumentdate', 'billingdocumentitem', 'billingquantity', 'billingquantityunit', 'calendarmonth', 'calendaryear', 'customerid', 'customername', 'netamount', 'productdescription', 'productid']).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_AND_DISTRIBU_CUBE: Period measure 'CurrentYearRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZI_SALES_AND_DISTRIBU_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_AND_DISTRIBU_CUBE: Period measure 'PreviousYearRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_INVALID_EXC_AGG_KEY] Invalid property 'exceptionAggregation:' in @AnalyticsDetails.exceptionAggregationSteps; must be 'exceptionAggregationBehavior:'.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_INVALID_EXC_AGG_KEY] Invalid property 'exceptionAggregation:' in @AnalyticsDetails.exceptionAggregationSteps; must be 'exceptionAggregationBehavior:'.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_UNWRAPPED_CURR_IN_RATIO_OF] CURR field 'CurrentYearRevenue' inside ratio_of() must be wrapped in curr_to_decfloat_amount( ... ).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_UNWRAPPED_CURR_IN_RATIO_OF] CURR field 'PreviousYearRevenue' inside ratio_of() must be wrapped in curr_to_decfloat_amount( ... ).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_UNWRAPPED_CURR_IN_RATIO_OF] CURR field 'PreviousYearRevenue' inside ratio_of() must be wrapped in curr_to_decfloat_amount( ... ).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_UNWRAPPED_CURR_IN_RATIO_OF] CURR field 'TotalNetRevenue' inside ratio_of() must be wrapped in curr_to_decfloat_amount( ... ).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S15:FML_UNWRAPPED_CURR_IN_RATIO_OF] CURR field 'TotalNetRevenue' inside ratio_of() must be wrapped in curr_to_decfloat_amount( ... ).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S13:CURR_RELABELING_WITHOUT_CONVERSION] ZC_SALES_AND_DISTRI_Q: Field 'TotalNetRevenue' claims @Semantics.amount.currencyCode: 'DisplayCurrency', but upstream 'TotalNetRevenue' is unconverted in 'WAERK' (no currency_conversion).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S13:CURR_RELABELING_WITHOUT_CONVERSION] ZC_SALES_AND_DISTRI_Q: Field 'CurrentYearRevenue' claims @Semantics.amount.currencyCode: 'DisplayCurrency', but upstream 'CurrentYearRevenue' is unconverted in 'WAERK' (no currency_conversion).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S13:CURR_RELABELING_WITHOUT_CONVERSION] ZC_SALES_AND_DISTRI_Q: Field 'PreviousYearRevenue' claims @Semantics.amount.currencyCode: 'DisplayCurrency', but upstream 'PreviousYearRevenue' is unconverted in 'WAERK' (no currency_conversion).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_AND_DISTRI_Q: KPI 'AverageInvoiceValue' uses unconverted measure 'TotalNetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2023_GEMINI_RECOVERED",
+      "release": "2023",
+      "defect": "[ZC_SALES_AND_DISTRI_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_AND_DISTRI_Q: KPI 'AverageSellingPrice' uses unconverted measure 'TotalNetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_SALES_PERFORMANCE_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_PERFORMANCE_CUBE: Period measure 'CurrentYearNetRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZI_SALES_PERFORMANCE_CUBE S13:CURR_DISPLAY_INCONSISTENCY] ZI_SALES_PERFORMANCE_CUBE: Period measure 'PreviousYearNetRevenue' remains in 'WAERK' instead of converted 'DisplayCurrency' while Cube computes display-currency revenue.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZC_SALES_PERFORMANCE_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_PERFORMANCE_Q: KPI 'AverageSellingPrice' uses unconverted measure 'NetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZC_SALES_PERFORMANCE_Q S13:CURR_DISPLAY_INCONSISTENCY] ZC_SALES_PERFORMANCE_Q: KPI 'AverageInvoiceValue' uses unconverted measure 'NetRevenue' (WAERK) instead of converted DisplayCurrency measure.",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    },
+    {
+      "scenario_package": "SALES_PERFORMANCE_2025_DETERMINISTIC",
+      "release": "2025",
+      "defect": "[ZDCL_ZI_SALES_PERFORMANCE_CUBE S16:DCL_INCOMPLETE_INHERITANCE] ZDCL_ZI_SALES_PERFORMANCE_CUBE: Invalid incomplete DCL syntax 'where inheriting conditions from entity;' (missing explicit entity name).",
+      "status_in_phase3_3": "FIXED_AND_ENFORCED"
+    }
+  ]
+}

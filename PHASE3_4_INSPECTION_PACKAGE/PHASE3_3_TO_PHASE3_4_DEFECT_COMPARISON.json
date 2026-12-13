@@ -1,0 +1,39 @@
+{
+  "phase3_3_to_phase3_4": [
+    {
+      "id": "D1_OUTER_JOIN_CANCELLATION",
+      "area": "Sales Performance",
+      "phase3_3_defect": "Composite used LEFT OUTER JOIN ZI_VBRK_B, letting uncancelled/cancelled items survive when FKSTO <> 'X' filtered header rows.",
+      "phase3_4_fix": "MultiLayerArchitecturePlanner forces INNER JOIN when joined target Basic view carries WHERE filters/BASIC_HEADER; BusinessRuleExtractor._find_outer_join_neutralization + Stage 15 reject LEFT OUTER join neutralization.",
+      "regression_test": "test_sales_cancellation_inner_join_and_numerical_proof"
+    },
+    {
+      "id": "D2_INVENTORY_GRAIN_AND_DCL",
+      "area": "Inventory",
+      "phase3_3_defect": "UNION ALL left Plant blank in MBEW valuation branch under Plant DCL, omitted MBEW.BWTAR, and lacked same-grain MBEW.LBKUM for ValuationRatio.",
+      "phase3_4_fix": "TableSelector classifies T001W properly; MultiLayerArchitecturePlanner requires T001W for Plant DCL, projects BWTAR + LBKUM, and blocks cross-grain UNION ratios; renderer generates left outer join ZI_T001W_B per branch; DCL_UNION_BRANCH_BLANK_AUTH_FIELD & GRAIN_INCOMPATIBLE_RATIO_ACROSS_UNION enforce it.",
+      "regression_test": "test_inventory_grain_t001w_dcl_bwtar_and_ratio_blocking"
+    },
+    {
+      "id": "D3_COLLECTIONS_HISTORICAL_AGING",
+      "area": "Collections",
+      "phase3_3_defect": "BSID-only fixture lacked GJAHR/BUZEI keys; P_KeyDate implied historical snapshot without CLEARED/AUGDT history; AgingBucket risked #COLUMNS axis and DaysOverdue risked #SUM.",
+      "phase3_4_fix": "BSID historical claims without AUGDT/BSAD/ACDOCA block with COLLECTIONS_HISTORICAL_SOURCE_UNAVAILABLE; BSAD historical snapshot emits BUDAT/AUGDT clearing filter; AgingBucket routed to #ROWS (ANLY_CATEGORICAL_ON_COLUMNS_AXIS rejects #COLUMNS); DaysOverdue keeps #NONE (AGG_SUM_ON_NON_ADDITIVE_DAYS rejects #SUM).",
+      "regression_test": "test_collections_historical_vs_current_aging_bucket_and_grain"
+    },
+    {
+      "id": "D4_FORMULA_AUDIT_AND_CALC_UNIT",
+      "area": "Analytical Formulas",
+      "phase3_3_defect": "AverageSellingPrice risked @Semantics.amount.currencyCode pointing to CalcPriceUnit; formula SAP syntax evidence status needed explicit documentation tracking.",
+      "phase3_4_fix": "get_formula_documentation_audit() tracks 7 audited 2023/2025 patterns with requires_sap_syntax_verification=True; SEM_CURRENCY_UNIT_TARGET_MISMATCH rejects currency annotations targeting CalcPriceUnit/UNIT/dd_cds_calculated_unit.",
+      "regression_test": "test_formula_documentation_audit_currency_target_and_projection"
+    },
+    {
+      "id": "D5_TARGETED_CORRECTION_AND_CONTINUATION",
+      "area": "Gemini Workflow Recovery",
+      "phase3_3_defect": "Resuming wf-f325d58f3c hit internal 12-request budget before Consumption & DCL completed; retries rebuilt oversized full prompts and lacked error classification distinction.",
+      "phase3_4_fix": "build_cds_correction_prompt() sends targeted lean deltas; approve_additional_gemini_budget() + seed_continuation_budget() preserves cumulative telemetry and revalidates prior artifacts selectively.",
+      "regression_test": "test_targeted_correction_prompt_and_budget_continuation_recovery"
+    }
+  ]
+}

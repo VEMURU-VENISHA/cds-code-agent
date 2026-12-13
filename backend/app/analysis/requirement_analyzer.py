@@ -7,6 +7,11 @@ from typing import Optional
 
 from app.analysis.field_classifier import FieldClassifier
 from app.config.settings import Settings
+from app.connectors.gemini_client import (
+    GeminiQuotaExceededError,
+    GeminiSDKMissingError,
+    QuotaAwareGeminiClient,
+)
 from app.models.analysis import StructuredRequirement
 from app.models.cds import CDSViewMetadata, FieldSymbolTable
 from app.models.common import AggregationBehavior, AnalyticalRole, FieldSemanticClass
@@ -21,6 +26,8 @@ class RequirementAnalyzer:
 
     DOMAIN_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
         ("Procurement", ("purchase", "purchasing", "procure", "procurement", "supplier", "vendor", "po item")),
+        ("Collections", ("collections", "receivable", "aging", "overdue", "open amount", "dunning", "due date", "bsid")),
+        ("ActualTarget", ("actual versus target", "actual vs target", "target attainment", "revenue variance", "actual revenue", "target revenue", "plan vs actual")),
         ("Billing", ("billing", "invoice", "invoicing", "credit memo", "debit memo")),
         ("Sales", ("sales", "customer", "soldto", "salesorder", "salesdocument", "revenue", "order intake")),
         ("Finance", ("finance", "financial", "gl", "journal", "ledger", "accounting", "receivable", "payable")),
@@ -30,8 +37,16 @@ class RequirementAnalyzer:
         ("Logistics", ("logistics", "delivery", "shipment", "shipping", "freight", "transportation")),
     )
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        gemini_client: Optional[QuotaAwareGeminiClient] = None,
+    ) -> None:
         self.settings = settings
+        self.gemini_client = gemini_client or QuotaAwareGeminiClient(settings)
+        self.last_telemetry: Optional[dict[str, object]] = None
+        self.last_prompt: str = ""
+        self.last_response: str = ""
 
     @classmethod
     def infer_business_domain_detailed(cls, text: str) -> tuple[str, bool, list[str]]:
@@ -62,6 +77,16 @@ class RequirementAnalyzer:
     def _classify_gemini_failure(exc: Exception) -> str:
         name = type(exc).__name__
         msg = str(exc).lower()
+        if (
+            isinstance(exc, (GeminiSDKMissingError, ImportError, ModuleNotFoundError))
+            or "gemini_sdk_missing" in msg
+            or "cannot import name 'genai'" in msg
+            or "no module named 'google.genai'" in msg
+        ):
+            return (
+                f"GEMINI_SDK_MISSING ({name}): google-genai SDK is unavailable or conflicting. "
+                "Install via 'pip install -r backend\\requirements.txt' (google-genai>=1.2.0)."
+            )
         if "empty gemini response" in msg or "empty response" in msg:
             return f"GEMINI_EMPTY_RESPONSE ({name}): Gemini returned an empty response."
         if "jsondecodeerror" in name.lower() or "invalid json" in msg:
@@ -72,13 +97,13 @@ class RequirementAnalyzer:
             return f"GEMINI_AUTHENTICATION_FAILED ({name}): Gemini API authentication failed."
         if "403" in msg or "permission" in msg or "forbidden" in msg:
             return f"GEMINI_PERMISSION_DENIED ({name}): Gemini API permission denied."
-        if "429" in msg or "rate" in msg or "quota" in msg or "resource_exhausted" in msg:
+        if isinstance(exc, GeminiQuotaExceededError) or "429" in msg or "rate" in msg or "quota" in msg or "resource_exhausted" in msg:
             return f"GEMINI_RATE_LIMITED ({name}): Gemini API rate limit or quota reached."
         if "timeout" in msg or "timed out" in msg or "deadline" in msg:
             return f"GEMINI_REQUEST_TIMEOUT ({name}): Gemini API request timed out."
         if "503" in msg or "unavailable" in msg or "overloaded" in msg:
             return f"GEMINI_SERVICE_UNAVAILABLE ({name}): Gemini service temporarily unavailable."
-        if "404" in msg or "not found" in msg or "model" in msg and "not" in msg:
+        if "404" in msg or "not found" in msg or ("model" in msg and "not" in msg):
             return f"GEMINI_MODEL_NOT_AVAILABLE ({name}): Configured Gemini model is not available."
         if "400" in msg or "invalid argument" in msg or "valueerror" in name.lower():
             return f"GEMINI_INVALID_REQUEST ({name}): Invalid Gemini request ({str(exc)[:120]})."
@@ -133,11 +158,55 @@ class RequirementAnalyzer:
         req.time_dimensions = list(dict.fromkeys(clean_dates))
         return req
 
+    @staticmethod
+    def _to_cds_identifier(raw: str) -> str:
+        text = re.sub(r"[^A-Za-z0-9\s_]", " ", str(raw or "")).strip()
+        if not text:
+            return ""
+        if " " not in text and "_" not in text:
+            return text[:30]
+        parts = [p for p in re.split(r"[\s_]+", text) if p]
+        out = "".join(p[0].upper() + p[1:] for p in parts)
+        if out and not out[0].isalpha():
+            out = f"F_{out}"
+        return out[:30]
+
+    @classmethod
+    def _normalize_identifiers_for_cds(cls, req: StructuredRequirement) -> StructuredRequirement:
+        """Convert multi-word business labels from LLM output into valid ABAP CDS PascalCase identifiers."""
+        for attr in (
+            "dimensions",
+            "measures",
+            "monetary_measures",
+            "quantity_measures",
+            "identifiers",
+            "date_fields",
+            "time_dimensions",
+            "calculated_measures",
+            "kpis",
+            "required_fields",
+        ):
+            vals = list(getattr(req, attr, []) or [])
+            normed = []
+            seen_n: set[str] = set()
+            for v in vals:
+                cid = cls._to_cds_identifier(v)
+                if cid and cid.lower() not in seen_n:
+                    seen_n.add(cid.lower())
+                    normed.append(cid)
+            setattr(req, attr, normed)
+        for kd in getattr(req, "kpi_definitions", []) or []:
+            if kd.kpi_name:
+                kd.kpi_name = cls._to_cds_identifier(kd.kpi_name)
+            kd.required_input_fields = [cls._to_cds_identifier(x) or x for x in (kd.required_input_fields or [])]
+        return req
+
     def analyze(
         self,
         basic_view: CDSViewMetadata,
         business_requirement: str,
         override_json: Optional[dict] = None,
+        selected_release: str = "2023",
     ) -> StructuredRequirement:
         """Analyze business requirement using Gemini (when configured & policy-permitted) or deterministic rules.
 
@@ -147,6 +216,7 @@ class RequirementAnalyzer:
 
         if override_json:
             req = StructuredRequirement.model_validate(override_json)
+            req.selected_release = selected_release
             req.analysis_engine = "USER_EDITED"
             return self._enforce_verified_roles(req, sym)
 
@@ -164,25 +234,154 @@ class RequirementAnalyzer:
         else:
             try:
                 parsed = self._analyze_with_gemini(basic_view, business_requirement)
+                parsed.selected_release = selected_release
+                parsed = self._normalize_identifiers_for_cds(parsed)
+                parsed = self._enrich_kpi_and_assumptions(parsed, business_requirement)
                 return self._enforce_verified_roles(parsed, sym)
             except Exception as exc:
                 fallback_reason = self._classify_gemini_failure(exc)
                 logger.warning("Gemini requirement analysis failed, falling back to deterministic parser: %s", exc)
 
         result = self._analyze_deterministic(basic_view, business_requirement, symbol_table=sym)
+        result.selected_release = selected_release
         result.fallback_reason = fallback_reason
         result.prompt_version = self.PROMPT_VERSION
+        result = self._enrich_kpi_and_assumptions(result, business_requirement)
         return self._enforce_verified_roles(result, sym)
 
-    def _analyze_with_gemini(
-        self, basic_view: CDSViewMetadata, business_requirement: str
+    def analyze_for_tables(
+        self,
+        business_requirement: str,
+        available_tables: list[str],
+        selected_release: str = "2023",
+        override_json: Optional[dict] = None,
     ) -> StructuredRequirement:
-        import time
-        from google import genai
-        from google.genai import types
+        """Analyze requirement when user provides SAP tables rather than an existing Basic CDS view."""
+        probe = CDSViewMetadata(
+            cds_name="TABLE_SCOPE_PROBE",
+            ddls_name="TABLE_SCOPE_PROBE",
+            sap_release=selected_release,
+        )
+        req = self.analyze(probe, business_requirement, override_json=override_json, selected_release=selected_release)
+        req.business_entities = list(dict.fromkeys(req.business_entities + [t.upper() for t in available_tables]))
+        return req
 
-        model_name = (self.settings.gemini_model or "").strip() or "gemini-2.5-flash"
-        client = genai.Client(api_key=self.settings.gemini_api_key)
+    @staticmethod
+    def _enrich_kpi_and_assumptions(req: StructuredRequirement, text: str) -> StructuredRequirement:
+        """Populate KPIDefinition details, measure categories, assumptions, and SAC requirements."""
+        from app.knowledge.formulas_registry import FormulaRegistry
+        from app.models.analysis import KPIDefinition
+
+        low = (text or "").lower()
+        freg = FormulaRegistry()
+
+        # Enrich measure categories
+        categories = dict(req.measure_categories)
+        for m in req.measures:
+            if m not in categories:
+                ml = m.lower()
+                if any(t in ml for t in ("price", "rate", "ratio", "pct")):
+                    categories[m] = "NON_ADDITIVE"
+                elif any(t in ml for t in ("stock", "balance", "open", "snapshot")):
+                    categories[m] = "SEMI_ADDITIVE"
+                else:
+                    categories[m] = "ADDITIVE"
+
+        # Detect additional KPIs from text if missed
+        extra_kpis: list[str] = []
+        if "distinct billing document" in low or "distinct invoice" in low or "billing document count" in low or "invoice count" in low:
+            if not any(("billing" in k.lower() or "invoice" in k.lower()) and "count" in k.lower() for k in req.kpis):
+                extra_kpis.append("DistinctBillingDocumentCount")
+        if ("distinct customer" in low or "unique customer" in low or ("distinct" in low and "billing" not in low)) and not any("customer" in k.lower() and "distinct" in k.lower() for k in req.kpis):
+            extra_kpis.append("DistinctCustomerCount")
+        if "average invoice value" in low and not any("invoice" in k.lower() and "average" in k.lower() for k in req.kpis):
+            extra_kpis.append("AverageInvoiceValue")
+            if "DistinctBillingDocumentCount" not in req.kpis and "DistinctBillingDocumentCount" not in extra_kpis:
+                extra_kpis.append("DistinctBillingDocumentCount")
+        if ("average selling price" in low or "asp" in re.findall(r"[a-z]+", low)) and not any("selling" in k.lower() and "price" in k.lower() for k in req.kpis):
+            extra_kpis.append("AverageSellingPrice")
+        if ("average unit price" in low or "unit price" in low) and not any("unit" in k.lower() and "price" in k.lower() for k in req.kpis):
+            extra_kpis.append("AverageUnitPrice")
+        if ("valuation ratio" in low or "valuationratio" in low or "unit stock value" in low) and not any("valuation" in k.lower() and "ratio" in k.lower() for k in req.kpis):
+            extra_kpis.append("ValuationRatio")
+        if ("yoy" in low or "year over year" in low or "year-over-year" in low or "growth" in low) and not any("yoy" in k.lower() or "growth" in k.lower() for k in req.kpis):
+            extra_kpis.append("YoYGrowthPercentage")
+        if ("aging" in low or "overdue" in low) and "AgingBucket" not in req.calculated_measures:
+            req.calculated_measures.append("AgingBucket")
+        if ("aging" in low or "overdue" in low) and "DaysOverdue" not in req.calculated_measures:
+            req.calculated_measures.append("DaysOverdue")
+        if (
+            ("open amount" in low or ("snapshot" in low and any(t in low for t in ("receivable", "collection", "aging", "overdue", "bsid"))))
+            and "OpenAmount" not in req.measures
+            and "OpenAmount" not in req.calculated_measures
+        ):
+            req.calculated_measures.append("OpenAmount")
+        if ("actual" in low and "target" in low) and not any("attainment" in k.lower() or "target" in k.lower() for k in req.kpis):
+            extra_kpis.append("TargetAttainmentPercentage")
+        if ("actual" in low and "target" in low and "variance" in low) and "RevenueVariance" not in req.calculated_measures:
+            req.calculated_measures.append("RevenueVariance")
+        if ("retention" in low) and not any("retention" in k.lower() for k in req.kpis):
+            extra_kpis.append("CustomerRetentionRate")
+        for ek in extra_kpis:
+            if ek not in req.kpis:
+                req.kpis.append(ek)
+
+        existing_kpi_names = {kd.kpi_name.lower() for kd in req.kpi_definitions}
+        for kpi in req.kpis:
+            if kpi.lower() in existing_kpi_names:
+                continue
+            fdef = freg.recommend_for_kpi(kpi, release=req.selected_release)
+            kl = kpi.lower()
+            mcat = "DISTINCT_COUNT" if "distinct" in kl else ("PERCENTAGE" if ("pct" in kl or "percentage" in kl or "margin" in kl or "growth" in kl) else "RATIO")
+            categories[kpi] = mcat
+            req.kpi_definitions.append(
+                KPIDefinition(
+                    kpi_name=kpi,
+                    business_description=fdef.business_definition if fdef else f"Analytical KPI {kpi}",
+                    business_formula=(fdef.business_definition if fdef else kpi),
+                    required_input_fields=fdef.required_inputs if fdef else [],
+                    aggregation_behavior=fdef.aggregation_behavior if fdef else "FORMULA",
+                    calculation_timing="POST_AGGREGATION",
+                    required_parameters=fdef.required_parameters if fdef else [],
+                    currency_or_unit_semantics=fdef.currency_or_unit_semantics if fdef else "NONE",
+                    expected_output_type=fdef.result_type if fdef else "DECFLOAT34",
+                    zero_denominator_behavior=fdef.zero_denominator_policy if fdef else "Guard divisor != 0",
+                    proposed_calculation_layer=fdef.applicable_layer.value if fdef else "CONSUMPTION",
+                    measure_category=mcat,
+                    functional_test_expectations=[
+                        f"Verify {kpi} matches aggregated numerator/denominator rather than row sum",
+                        "Verify zero-denominator handling returns 0 or NULL without dump",
+                    ],
+                )
+            )
+
+        if not req.reporting_objective:
+            req.reporting_objective = req.business_objective or text
+
+        # Capture critical business clarifications when ambiguous
+        if ("fiscal" in low or "yoy" in low or "year" in low) and not any("fiscal" in a.lower() for a in req.business_assumptions):
+            req.business_assumptions.append("Verify calendar year vs fiscal year variant (T009) for period comparisons.")
+        if req.currency_conversion_required and not any("exchange" in a.lower() for a in req.business_assumptions):
+            req.business_assumptions.append("Exchange rate date defaults to transactional posting/billing date unless P_ExchangeRateDate is specified.")
+        if req.business_domain in ("Sales", "Billing") and "cancel" not in low:
+            req.business_assumptions.append("Verify whether cancelled billing/sales documents should be excluded via WHERE filter.")
+        if "sac" in low or "analytics cloud" in low or not req.sac_requirements:
+            req.sac_requirements = list(dict.fromkeys(req.sac_requirements + [
+                "Consumption analytical query must use modern transient projection ('provider contract analytical_query') or classic ('@Analytics.query: true') syntax cleanly for SAC Live InA consumption."
+            ]))
+
+        req.measure_categories = categories
+        return req
+
+    def _analyze_with_gemini(
+        self,
+        basic_view: CDSViewMetadata,
+        business_requirement: str,
+        *,
+        workflow_id: str = "",
+        scenario: str = "",
+    ) -> StructuredRequirement:
+        model_name = (self.settings.gemini_model or "").strip() or "gemini-3.8-flash"
         field_summary = [
             {
                 "name": f.projected_alias,
@@ -210,16 +409,24 @@ class RequirementAnalyzer:
         for attempt in range(2):
             try:
                 full_prompt = prompt if not correction_hint else f"{prompt}\n\nPREVIOUS_SCHEMA_ERRORS:\n{correction_hint}\nReturn corrected JSON only."
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=full_prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.1,
-                    ),
+                response, rec = self.gemini_client.generate_content(
+                    prompt_text=full_prompt,
+                    workflow_id=workflow_id,
+                    scenario=scenario,
+                    sap_release=basic_view.sap_release or "2023",
+                    object_name=basic_view.cds_name,
+                    object_type="REQUIREMENT_ANALYSIS",
+                    generation_stage="REQUIREMENT_ANALYSIS",
+                    correction_attempt=attempt,
+                    temperature=0.1,
+                    response_mime_type="application/json",
                 )
+                self.last_telemetry = rec
+                self.last_prompt = str(rec.get("sanitized_prompt") or full_prompt)
+                self.last_response = str(rec.get("sanitized_response") or "")
                 raw_text = (getattr(response, "text", None) or "").strip()
                 if not raw_text:
+                    self.gemini_client.update_last_validation_status(rec["request_id"], "EMPTY_RESPONSE")
                     raise ValueError("Empty Gemini response body.")
                 if raw_text.startswith("```"):
                     raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
@@ -227,22 +434,22 @@ class RequirementAnalyzer:
                 if isinstance(raw_obj, dict):
                     raw_obj = self._normalize_gemini_payload(raw_obj, business_requirement)
                 parsed = StructuredRequirement.model_validate(raw_obj)
-                parsed.analysis_engine = f"GEMINI:{model_name}"
+                self.gemini_client.update_last_validation_status(rec["request_id"], "PASSED")
+                ret_ver = rec.get("returned_model_version") or model_name
+                parsed.analysis_engine = f"GEMINI:{ret_ver}"
                 parsed.prompt_version = self.PROMPT_VERSION
                 parsed.fallback_reason = None
                 return parsed
             except Exception as exc:
                 last_exc = exc
-                msg = str(exc).lower()
                 if attempt == 0 and ("validationerror" in type(exc).__name__.lower() or "jsondecodeerror" in type(exc).__name__.lower()):
+                    if self.last_telemetry and self.last_telemetry.get("request_id"):
+                        self.gemini_client.update_last_validation_status(str(self.last_telemetry["request_id"]), "SCHEMA_RETRY")
                     if hasattr(exc, "errors"):
                         errs = [{"loc": e.get("loc"), "type": e.get("type"), "msg": e.get("msg")} for e in exc.errors()[:8]]
                         correction_hint = json.dumps(errs)
                     else:
                         correction_hint = str(exc)[:300]
-                    continue
-                if attempt == 0 and any(k in msg for k in ("429", "rate", "timeout", "503")):
-                    time.sleep(1.0)
                     continue
                 raise
         raise last_exc or RuntimeError("Gemini analysis failed")
@@ -415,11 +622,14 @@ class RequirementAnalyzer:
             s = sentence.strip()
             if not s:
                 continue
-            bm = re.search(r"(?i)\bby\b\s+(.*?)(?=\bin\b|\bwhere\b|\bwith\b|\bincluding\b|\bwherever\b|$)", s)
+            bm = re.search(
+                r"(?i)\bby\b\s+(.*?)(?=\bin\b|\bwhere\b|\bwith\b|\bincluding\b|\bwherever\b|\bas\s+of\b|\bfor\s+(?:direct\s+)?(?:sap|sac|analytical|reporting|consumption)\b|$)",
+                s,
+            )
             if bm:
                 by_m_clauses.append(bm.group(1))
             mm = re.search(
-                r"(?i)\b(?:analyze|showing|show|create\s+.*?\bto\s+analyze)\b\s+(.*?)(?=\bby\b|\bin\b|\bwhere\b|\bwith\b|\bincluding\b|\bwherever\b|$)",
+                r"(?i)\b(?:analyze|showing|show|compare|monitor|track|create\s+.*?\bto\s+(?:analyze|compare|monitor|track))\b\s+(.*?)(?=\bby\b|\bin\b|\bwhere\b|\bwith\b|\bincluding\b|\bwherever\b|\bas\s+of\b|\bfor\s+(?:direct\s+)?(?:sap|sac|analytical|reporting|consumption)\b|$)",
                 s,
             )
             if mm:
@@ -446,19 +656,84 @@ class RequirementAnalyzer:
                     pascal = "".join(w.capitalize() for w in clean.split())
                     if pascal not in requested_terms:
                         requested_terms.append(pascal)
+                    if not basic_view.fields and pascal not in dimensions:
+                        dimensions.append(pascal)
+                        if any(dt in clean.lower() for dt in ("date", "month", "year", "period", "quarter")):
+                            date_fields.append(pascal)
 
         for clause in meas_m_clauses:
-            for p in re.split(r",|\band\b", clause):
+            for p in re.split(r",|\band\b|\bversus\b|\bvs\.?\b", clause):
                 clean = re.sub(r"[^A-Za-z0-9 ]", "", p).strip()
                 clean = re.sub(r"(?i)^(?:including|include|with|appropriate|required|the|a|an)\s+", "", clean).strip()
                 clean = re.sub(r"(?i)\s+(?:measures|measure|references|reference|annotations|annotation|semantics|fields|field)$", "", clean).strip()
                 clean_norm = re.sub(r"[^a-z0-9]", "", clean.lower())
                 if clean and clean.lower() not in ("a", "an", "the") and clean_norm not in tech_stop_phrases and not _phrase_already_covered(clean):
                     pascal = "".join(w.capitalize() for w in clean.split())
-                    if pascal not in requested_terms and any(
-                        t in clean.lower() for t in ("amount", "quantity", "qty", "revenue", "cost", "profit", "margin")
-                    ):
+                    is_meas_phrase = any(
+                        t in clean.lower()
+                        for t in ("amount", "quantity", "qty", "revenue", "cost", "profit", "margin", "value", "stock", "open", "sales")
+                    )
+                    if pascal not in requested_terms and is_meas_phrase:
                         requested_terms.append(pascal)
+                    if not basic_view.fields and is_meas_phrase and pascal not in measures and "margin" not in clean.lower() and "profit" not in clean.lower():
+                        measures.append(pascal)
+                        if any(t in clean.lower() for t in ("quantity", "qty", "stock")) and "value" not in clean.lower() and "amount" not in clean.lower():
+                            quantity_measures.append(pascal)
+                        else:
+                            monetary_measures.append(pascal)
+
+        # Fallback keyword scan when analyzing without Basic CDS fields
+        if not basic_view.fields and not measures:
+            for kw_norm, label, mkind in (
+                ("netrevenue", "NetRevenue", "CURR"),
+                ("netsalesamount", "NetSalesAmount", "CURR"),
+                ("netsales", "NetSalesAmount", "CURR"),
+                ("actualrevenue", "ActualRevenue", "CURR"),
+                ("targetrevenue", "TargetRevenue", "CURR"),
+                ("openamount", "OpenAmount", "CURR"),
+                ("purchaseordervalue", "PurchaseOrderValue", "CURR"),
+                ("purchasevalue", "PurchaseOrderValue", "CURR"),
+                ("stockvalue", "StockValue", "CURR"),
+                ("billedquantity", "BilledQuantity", "QUAN"),
+                ("orderquantity", "OrderQuantity", "QUAN"),
+                ("stockquantity", "StockQuantity", "QUAN"),
+                ("revenue", "NetRevenue", "CURR"),
+            ):
+                if kw_norm in norm_text and label not in measures:
+                    measures.append(label)
+                    if mkind == "QUAN":
+                        quantity_measures.append(label)
+                    else:
+                        monetary_measures.append(label)
+                    agg_reqs[label] = "#SUM"
+            if not measures and "quantity" in norm_text:
+                measures.append("Quantity")
+                quantity_measures.append("Quantity")
+                agg_reqs["Quantity"] = "#SUM"
+        if not basic_view.fields:
+            for kw_norm, label in (
+                ("customer", "Customer"),
+                ("customername", "CustomerName"),
+                ("product", "Product"),
+                ("productdescription", "ProductDescription"),
+                ("material", "Material"),
+                ("supplier", "Supplier"),
+                ("plant", "Plant"),
+                ("storagelocation", "StorageLocation"),
+                ("companycode", "CompanyCode"),
+                ("salesorganization", "SalesOrganization"),
+                ("salesorganizationdescription", "SalesOrganizationDescription"),
+                ("billingdocument", "BillingDocument"),
+                ("billingdocumentitem", "BillingDocumentItem"),
+                ("billingdate", "BillingDate"),
+                ("postingdate", "PostingDate"),
+                ("calendaryear", "CalendarYear"),
+                ("calendarmonth", "CalendarMonth"),
+            ):
+                if kw_norm in norm_text and label not in dimensions:
+                    dimensions.append(label)
+                    if "date" in kw_norm and label not in date_fields:
+                        date_fields.append(label)
 
         runtime_params: list[str] = [p.name for p in basic_view.parameters]
         if currency_conv:

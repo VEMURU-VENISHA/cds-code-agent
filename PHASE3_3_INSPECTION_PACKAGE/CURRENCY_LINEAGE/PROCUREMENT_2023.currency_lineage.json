@@ -1,0 +1,125 @@
+[
+  {
+    "object_name": "ZI_EKPO_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "EKPO",
+        "source_field": "NETWR",
+        "source_expression": "Source.NETWR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NETWR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_EKKO_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_LFA1_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_LFA1_D",
+    "cds_layer": "DIMENSION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "PurchaseOrderValue",
+        "source_expression": "Source.PurchaseOrderValue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrderValue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_PERF_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "PurchaseOrderValue",
+        "source_expression": "Source.PurchaseOrderValue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrderValue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_PROCUREMENT_PERF_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZDCL_PROCUREMENT_PERF",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

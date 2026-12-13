@@ -1,0 +1,128 @@
+{
+  "prompt_categories_count": 16,
+  "ddl_prompt_audits": [
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "BASIC",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2023",
+      "checked_spec_type": "BASIC_VIEW"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "CUBE",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2023",
+      "checked_spec_type": "CUBE_VIEW"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "CONSUMPTION",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2023",
+      "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "CONSUMPTION",
+      "entity_type": "CDSENTITYTYPE.DDIC_BASED_VIEW",
+      "release": "2023",
+      "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "BASIC",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2025",
+      "checked_spec_type": "BASIC_VIEW"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "CUBE",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2025",
+      "checked_spec_type": "CUBE_VIEW"
+    },
+    {
+      "consistent": true,
+      "issues": [],
+      "layer": "CONSUMPTION",
+      "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+      "release": "2025",
+      "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY"
+    }
+  ],
+  "all_ddl_prompts_consistent": true,
+  "stage_prompt_checks": [
+    {
+      "category": "requirement_analysis",
+      "has_sections": true
+    },
+    {
+      "category": "table_selection",
+      "has_sections": true
+    },
+    {
+      "category": "field_mapping",
+      "has_sections": true
+    },
+    {
+      "category": "relationship_analysis",
+      "has_sections": true
+    },
+    {
+      "category": "kpi_analysis",
+      "has_sections": true
+    },
+    {
+      "category": "parameter_analysis",
+      "has_sections": true
+    },
+    {
+      "category": "architecture_planning",
+      "has_sections": true
+    },
+    {
+      "category": "basic_cds",
+      "has_sections": true
+    },
+    {
+      "category": "text_cds",
+      "has_sections": true
+    },
+    {
+      "category": "dimension_cds",
+      "has_sections": true
+    },
+    {
+      "category": "composite_cds",
+      "has_sections": true
+    },
+    {
+      "category": "cube_cds",
+      "has_sections": true
+    },
+    {
+      "category": "consumption_cds",
+      "has_sections": true
+    },
+    {
+      "category": "dcl",
+      "has_sections": true
+    },
+    {
+      "category": "code_correction",
+      "has_sections": true
+    },
+    {
+      "category": "semantic_review",
+      "has_sections": true
+    }
+  ]
+}

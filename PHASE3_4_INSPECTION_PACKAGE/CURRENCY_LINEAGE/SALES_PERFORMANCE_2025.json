@@ -1,0 +1,189 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "VRKME",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "BilledQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "VRKME"
+      },
+      {
+        "alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "VRKME",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "BilledQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "VRKME"
+      },
+      {
+        "alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "DisplayCurrency",
+        "currency_reference": null,
+        "currency_role": "DISPLAY_TARGET",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "VRKME",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "NetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "BilledQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "VRKME"
+      },
+      {
+        "alias": "NetRevenueInDisplayCurrency",
+        "currency_reference": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted": true,
+        "quantity_reference": null
+      },
+      {
+        "alias": "CurrentYearNetRevenue",
+        "currency_reference": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted": true,
+        "quantity_reference": null
+      },
+      {
+        "alias": "PreviousYearNetRevenue",
+        "currency_reference": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted": true,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": [
+      {
+        "alias": "AverageSellingPrice",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "CalcPriceUnit"
+      },
+      {
+        "alias": "YoYGrowthPercentage",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "PercentUnit"
+      },
+      {
+        "alias": "AverageInvoiceValue",
+        "currency_reference": "DisplayCurrency",
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

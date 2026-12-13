@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_SALES_PERFORMANCE_CUBE'
+@MappingRole: true
+define role ZDCL_ZI_SALES_PERFORMANCE_CUBE {
+  grant select on ZI_SALES_PERFORMANCE_CUBE
+    where inheriting conditions from entity;
+}

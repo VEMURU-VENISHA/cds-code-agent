@@ -50,11 +50,13 @@ class KnownErrorEntry(BaseModel):
     severity: str = "ERROR"
     auto_fix_eligible: bool = False
     functional_test: str = ""
+    evidence_source: str = "SAP ABAP CDS Known Error Catalog & Documentation"
+    requires_plan_reapproval: bool = False
     verification_status: VerificationStatus = VerificationStatus.REFERENCE_VERIFIED
 
 
 class FormulaDefinition(BaseModel):
-    """Reusable formula knowledge definition with grain & stage governance."""
+    """Reusable formula knowledge definition with grain, stage, release, and provenance governance."""
 
     formula_id: str
     name: str
@@ -71,5 +73,10 @@ class FormulaDefinition(BaseModel):
     zero_denominator_policy: str
     null_handling: str
     supported_syntax: str
+    supported_releases: list[str] = Field(default_factory=lambda: ["2023", "2025"])
     known_errors: list[str] = Field(default_factory=list)
+    correct_examples: list[str] = Field(default_factory=list)
+    invalid_examples: list[str] = Field(default_factory=list)
+    test_cases: list[str] = Field(default_factory=list)
+    evidence_source: str = "SAP ABAP CDS Analytical Query Documentation"
     verification_status: VerificationStatus = VerificationStatus.DOCUMENTATION_VERIFIED

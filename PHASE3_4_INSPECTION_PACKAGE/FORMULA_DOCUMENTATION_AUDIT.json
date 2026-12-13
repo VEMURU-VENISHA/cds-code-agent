@@ -1,0 +1,123 @@
+[
+  {
+    "feature": "ratio_of( portion => ..., total => ... )",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": "TRANSIENT_ANALYTICAL_QUERY (define transient view entity ... provider contract analytical_query)",
+    "unsupported_context": [
+      "BASIC_VIEW",
+      "COMPOSITE_VIEW",
+      "CUBE_VIEW",
+      "CLASSIC_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "Accepts numeric/decfloat34 operands (CURR must be wrapped via curr_to_decfloat_amount); returns abap.decfloat34.",
+    "zero_denominator_and_null_behavior": "Post-aggregation analytical runtime evaluation guards zero total cleanly without division dump.",
+    "sap_documentation_reference": "ABAP CDS Analytical Projection Views \u2014 ratio_of Built-In Analytical Scalar Function",
+    "verification_status": "DOCUMENTATION_VERIFIED",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "NDIV0( expr )",
+    "releases": [
+      "2023"
+    ],
+    "deprecated_in": [
+      "2025"
+    ],
+    "supported_context": "Classic @AnalyticsDetails.query.formula annotation string on DDIC-based @Analytics.query: true view",
+    "unsupported_context": [
+      "ABAP_CDS_SELECT_LIST",
+      "VIEW_ENTITY",
+      "TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "BW analytical formula string operator returning decfloat34 inside Analytical Engine.",
+    "zero_denominator_and_null_behavior": "Returns 0 on zero denominator when evaluated inside classic Analytical Engine.",
+    "sap_documentation_reference": "SAP BW / Classic CDS Analytical Query @AnalyticsDetails.query.formula Operators",
+    "verification_status": "DOCUMENTATION_VERIFIED",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "CURR_TO_DECFLOAT_AMOUNT( curr )",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": [
+      "ABAP_CDS_SELECT_LIST",
+      "TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "unsupported_context": [
+      "QUAN operands (accepts CURR only)"
+    ],
+    "argument_and_result_types": "Input ABAP CURR -> Output abap.decfloat34.",
+    "zero_denominator_and_null_behavior": "Preserves NULL.",
+    "sap_documentation_reference": "ABAP CDS Amount Conversion Function curr_to_decfloat_amount",
+    "verification_status": "DOCUMENTATION_VERIFIED",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "GET_NUMERIC_VALUE( curr_or_quan )",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": [
+      "ABAP_CDS_SELECT_LIST",
+      "TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "Strips CUKY/UNIT reference returning packed DEC; prefer curr_to_decfloat_amount for CURR in ratio_of.",
+    "zero_denominator_and_null_behavior": "Preserves NULL; sensitive to operand decimal scaling across S/4HANA SP levels.",
+    "sap_documentation_reference": "ABAP CDS Numeric Conversion Function get_numeric_value (Reference & DDIC check advised)",
+    "verification_status": "REQUIRES_SAP_SYNTAX_VERIFICATION",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "@AnalyticsDetails.exceptionAggregationSteps (#COUNT_DISTINCT)",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": [
+      "TRANSIENT_ANALYTICAL_QUERY",
+      "CLASSIC_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "Properties: exceptionAggregationBehavior (#COUNT_DISTINCT/#SUM/#AVG/#MIN/#MAX/#COUNT/#FIRST/#LAST) & exceptionAggregationElements (['Elem']); carrier cast( 1 as abap.int4 ) + @Aggregation.default: #FORMULA.",
+    "zero_denominator_and_null_behavior": "Distinct count evaluates over non-null projected key values; NULL elements omitted from distinct set.",
+    "sap_documentation_reference": "SAP AnalyticsDetails Exception Aggregation Annotation Contract",
+    "verification_status": "DOCUMENTATION_VERIFIED",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "virtual <Unit> : dd_cds_calculated_unit & % unit",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": [
+      "TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "Bind ratio/price fields via @Semantics.quantity.unitOfMeasure: 'CalcPriceUnit' (never @Semantics.amount.currencyCode); percentages use cast('%' as abap.unit(3)) as PercentUnit.",
+    "zero_denominator_and_null_behavior": "Derived dynamically by Analytical Engine from numerator/denominator currencies/units.",
+    "sap_documentation_reference": "SAP CDS Analytical Query Calculated Unit Element (dd_cds_calculated_unit)",
+    "verification_status": "REQUIRES_SAP_SYNTAX_VERIFICATION",
+    "requires_sap_syntax_verification": true
+  },
+  {
+    "feature": "$projection.<Element> & Parameterized Projection",
+    "releases": [
+      "2023",
+      "2025"
+    ],
+    "supported_context": [
+      "VIEW_ENTITY",
+      "TRANSIENT_ANALYTICAL_QUERY"
+    ],
+    "argument_and_result_types": "References sibling projected element (e.g. $projection.DistinctBillingDocumentCount); parameter forwarding P_X : $parameters.P_X.",
+    "zero_denominator_and_null_behavior": "Acyclic sibling evaluation.",
+    "sap_documentation_reference": "ABAP CDS Projection View $projection Path & Parameters",
+    "verification_status": "DOCUMENTATION_VERIFIED",
+    "requires_sap_syntax_verification": true
+  }
+]

@@ -1,0 +1,2362 @@
+{
+  "total_templates": 47,
+  "total_template_release_pairs": 94,
+  "offline_validated_pairs": 94,
+  "sap_syntax_verified_count": 0,
+  "sap_activated_count": 0,
+  "activated_source_verified_count": 0,
+  "sac_status": "OUT_OF_SCOPE",
+  "note": "Offline verification tests rendering, parsing, 20-stage static rules, and mutation rejection ONLY; SAP activation & read-back remain PENDING S3D connectivity. Live SAC testing is OUT_OF_SCOPE.",
+  "results": [
+    {
+      "template_id": "BASIC_TRANSACTIONAL",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_TRANSACTIONAL",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_HEADER",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_HEADER",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_ITEM",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_ITEM",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_MASTER_DATA",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_MASTER_DATA",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_CONFIGURATION",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_CONFIGURATION",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_CALENDAR",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_CALENDAR",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_TARGET",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_TARGET",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_FLAT_SOURCE",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_FLAT_SOURCE",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_PARAMETERIZED",
+      "layer": "BASIC",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "BASIC_PARAMETERIZED",
+      "layer": "BASIC",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_LANGUAGE_DEPENDENT",
+      "layer": "TEXT",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_LANGUAGE_DEPENDENT",
+      "layer": "TEXT",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_LANGUAGE_INDEPENDENT",
+      "layer": "TEXT",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_LANGUAGE_INDEPENDENT",
+      "layer": "TEXT",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_COMPOSITE_KEY",
+      "layer": "TEXT",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "TEXT_COMPOSITE_KEY",
+      "layer": "TEXT",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_STANDARD",
+      "layer": "DIMENSION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_STANDARD",
+      "layer": "DIMENSION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_WITH_TEXT",
+      "layer": "DIMENSION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_WITH_TEXT",
+      "layer": "DIMENSION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_WITH_ASSOCIATIONS",
+      "layer": "DIMENSION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_WITH_ASSOCIATIONS",
+      "layer": "DIMENSION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_CALENDAR",
+      "layer": "DIMENSION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_CALENDAR",
+      "layer": "DIMENSION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_HIERARCHICAL",
+      "layer": "DIMENSION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DIMENSION_HIERARCHICAL",
+      "layer": "DIMENSION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_JOIN",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_JOIN",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_UNION",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_UNION",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_PRE_AGGREGATION",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_PRE_AGGREGATION",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_SNAPSHOT",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_SNAPSHOT",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_HELPER",
+      "layer": "HELPER",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_HELPER",
+      "layer": "HELPER",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_PARAMETERIZED",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_PARAMETERIZED",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_RECONCILIATION",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_RECONCILIATION",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_MULTI_SOURCE",
+      "layer": "COMPOSITE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "COMPOSITE_MULTI_SOURCE",
+      "layer": "COMPOSITE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_STANDARD",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_STANDARD",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_PARAMETERIZED",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_PARAMETERIZED",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_CURRENCY_CONVERSION",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_CURRENCY_CONVERSION",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_QUANTITY_CONVERSION",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_QUANTITY_CONVERSION",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_ACTUAL_TARGET",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_ACTUAL_TARGET",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_SNAPSHOT",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_SNAPSHOT",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_RECONCILIATION",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_RECONCILIATION",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_AGING",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_AGING",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_MULTI_SOURCE",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_MULTI_SOURCE",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_RESTRICTED_MEASURES",
+      "layer": "CUBE",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CUBE_RESTRICTED_MEASURES",
+      "layer": "CUBE",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_CLASSIC_ANALYTICAL_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_CLASSIC_ANALYTICAL_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_PARAMETERIZED_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_PARAMETERIZED_QUERY",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_RESTRICTED_MEASURES",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_RESTRICTED_MEASURES",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_FORMULA_MEASURES",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_FORMULA_MEASURES",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_EXCEPTION_AGGREGATION",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_EXCEPTION_AGGREGATION",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_DISTINCT_COUNT",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_DISTINCT_COUNT",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_TIME_COMPARISON",
+      "layer": "CONSUMPTION",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "CONSUMPTION_TIME_COMPARISON",
+      "layer": "CONSUMPTION",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_PFCG_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_PFCG_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_INHERITED_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_INHERITED_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_CUBE_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_CUBE_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_QUERY_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2023",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    },
+    {
+      "template_id": "DCL_QUERY_AUTHORIZATION",
+      "layer": "DCL",
+      "release": "2025",
+      "readiness_levels": {
+        "TEMPLATE_DEFINED": true,
+        "DOCUMENTATION_VERIFIED": true,
+        "OFFLINE_RENDERED": true,
+        "OFFLINE_VALIDATED": true,
+        "SAP_SYNTAX_VERIFIED": false,
+        "SAP_ACTIVATED": false,
+        "ACTIVATED_SOURCE_VERIFIED": false
+      },
+      "highest_achieved_level": "OFFLINE_VALIDATED",
+      "missing_definition_fields": [],
+      "positive_test_passed": true,
+      "positive_errors": [],
+      "negative_mutation_caught": true,
+      "sac_consumption_design": "DESIGNED_FOR_DIRECT_SAC_INA (SAC connectivity OUT_OF_SCOPE)",
+      "pending_live_sap_steps": [
+        "SAP S3D ADT syntax check",
+        "SAP S3D activation",
+        "Activated source read-back verification"
+      ]
+    }
+  ]
+}

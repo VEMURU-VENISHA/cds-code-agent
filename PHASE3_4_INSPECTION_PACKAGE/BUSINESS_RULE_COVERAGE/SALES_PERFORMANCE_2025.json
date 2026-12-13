@@ -1,0 +1,126 @@
+{
+  "total_rules": 8,
+  "implemented_count": 8,
+  "missing_count": 0,
+  "passed": true,
+  "missing_rules": [],
+  "rules": [
+    {
+      "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+      "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+      "rule_category": "CANCELLATION",
+      "required_source_fields": [
+        "FKSTO"
+      ],
+      "required_transformation": "where FKSTO <> 'X'",
+      "applicable_cds_layer": "BASIC",
+      "expected_expression_pattern": "FKSTO <> 'X'",
+      "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "Verified effective exclusion predicate in ['ZI_VBRK_B'] (no outer-join neutralization)."
+    },
+    {
+      "rule_id": "RULE_DISPLAY_CURRENCY_CONVERSION",
+      "business_meaning": "Convert monetary amounts consistently into P_DisplayCurrency via currency_conversion().",
+      "rule_category": "CURRENCY_CONVERSION",
+      "required_source_fields": [
+        "P_DisplayCurrency",
+        "P_ExchangeRateType"
+      ],
+      "required_transformation": "currency_conversion(...) in Cube + DisplayCurrency semantics in Query only on converted measures",
+      "applicable_cds_layer": "CUBE",
+      "expected_expression_pattern": "currency_conversion(",
+      "functional_test_expectation": "Multi-currency billing totals convert accurately using exchange rate type and document date.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "currency_conversion() verified in Cube ['ZI_SALES_PERFORMANCE_CUBE']."
+    },
+    {
+      "rule_id": "RULE_PERIOD_YOY_RESTRICTION",
+      "business_meaning": "Separate Current Year and Previous Year restricted measures via $parameters.P_CurrentYear and P_PreviousYear.",
+      "rule_category": "PERIOD_RESTRICTION",
+      "required_source_fields": [
+        "P_CurrentYear",
+        "P_PreviousYear"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CUBE",
+      "expected_expression_pattern": "P_CurrentYear",
+      "functional_test_expectation": "YoY Growth compares aggregated CurrentYear vs PreviousYear measures.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "P_CurrentYear and P_PreviousYear period restrictions verified in ['ZI_SALES_PERFORMANCE_CUBE']."
+    },
+    {
+      "rule_id": "RULE_KPI_AVERAGESELLINGPRICE",
+      "business_meaning": "Aggregated Revenue / Compatible Aggregated Quantity.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Revenue",
+        "Quantity"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "AverageSellingPrice",
+      "functional_test_expectation": "KPI 'AverageSellingPrice' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'AverageSellingPrice' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+    },
+    {
+      "rule_id": "RULE_KPI_YOYGROWTHPERCENTAGE",
+      "business_meaning": "(Current Year Revenue - Previous Year Revenue) / Previous Year Revenue * 100.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Revenue",
+        "FiscalOrCalendarYear"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "YoYGrowthPercentage",
+      "functional_test_expectation": "KPI 'YoYGrowthPercentage' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'YoYGrowthPercentage' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+    },
+    {
+      "rule_id": "RULE_KPI_DISTINCTBILLINGDOCUMENTCOUNT",
+      "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Key"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "DistinctBillingDocumentCount",
+      "functional_test_expectation": "KPI 'DistinctBillingDocumentCount' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'DistinctBillingDocumentCount' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+    },
+    {
+      "rule_id": "RULE_KPI_DISTINCTCUSTOMERCOUNT",
+      "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Key"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "DistinctCustomerCount",
+      "functional_test_expectation": "KPI 'DistinctCustomerCount' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'DistinctCustomerCount' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+    },
+    {
+      "rule_id": "RULE_KPI_AVERAGEINVOICEVALUE",
+      "business_meaning": "Aggregated Revenue / Distinct Invoice Count.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Revenue",
+        "BillingDocument"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "AverageInvoiceValue",
+      "functional_test_expectation": "KPI 'AverageInvoiceValue' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'AverageInvoiceValue' verified in parsed Consumption query ['ZC_SALES_PERFORMANCE_Q']."
+    }
+  ]
+}

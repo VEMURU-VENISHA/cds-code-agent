@@ -1,0 +1,160 @@
+{
+  "ZI_MARD_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 16608,
+    "estimated_tokens": 4152,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 42,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "grain",
+        "naming",
+        "quantity",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_MBEW_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 16388,
+    "estimated_tokens": 4097,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 43,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "currency",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_INVENTORY_COMP": {
+    "consistent": true,
+    "issues": [],
+    "layer": "COMPOSITE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "COMPOSITE_VIEW",
+    "prompt_chars": 19718,
+    "estimated_tokens": 4929,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 31,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "quantity",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_INVENTORY_ANALYTICS_CUBE": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CUBE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "CUBE_VIEW",
+    "prompt_chars": 23397,
+    "estimated_tokens": 5849,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 51,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "quantity",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZC_INVENTORY_ANALYTICS_Q": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CONSUMPTION",
+    "entity_type": "CDSENTITYTYPE.PROJECTION_VIEW",
+    "release": "2023",
+    "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY",
+    "prompt_chars": 25892,
+    "estimated_tokens": 6473,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 52,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "calculated_units",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "quantity",
+        "sap_release_compatibility",
+        "typed_literals"
+      ]
+    }
+  },
+  "ZDCL_INVENTORY_ANALYTICS": {
+    "consistent": true,
+    "issues": [],
+    "layer": "DCL",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "DCL_ACCESS_CONTROL",
+    "prompt_chars": 9621,
+    "estimated_tokens": 2405,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 7,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  }
+}

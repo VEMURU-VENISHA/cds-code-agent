@@ -1,0 +1,87 @@
+{
+  "OFFLINE_MATH_ONLY": true,
+  "SAP_ANALYTICAL_ENGINE_VERIFIED": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "NetRevenue_2025_excl_cancelled_incl_returns_null",
+      "expected": 1300.0,
+      "actual": 1300.0,
+      "passed": true
+    },
+    {
+      "name": "BilledQuantity_2025",
+      "expected": 17.0,
+      "actual": 17.0,
+      "passed": true
+    },
+    {
+      "name": "DistinctInvoiceCount_2025",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "name": "DistinctCustomerCount_2025",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "name": "AverageInvoiceValue_2025",
+      "expected": 433.3333,
+      "actual": 433.3333,
+      "passed": true
+    },
+    {
+      "name": "AverageSellingPrice_2025_differs_from_AIV",
+      "expected": 76.4706,
+      "actual": 76.4706,
+      "passed": true
+    },
+    {
+      "name": "YoYGrowthPct_2025",
+      "expected": 30.0,
+      "actual": 30.0,
+      "passed": true
+    },
+    {
+      "name": "YoYGrowthZeroDenominatorSafe",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "MarginPct_2025",
+      "expected": 40.0,
+      "actual": 40.0,
+      "passed": true
+    },
+    {
+      "name": "TargetVariance_2025",
+      "expected": 300.0,
+      "actual": 300.0,
+      "passed": true
+    },
+    {
+      "name": "WeightedAverageAmount_2025",
+      "expected": 575.0,
+      "actual": 575.0,
+      "passed": true
+    },
+    {
+      "name": "AgingBuckets_2025",
+      "expected": {
+        "NOT_DUE": 0.0,
+        "1_30": 1500.0,
+        "GT_30": -200.0
+      },
+      "actual": {
+        "NOT_DUE": 0.0,
+        "1_30": 1500.0,
+        "GT_30": -200.0
+      },
+      "passed": true
+    }
+  ]
+}

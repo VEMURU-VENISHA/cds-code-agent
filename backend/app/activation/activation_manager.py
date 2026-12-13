@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+from typing import Any
 
 from app.activation.approval_manager import ApprovalError, ApprovalManager
 from app.activation.error_handler import ErrorCorrectionHandler
@@ -227,3 +228,172 @@ class ActivationManager:
                 activation_status=result.activation_status.value,
                 result_json=result.model_dump_json(),
             )
+
+    def deploy_multi_object(
+        self,
+        *,
+        workflow_id: str,
+        approval_id: str,
+        package: str,
+        transport_request: str,
+        artifacts: list[Any],
+        release_compatible: bool = True,
+        existing_journal: Any = None,
+    ) -> dict[str, Any]:
+        """Deploy ordered CDS/DCL artifacts via ADT, blocking dependents on upstream failure."""
+        import uuid
+        from datetime import datetime, timezone
+        from app.models.planning import DeploymentJournal, DeploymentObjectStatus
+
+        journal_id = existing_journal.journal_id if existing_journal else f"dep-{uuid.uuid4().hex[:10]}"
+        client = self.settings.sap_client.strip()
+        pkg = package.strip().upper()
+        tr = transport_request.strip().upper()
+
+        prior_by_name = {
+            o.object_name.upper(): o
+            for o in (existing_journal.objects if existing_journal else [])
+        }
+        statuses: list[DeploymentObjectStatus] = []
+        failed_objects: set[str] = set()
+
+        if self.settings.sap_live_read_only:
+            for a in artifacts:
+                statuses.append(
+                    DeploymentObjectStatus(
+                        object_name=a.object_name,
+                        cds_layer=a.cds_layer,
+                        creation_status=CheckStatus.BLOCKED.value,
+                        activation_status=CheckStatus.BLOCKED.value,
+                        error_messages=["SAP_LIVE_READ_ONLY=true; write operations in S3D are disabled."],
+                        package=pkg,
+                        transport_request=tr,
+                        source_hash=a.source_hash,
+                        dependencies=list(a.dependencies),
+                        dependency_status="BLOCKED_READ_ONLY",
+                    )
+                )
+            journal = DeploymentJournal(
+                journal_id=journal_id,
+                workflow_id=workflow_id,
+                approval_id=approval_id,
+                target_system=self.settings.sap_system_id,
+                sap_client=client,
+                package=pkg,
+                transport_request=tr,
+                overall_status="BLOCKED",
+                objects=statuses,
+            )
+            self.store.save_deployment_journal(journal_id, workflow_id, approval_id, journal.overall_status, journal.model_dump_json())
+            return journal.model_dump()
+
+        if not release_compatible or self.settings.sap_system_id.upper() != "S3D":
+            for a in artifacts:
+                statuses.append(
+                    DeploymentObjectStatus(
+                        object_name=a.object_name,
+                        cds_layer=a.cds_layer,
+                        creation_status=CheckStatus.BLOCKED.value,
+                        activation_status=CheckStatus.BLOCKED.value,
+                        error_messages=["Target system must be S3D and release compatibility verified before live deployment."],
+                        package=pkg,
+                        transport_request=tr,
+                        source_hash=a.source_hash,
+                        dependencies=list(a.dependencies),
+                        dependency_status="BLOCKED_COMPATIBILITY",
+                    )
+                )
+            journal = DeploymentJournal(
+                journal_id=journal_id,
+                workflow_id=workflow_id,
+                approval_id=approval_id,
+                target_system=self.settings.sap_system_id,
+                sap_client=client,
+                package=pkg,
+                transport_request=tr,
+                overall_status="BLOCKED",
+                objects=statuses,
+            )
+            self.store.save_deployment_journal(journal_id, workflow_id, approval_id, journal.overall_status, journal.model_dump_json())
+            return journal.model_dump()
+
+        deployed_count = 0
+        for a in artifacts:
+            name_up = a.object_name.upper()
+            prior = prior_by_name.get(name_up)
+            if prior and prior.activation_status == CheckStatus.PASS.value:
+                statuses.append(prior)
+                deployed_count += 1
+                continue
+
+            if any(d.upper() in failed_objects for d in a.dependencies):
+                failed_objects.add(name_up)
+                statuses.append(
+                    DeploymentObjectStatus(
+                        object_name=a.object_name,
+                        cds_layer=a.cds_layer,
+                        creation_status=CheckStatus.BLOCKED.value,
+                        activation_status=CheckStatus.BLOCKED.value,
+                        error_messages=["Blocked because upstream dependency failed creation or activation."],
+                        package=pkg,
+                        transport_request=tr,
+                        source_hash=a.source_hash,
+                        dependencies=list(a.dependencies),
+                        dependency_status="UPSTREAM_FAILED",
+                        timestamp=datetime.now(timezone.utc).isoformat(),
+                    )
+                )
+                continue
+
+            res = self.create_and_activate(
+                approval_id=approval_id,
+                cube_name=a.object_name,
+                description=f"{a.cds_layer} {a.object_name}",
+                package=pkg,
+                transport_request=tr,
+                ddl_code=a.ddl_source,
+                activate=True,
+            )
+            ok = res.activation_status == CheckStatus.PASS
+            if ok:
+                deployed_count += 1
+            else:
+                failed_objects.add(name_up)
+            statuses.append(
+                DeploymentObjectStatus(
+                    object_name=a.object_name,
+                    cds_layer=a.cds_layer,
+                    creation_status=res.creation_status.value,
+                    activation_status=res.activation_status.value,
+                    source_verification_status=res.source_verification_status.value,
+                    error_messages=[res.message] if res.message and not ok else [],
+                    package=pkg,
+                    transport_request=tr,
+                    source_hash=a.source_hash,
+                    dependencies=list(a.dependencies),
+                    dependency_status="SATISFIED" if ok else "FAILED",
+                    timestamp=datetime.now(timezone.utc).isoformat(),
+                )
+            )
+
+        if deployed_count == len(artifacts) and artifacts:
+            overall = "DEPLOYED"
+        elif deployed_count > 0:
+            overall = "PARTIALLY_DEPLOYED"
+        else:
+            overall = "FAILED"
+
+        journal = DeploymentJournal(
+            journal_id=journal_id,
+            workflow_id=workflow_id,
+            approval_id=approval_id,
+            target_system=self.settings.sap_system_id,
+            sap_client=client,
+            package=pkg,
+            transport_request=tr,
+            overall_status=overall,
+            objects=statuses,
+        )
+        self.store.save_deployment_journal(journal_id, workflow_id, approval_id, overall, journal.model_dump_json())
+        return journal.model_dump()
+

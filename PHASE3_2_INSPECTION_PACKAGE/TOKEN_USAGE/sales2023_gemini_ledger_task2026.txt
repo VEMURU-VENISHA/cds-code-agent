@@ -1,0 +1,20 @@
+
+The command exited with code 0.
+Output:
+0 ZI_VBRP_B CODE_GENERATION att= 0 ptok= 7732 ctok= 803 ms= 48601 val= PASSED err= 
+1 ZI_VBRK_B CODE_GENERATION att= 0 ptok= 7546 ctok= 558 ms= 44596 val= PASSED err= 
+2 ZI_KNA1_B CODE_GENERATION att= 0 ptok= 7391 ctok= 569 ms= 54337 val= PASSED err= 
+3 ZI_MAKT_T CODE_GENERATION att= 0 ptok= 7391 ctok= 720 ms= 53788 val= PASSED err= 
+4 ZI_TVKOT_T CODE_GENERATION att= 0 ptok= 7390 ctok= 532 ms= 22101 val= PASSED err= 
+5 ZI_KNA1_D CODE_GENERATION att= 0 ptok= 7445 ctok= 515 ms= 58360 val= PASSED err= 
+6 ZI_SALES_AND_DISTRIBUTION_COMP CODE_GENERATION att= 0 ptok= 7646 ctok= 1321 ms= 51005 val= PASSED err= 
+7 ZI_SALES_AND_DISTRIBU_CUBE CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 4655 val= API_ERROR err= TRANSIENT_SERVICE_ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in de
+8 ZI_SALES_AND_DISTRIBU_CUBE CODE_GENERATION att= 0 ptok= 9324 ctok= 1701 ms= 23169 val= PASSED err= 
+9 ZC_SALES_AND_DISTRI_Q CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 441 val= API_ERROR err= HTTP_429_RESOURCE_EXHAUSTED: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your 
+10 ZC_SALES_AND_DISTRI_Q CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 278 val= API_ERROR err= HTTP_429_RESOURCE_EXHAUSTED: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your 
+11 ZC_SALES_AND_DISTRI_Q CODE_GENERATION att= 0 ptok= 8652 ctok= 2212 ms= 35353 val= PASSED err= 
+12 ZDCL_ZI_SALES_AND_DISTRIBU_CUB CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 300 val= API_ERROR err= HTTP_429_RESOURCE_EXHAUSTED: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your 
+13 ZDCL_ZI_SALES_AND_DISTRIBU_CUB CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 2943 val= API_ERROR err= TRANSIENT_SERVICE_ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in de
+14 ZDCL_ZI_SALES_AND_DISTRIBU_CUB CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 192 val= API_ERROR err= HTTP_429_RESOURCE_EXHAUSTED: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your 
+15 ZDCL_ZI_SALES_AND_DISTRIBU_CUB CODE_GENERATION att= 0 ptok= 0 ctok= 0 ms= 265 val= API_ERROR err= HTTP_429_RESOURCE_EXHAUSTED: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your 
+

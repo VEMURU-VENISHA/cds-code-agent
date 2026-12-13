@@ -1,0 +1,186 @@
+[
+  {
+    "object_name": "ZI_EKPO_B",
+    "cds_layer": "BASIC",
+    "primary_source": "EKPO",
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_EKKO_B",
+    "cds_layer": "BASIC",
+    "primary_source": "EKKO",
+    "exposed_fields": [
+      "EBELN",
+      "Supplier",
+      "PurchasingOrganization"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_LFA1_B",
+    "cds_layer": "BASIC",
+    "primary_source": "LFA1",
+    "exposed_fields": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "primary_source": "MAKT",
+    "exposed_fields": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_LFA1_D",
+    "cds_layer": "DIMENSION",
+    "primary_source": "ZI_LFA1_B",
+    "exposed_fields": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_COMP",
+    "cds_layer": "COMPOSITE",
+    "primary_source": "ZI_EKPO_B",
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "Supplier",
+      "PurchasingOrganization",
+      "SupplierName",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "joins": [
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_EKKO_B",
+        "alias": "J1_EKKO",
+        "on_condition": "Source.PurchaseOrder = J1_EKKO.EBELN",
+        "qualified_refs": [
+          [
+            "Source",
+            "PurchaseOrder"
+          ],
+          [
+            "J1_EKKO",
+            "EBELN"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J2_MAKT",
+        "on_condition": "Source.Material = J2_MAKT.MATNR and J2_MAKT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "Source",
+            "Material"
+          ],
+          [
+            "J2_MAKT",
+            "MATNR"
+          ],
+          [
+            "J2_MAKT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_LFA1_D",
+        "alias": "J3_LFA1",
+        "on_condition": "J1_EKKO.Supplier = J3_LFA1.LIFNR",
+        "qualified_refs": [
+          [
+            "J1_EKKO",
+            "Supplier"
+          ],
+          [
+            "J3_LFA1",
+            "LIFNR"
+          ]
+        ],
+        "unqualified_refs": []
+      }
+    ],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_PROCUREMENT_PERF_CUBE",
+    "cds_layer": "CUBE",
+    "primary_source": "ZI_PROCUREMENT_COMP",
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZC_PROCUREMENT_PERF_Q",
+    "cds_layer": "CONSUMPTION",
+    "primary_source": "ZI_PROCUREMENT_PERF_CUBE",
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "CalcPriceUnit",
+      "PurchaseOrderValue",
+      "OrderQuantity",
+      "AverageUnitPrice"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZDCL_PROCUREMENT_PERF",
+    "cds_layer": "DCL",
+    "primary_source": "ZI_PROCUREMENT_PERF_CUBE",
+    "exposed_fields": [],
+    "joins": [],
+    "where_refs": []
+  }
+]

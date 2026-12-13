@@ -1,0 +1,430 @@
+{
+  "ZI_MARD_B": {
+    "object_name": "ZI_MARD_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_TRANSACTIONAL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "MARD"
+    ],
+    "required_source_fields": {
+      "MARD": [
+        "MATNR",
+        "WERKS",
+        "LGORT"
+      ]
+    },
+    "required_output_aliases": [
+      "Material",
+      "Plant",
+      "StorageLocation",
+      "MEINS",
+      "CurrentStockQuantity"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "Material": "CHAR",
+      "Plant": "CHAR",
+      "StorageLocation": "CHAR",
+      "MEINS": "UNIT",
+      "CurrentStockQuantity": "QUAN"
+    },
+    "keys": [
+      "Material",
+      "Plant",
+      "StorageLocation"
+    ],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [],
+    "quantity_bindings": {
+      "CurrentStockQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "CurrentStockQuantity"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_MBEW_B": {
+    "object_name": "ZI_MBEW_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_TRANSACTIONAL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "MBEW"
+    ],
+    "required_source_fields": {
+      "MBEW": [
+        "MATNR",
+        "BWKEY"
+      ]
+    },
+    "required_output_aliases": [
+      "MATNR",
+      "ValuationArea",
+      "WAERS",
+      "StockValue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "MATNR": "CHAR",
+      "ValuationArea": "CHAR",
+      "WAERS": "CUKY",
+      "StockValue": "CURR"
+    },
+    "keys": [
+      "MATNR",
+      "ValuationArea"
+    ],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "StockValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "StockValue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_INVENTORY_COMP": {
+    "object_name": "ZI_INVENTORY_COMP",
+    "cds_layer": "COMPOSITE",
+    "object_type": "COMPOSITE_UNION",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "ZI_MARD_B",
+      "ZI_MBEW_B"
+    ],
+    "required_source_fields": {
+      "ZI_MARD_B": [
+        "Material",
+        "Plant",
+        "StorageLocation",
+        "ValuationArea"
+      ]
+    },
+    "required_output_aliases": [
+      "Material",
+      "Plant",
+      "StorageLocation",
+      "ValuationArea",
+      "WAERS",
+      "MEINS",
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "Material": "CHAR",
+      "Plant": "CHAR",
+      "StorageLocation": "CHAR",
+      "ValuationArea": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "CurrentStockQuantity": "QUAN",
+      "StockValue": "CURR"
+    },
+    "keys": [
+      "Material",
+      "Plant",
+      "StorageLocation",
+      "ValuationArea"
+    ],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "StockValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "CurrentStockQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_INVENTORY_ANALYTICS_CUBE": {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "cds_layer": "CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "ZI_INVENTORY_COMP"
+    ],
+    "required_source_fields": {
+      "ZI_INVENTORY_COMP": [
+        "Material",
+        "Plant",
+        "ValuationArea",
+        "StorageLocation"
+      ]
+    },
+    "required_output_aliases": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation",
+      "WAERS",
+      "MEINS",
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "Material": "CHAR",
+      "Plant": "CHAR",
+      "ValuationArea": "CHAR",
+      "StorageLocation": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "CurrentStockQuantity": "QUAN",
+      "StockValue": "CURR"
+    },
+    "keys": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation"
+    ],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "StockValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "CurrentStockQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZC_INVENTORY_ANALYTICS_Q": {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "cds_layer": "CONSUMPTION",
+    "object_type": "CONSUMPTION_QUERY",
+    "entity_type": "PROJECTION_VIEW",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "ZI_INVENTORY_ANALYTICS_CUBE"
+    ],
+    "required_source_fields": {
+      "ZI_INVENTORY_ANALYTICS_CUBE": [
+        "Material",
+        "Plant",
+        "ValuationArea",
+        "StorageLocation"
+      ]
+    },
+    "required_output_aliases": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation",
+      "WAERS",
+      "MEINS",
+      "CurrentStockQuantity",
+      "StockValue",
+      "ValuationRatio",
+      "CalcPriceUnit"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "Material": "CHAR",
+      "Plant": "CHAR",
+      "ValuationArea": "CHAR",
+      "StorageLocation": "CHAR",
+      "WAERS": "CUKY",
+      "MEINS": "UNIT",
+      "CurrentStockQuantity": "QUAN",
+      "StockValue": "CURR"
+    },
+    "keys": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation"
+    ],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "StockValue",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "CurrentStockQuantity": "MEINS"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "CurrentStockQuantity",
+      "StockValue",
+      "ValuationRatio"
+    ],
+    "formula_dependencies": {
+      "ValuationRatio": [
+        "Numerator",
+        "Denominator"
+      ]
+    },
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_KPI_VALUATIONRATIO",
+        "business_meaning": "Aggregated Numerator / Aggregated Denominator.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Numerator",
+          "Denominator"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "ValuationRatio",
+        "functional_test_expectation": "KPI 'ValuationRatio' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#NOT_ALLOWED",
+      "inherited_from": "ZI_INVENTORY_ANALYTICS_CUBE"
+    }
+  },
+  "ZDCL_INVENTORY_ANALYTICS": {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "cds_layer": "DCL",
+    "object_type": "DCL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Inventory",
+    "source_objects": [
+      "ZI_INVENTORY_ANALYTICS_CUBE"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [],
+    "strict_aliases_only": false,
+    "output_data_types": {},
+    "keys": [],
+    "grain": "MARD(MANDT, MATNR, WERKS, LGORT); MBEW(MANDT, MATNR, BWKEY)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "grant_select_on": "ZI_INVENTORY_ANALYTICS_CUBE",
+      "pfcg_object": "M_MSEG_WWA",
+      "auth_field": "WERKS",
+      "pfcg_field": "Plant"
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "template_verification_summary": {
+    "total_templates": 47,
+    "total_pairs": 92,
+    "offline_validated_pairs": 92,
+    "sap_syntax_verified_count": 0,
+    "sap_activated_count": 0
+  },
+  "mutation_phase2": {
+    "total": 16,
+    "caught": 16,
+    "catch_rate": 100.0
+  },
+  "mutation_phase3": {
+    "total": 8,
+    "caught": 8,
+    "catch_rate": 100.0
+  },
+  "reference_importer": {
+    "found": {},
+    "missing": [
+      "Sales Performance-1.zip",
+      "Collections_Spec_Package.zip"
+    ],
+    "extraction_complete": false,
+    "note": "Awaiting archive files in project root or reference_archives/: ['Sales Performance-1.zip', 'Collections_Spec_Package.zip']. No reference fabrication performed.",
+    "imported_archives": []
+  },
+  "scenarios": {
+    "SALES_PERFORMANCE_2023": {
+      "objects": [
+        "ZI_VBRP_B",
+        "ZI_VBRK_B",
+        "ZI_KNA1_DIM",
+        "ZI_MAKT_T",
+        "ZI_VBRP_FACT",
+        "ZI_VBRP_CUBE",
+        "ZC_VBRP_Q",
+        "Z_ZI_VBRP_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "BASIC",
+        "DIMENSION",
+        "TEXT",
+        "COMPOSITE",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Header Basic View over VBRK'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_VBRK_B\n  as select from VBRK as Source\n{\n  key Source.VBELN as BillingDocument,\n      Source.KUNAG as Customer,\n      Source.FKDAT as BillingDate,\n      Source.VKORG as SalesOrganization\n}\n",
+        "COMPOSITE": "@EndUserText.label: 'Composite Fact joining ZI_VBRP_B and ZI_VBRK_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_VBRP_FACT\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_B as Source\n  inner join ZI_VBRK_B as Header\n    on Source.BillingDocument = Header.BillingDocument\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Header.Customer as Customer,\n      Header.BillingDate as BillingDate,\n      Header.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity\n}\nwhere BillingDate <= $parameters.P_KeyDate\n",
+        "CUBE": "@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_VBRP_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_FACT( P_KeyDate : $parameters.P_KeyDate ) as Source\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Source.Customer as Customer,\n      Source.BillingDate as BillingDate,\n      Source.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      ( Source.NetRevenue - Source.CostAmount ) as GrossProfit\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_VBRP_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_VBRP_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocumentItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  NetRevenue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  CostAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  BilledQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  GrossProfit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageSellingPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue ) / ( BilledQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as AverageSellingPrice,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'GrossMarginPct'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue - CostAmount ) / ( NetRevenue ) ) * 100'\n  cast( 0 as abap.decfloat34 ) as GrossMarginPct,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @AnalyticsDetails.exceptionAggregationSteps: [{\n    exceptionAggregationBehavior: #COUNT_DISTINCT,\n    exceptionAggregationElements: ['Customer']\n  }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount\n}\n"
+      }
+    },
+    "SALES_PERFORMANCE_2025": {
+      "objects": [
+        "ZI_VBRP_B",
+        "ZI_VBRK_B",
+        "ZI_KNA1_DIM",
+        "ZI_MAKT_T",
+        "ZI_VBRP_FACT",
+        "ZI_VBRP_CUBE",
+        "ZC_VBRP_Q",
+        "Z_ZI_VBRP_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "BASIC",
+        "DIMENSION",
+        "TEXT",
+        "COMPOSITE",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Header Basic View over VBRK'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_VBRK_B\n  as select from VBRK as Source\n{\n  key Source.VBELN as BillingDocument,\n      Source.KUNAG as Customer,\n      Source.FKDAT as BillingDate,\n      Source.VKORG as SalesOrganization\n}\n",
+        "COMPOSITE": "@EndUserText.label: 'Composite Fact joining ZI_VBRP_B and ZI_VBRK_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_VBRP_FACT\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_B as Source\n  inner join ZI_VBRK_B as Header\n    on Source.BillingDocument = Header.BillingDocument\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Header.Customer as Customer,\n      Header.BillingDate as BillingDate,\n      Header.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity\n}\nwhere BillingDate <= $parameters.P_KeyDate\n",
+        "CUBE": "@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_VBRP_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_FACT( P_KeyDate : $parameters.P_KeyDate ) as Source\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Source.Customer as Customer,\n      Source.BillingDate as BillingDate,\n      Source.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      ( Source.NetRevenue - Source.CostAmount ) as GrossProfit\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_VBRP_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_VBRP_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocumentItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  NetRevenue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  CostAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  BilledQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  GrossProfit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageSellingPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue ) / ( BilledQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as AverageSellingPrice,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'GrossMarginPct'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue - CostAmount ) / ( NetRevenue ) ) * 100'\n  cast( 0 as abap.decfloat34 ) as GrossMarginPct,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @AnalyticsDetails.exceptionAggregationSteps: [{\n    exceptionAggregationBehavior: #COUNT_DISTINCT,\n    exceptionAggregationElements: ['Customer']\n  }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount\n}\n"
+      }
+    },
+    "COLLECTIONS_2023": {
+      "objects": [
+        "ZI_BSID_B",
+        "ZI_BSID_CUBE",
+        "ZC_BSID_Q",
+        "Z_ZI_BSID_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over BSID'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_BSID_B\n  as select from BSID as Source\n{\n  key Source.BUKRS as CompanyCode,\n  key Source.BELNR as AccountingDocument,\n      Source.KUNNR as Customer,\n      Source.BUDAT as PostingDate,\n      Source.NETDT as NetDueDate,\n      @Semantics.currencyCode: true\n      Source.WAERS as CompanyCodeCurrency,\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.DMBTR as OpenReceivableAmount\n}\n",
+        "CUBE": "@EndUserText.label: 'Track Open Receivables, Overdue Aging Buckets relative to Ke'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_BSID_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_BSID_B as Source\n{\n  key Source.CompanyCode as CompanyCode,\n  key Source.AccountingDocument as AccountingDocument,\n      Source.Customer as Customer,\n      Source.PostingDate as PostingDate,\n      Source.NetDueDate as NetDueDate,\n      @Semantics.currencyCode: true\n      Source.CompanyCodeCurrency as CompanyCodeCurrency,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.OpenReceivableAmount as OpenReceivableAmount,\n      @Aggregation.default: #NONE\n      dats_days_between( Source.NetDueDate, $parameters.P_KeyDate ) as OverdueDays\n}\nwhere PostingDate <= $parameters.P_KeyDate\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Track Open Receivables, Overdue Aging Buckets relative to Ke'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_BSID_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_BSID_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  CompanyCode,\n  @AnalyticsDetails.query.axis: #ROWS\n  AccountingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  PostingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  NetDueDate,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OpenReceivableAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OverdueDays,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @AnalyticsDetails.exceptionAggregationSteps: [{\n    exceptionAggregationBehavior: #COUNT_DISTINCT,\n    exceptionAggregationElements: ['Customer']\n  }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount\n}\n"
+      }
+    },
+    "COLLECTIONS_2025": {
+      "objects": [
+        "ZI_BSID_B",
+        "ZI_BSID_CUBE",
+        "ZC_BSID_Q",
+        "Z_ZI_BSID_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over BSID'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_BSID_B\n  as select from BSID as Source\n{\n  key Source.BUKRS as CompanyCode,\n  key Source.BELNR as AccountingDocument,\n      Source.KUNNR as Customer,\n      Source.BUDAT as PostingDate,\n      Source.NETDT as NetDueDate,\n      @Semantics.currencyCode: true\n      Source.WAERS as CompanyCodeCurrency,\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.DMBTR as OpenReceivableAmount\n}\n",
+        "CUBE": "@EndUserText.label: 'Track Open Receivables, Overdue Aging Buckets relative to Ke'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_BSID_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_BSID_B as Source\n{\n  key Source.CompanyCode as CompanyCode,\n  key Source.AccountingDocument as AccountingDocument,\n      Source.Customer as Customer,\n      Source.PostingDate as PostingDate,\n      Source.NetDueDate as NetDueDate,\n      @Semantics.currencyCode: true\n      Source.CompanyCodeCurrency as CompanyCodeCurrency,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.OpenReceivableAmount as OpenReceivableAmount,\n      @Aggregation.default: #NONE\n      dats_days_between( Source.NetDueDate, $parameters.P_KeyDate ) as OverdueDays\n}\nwhere PostingDate <= $parameters.P_KeyDate\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Track Open Receivables, Overdue Aging Buckets relative to Ke'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_BSID_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_BSID_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  CompanyCode,\n  @AnalyticsDetails.query.axis: #ROWS\n  AccountingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  PostingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  NetDueDate,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OpenReceivableAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OverdueDays,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @AnalyticsDetails.exceptionAggregationSteps: [{\n    exceptionAggregationBehavior: #COUNT_DISTINCT,\n    exceptionAggregationElements: ['Customer']\n  }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount\n}\n"
+      }
+    },
+    "PROCUREMENT_2023": {
+      "objects": [
+        "ZI_EKPO_B",
+        "ZI_EKKO_B",
+        "ZI_EKPO_FACT",
+        "ZI_EKPO_CUBE",
+        "ZC_EKPO_Q",
+        "Z_ZI_EKPO_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "BASIC",
+        "COMPOSITE",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Header Basic View over EKKO'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_EKKO_B\n  as select from EKKO as Source\n{\n  key Source.EBELN as PurchaseOrder,\n      Source.LIFNR as Supplier,\n      Source.EKORG as PurchasingOrganization\n}\n",
+        "COMPOSITE": "@EndUserText.label: 'Composite Fact joining ZI_EKPO_B and ZI_EKKO_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_EKPO_FACT\n  as select from ZI_EKPO_B as Source\n  inner join ZI_EKKO_B as Header\n    on Source.PurchaseOrder = Header.PurchaseOrder\n{\n  key Source.PurchaseOrder as PurchaseOrder,\n  key Source.PurchaseOrderItem as PurchaseOrderItem,\n      Source.Material as Material,\n      Header.Supplier as Supplier,\n      Header.PurchasingOrganization as PurchasingOrganization,\n      @Semantics.currencyCode: true\n      Source.DocumentCurrency as DocumentCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.OrderUnit as OrderUnit,\n      @Semantics.amount.currencyCode: 'DocumentCurrency'\n      Source.PurchaseSpend as PurchaseSpend,\n      @Semantics.quantity.unitOfMeasure: 'OrderUnit'\n      Source.OrderQuantity as OrderQuantity\n}\n",
+        "CUBE": "@EndUserText.label: 'Analyze Purchase Order Net Spend and Average Unit Cost by Su'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_EKPO_CUBE\n  as select from ZI_EKPO_FACT as Source\n{\n  key Source.PurchaseOrder as PurchaseOrder,\n  key Source.PurchaseOrderItem as PurchaseOrderItem,\n      Source.Material as Material,\n      Source.Supplier as Supplier,\n      Source.PurchasingOrganization as PurchasingOrganization,\n      @Semantics.currencyCode: true\n      Source.DocumentCurrency as DocumentCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.OrderUnit as OrderUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'DocumentCurrency'\n      Source.PurchaseSpend as PurchaseSpend,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'OrderUnit'\n      Source.OrderQuantity as OrderQuantity\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Purchase Order Net Spend and Average Unit Cost by Su'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_EKPO_Q\n  provider contract analytical_query\n  as projection on ZI_EKPO_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchaseOrder,\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchaseOrderItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Supplier,\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchasingOrganization,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  PurchaseSpend,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OrderQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageUnitPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( PurchaseSpend ) / ( OrderQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as AverageUnitPrice\n}\n"
+      }
+    },
+    "PROCUREMENT_2025": {
+      "objects": [
+        "ZI_EKPO_B",
+        "ZI_EKKO_B",
+        "ZI_EKPO_FACT",
+        "ZI_EKPO_CUBE",
+        "ZC_EKPO_Q",
+        "Z_ZI_EKPO_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "BASIC",
+        "COMPOSITE",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Header Basic View over EKKO'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_EKKO_B\n  as select from EKKO as Source\n{\n  key Source.EBELN as PurchaseOrder,\n      Source.LIFNR as Supplier,\n      Source.EKORG as PurchasingOrganization\n}\n",
+        "COMPOSITE": "@EndUserText.label: 'Composite Fact joining ZI_EKPO_B and ZI_EKKO_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_EKPO_FACT\n  as select from ZI_EKPO_B as Source\n  inner join ZI_EKKO_B as Header\n    on Source.PurchaseOrder = Header.PurchaseOrder\n{\n  key Source.PurchaseOrder as PurchaseOrder,\n  key Source.PurchaseOrderItem as PurchaseOrderItem,\n      Source.Material as Material,\n      Header.Supplier as Supplier,\n      Header.PurchasingOrganization as PurchasingOrganization,\n      @Semantics.currencyCode: true\n      Source.DocumentCurrency as DocumentCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.OrderUnit as OrderUnit,\n      @Semantics.amount.currencyCode: 'DocumentCurrency'\n      Source.PurchaseSpend as PurchaseSpend,\n      @Semantics.quantity.unitOfMeasure: 'OrderUnit'\n      Source.OrderQuantity as OrderQuantity\n}\n",
+        "CUBE": "@EndUserText.label: 'Analyze Purchase Order Net Spend and Average Unit Cost by Su'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_EKPO_CUBE\n  as select from ZI_EKPO_FACT as Source\n{\n  key Source.PurchaseOrder as PurchaseOrder,\n  key Source.PurchaseOrderItem as PurchaseOrderItem,\n      Source.Material as Material,\n      Source.Supplier as Supplier,\n      Source.PurchasingOrganization as PurchasingOrganization,\n      @Semantics.currencyCode: true\n      Source.DocumentCurrency as DocumentCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.OrderUnit as OrderUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'DocumentCurrency'\n      Source.PurchaseSpend as PurchaseSpend,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'OrderUnit'\n      Source.OrderQuantity as OrderQuantity\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Purchase Order Net Spend and Average Unit Cost by Su'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_EKPO_Q\n  provider contract analytical_query\n  as projection on ZI_EKPO_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchaseOrder,\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchaseOrderItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Supplier,\n  @AnalyticsDetails.query.axis: #ROWS\n  PurchasingOrganization,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  PurchaseSpend,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  OrderQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageUnitPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( PurchaseSpend ) / ( OrderQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as AverageUnitPrice\n}\n"
+      }
+    },
+    "INVENTORY_2023": {
+      "objects": [
+        "ZI_MBEW_B",
+        "ZI_MBEW_CUBE",
+        "ZC_MBEW_Q",
+        "Z_ZI_MBEW_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over MBEW'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_MBEW_B\n  as select from MBEW as Source\n{\n  key Source.MATNR as Material,\n  key Source.BWKEY as ValuationArea,\n      @Semantics.currencyCode: true\n      Source.WAERS as CompanyCodeCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.MEINS as BaseUnit,\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.SALK3 as StockValue,\n      @Semantics.quantity.unitOfMeasure: 'BaseUnit'\n      Source.LBKUM as StockQuantity\n}\n",
+        "CUBE": "@EndUserText.label: 'Monitor Stock Quantity and Stock Value by Plant and Material'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_MBEW_CUBE\n  as select from ZI_MBEW_B as Source\n{\n  key Source.Material as Material,\n  key Source.ValuationArea as ValuationArea,\n      @Semantics.currencyCode: true\n      Source.CompanyCodeCurrency as CompanyCodeCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.BaseUnit as BaseUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.StockValue as StockValue,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'BaseUnit'\n      Source.StockQuantity as StockQuantity\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Monitor Stock Quantity and Stock Value by Plant and Material'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_MBEW_Q\n  provider contract analytical_query\n  as projection on ZI_MBEW_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  ValuationArea,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  StockValue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  StockQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'UnitValuationPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( StockValue ) / ( StockQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as UnitValuationPrice\n}\n"
+      }
+    },
+    "INVENTORY_2025": {
+      "objects": [
+        "ZI_MBEW_B",
+        "ZI_MBEW_CUBE",
+        "ZC_MBEW_Q",
+        "Z_ZI_MBEW_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over MBEW'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_MBEW_B\n  as select from MBEW as Source\n{\n  key Source.MATNR as Material,\n  key Source.BWKEY as ValuationArea,\n      @Semantics.currencyCode: true\n      Source.WAERS as CompanyCodeCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.MEINS as BaseUnit,\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.SALK3 as StockValue,\n      @Semantics.quantity.unitOfMeasure: 'BaseUnit'\n      Source.LBKUM as StockQuantity\n}\n",
+        "CUBE": "@EndUserText.label: 'Monitor Stock Quantity and Stock Value by Plant and Material'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_MBEW_CUBE\n  as select from ZI_MBEW_B as Source\n{\n  key Source.Material as Material,\n  key Source.ValuationArea as ValuationArea,\n      @Semantics.currencyCode: true\n      Source.CompanyCodeCurrency as CompanyCodeCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.BaseUnit as BaseUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'\n      Source.StockValue as StockValue,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'BaseUnit'\n      Source.StockQuantity as StockQuantity\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Monitor Stock Quantity and Stock Value by Plant and Material'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_MBEW_Q\n  provider contract analytical_query\n  as projection on ZI_MBEW_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  ValuationArea,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  StockValue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  StockQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'UnitValuationPrice'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( StockValue ) / ( StockQuantity ) )'\n  cast( 0 as abap.decfloat34 ) as UnitValuationPrice\n}\n"
+      }
+    },
+    "ACTUAL_VS_TARGET_2023": {
+      "objects": [
+        "ZI_ZACTUAL_TGT_B",
+        "ZI_ZACTUAL_TGT_CUBE",
+        "ZC_ZACTUAL_TGT_Q",
+        "Z_ZI_ZACTUAL_TGT_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over ZACTUAL_TGT'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_ZACTUAL_TGT_B\n  as select from ZACTUAL_TGT as Source\n{\n  key Source.VKORG as SalesOrganization,\n      Source.KUNNR as Customer,\n      @Semantics.currencyCode: true\n      Source.WAERK as TransactionCurrency,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.ACTUAL_AMT as ActualAmount,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.TARGET_AMT as TargetAmount\n}\n",
+        "CUBE": "@EndUserText.label: 'Compare Actual Sales vs Target Plan Revenue with Variance an'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_ZACTUAL_TGT_CUBE\n  as select from ZI_ZACTUAL_TGT_B as Source\n{\n  key Source.SalesOrganization as SalesOrganization,\n      Source.Customer as Customer,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.ActualAmount as ActualAmount,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.TargetAmount as TargetAmount\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Compare Actual Sales vs Target Plan Revenue with Variance an'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_ZACTUAL_TGT_Q\n  provider contract analytical_query\n  as projection on ZI_ZACTUAL_TGT_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  ActualAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  TargetAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'TargetAttainmentPct'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( ActualAmount ) / ( TargetAmount ) ) * 100'\n  cast( 0 as abap.decfloat34 ) as TargetAttainmentPct\n}\n"
+      }
+    },
+    "ACTUAL_VS_TARGET_2025": {
+      "objects": [
+        "ZI_ZACTUAL_TGT_B",
+        "ZI_ZACTUAL_TGT_CUBE",
+        "ZC_ZACTUAL_TGT_Q",
+        "Z_ZI_ZACTUAL_TGT_CUBE_DCL"
+      ],
+      "layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "DCL"
+      ],
+      "validation_passed": true,
+      "cross_layer_passed": true,
+      "validation_errors": [],
+      "sample_ddls": {
+        "BASIC": "@EndUserText.label: 'Offline Lab Basic View over ZACTUAL_TGT'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_ZACTUAL_TGT_B\n  as select from ZACTUAL_TGT as Source\n{\n  key Source.VKORG as SalesOrganization,\n      Source.KUNNR as Customer,\n      @Semantics.currencyCode: true\n      Source.WAERK as TransactionCurrency,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.ACTUAL_AMT as ActualAmount,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.TARGET_AMT as TargetAmount\n}\n",
+        "CUBE": "@EndUserText.label: 'Compare Actual Sales vs Target Plan Revenue with Variance an'\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_ZACTUAL_TGT_CUBE\n  as select from ZI_ZACTUAL_TGT_B as Source\n{\n  key Source.SalesOrganization as SalesOrganization,\n      Source.Customer as Customer,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.ActualAmount as ActualAmount,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.TargetAmount as TargetAmount\n}\n",
+        "CONSUMPTION": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Compare Actual Sales vs Target Plan Revenue with Variance an'\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_ZACTUAL_TGT_Q\n  provider contract analytical_query\n  as projection on ZI_ZACTUAL_TGT_CUBE\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  ActualAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  TargetAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'TargetAttainmentPct'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.query.formula: 'NDIV0( ( ActualAmount ) / ( TargetAmount ) ) * 100'\n  cast( 0 as abap.decfloat34 ) as TargetAttainmentPct\n}\n"
+      }
+    }
+  },
+  "gemini_verification": {
+    "env_status": {
+      "project_root": "C:\\Users\\vsrik\\OneDrive\\Desktop\\venisha\\yash\\cds-code-agent\\cds-code-agent",
+      "project_env_path": "C:\\Users\\vsrik\\OneDrive\\Desktop\\venisha\\yash\\cds-code-agent\\cds-code-agent\\.env",
+      "project_env_exists": false,
+      "env_file_exists": true,
+      "active_env_path": "C:\\Users\\vsrik\\OneDrive\\Desktop\\venisha\\yash\\cds-code-agent\\.env",
+      "env_example_path": "C:\\Users\\vsrik\\OneDrive\\Desktop\\venisha\\yash\\cds-code-agent\\cds-code-agent\\.env.example"
+    },
+    "gemini_configured": false,
+    "gemini_model": "gemini-2.5-flash",
+    "gemini_metadata_authorized": true,
+    "allow_gemini_metadata": true,
+    "executed": false,
+    "status": "PENDING_GEMINI_KEY_OR_AUTH"
+  }
+}

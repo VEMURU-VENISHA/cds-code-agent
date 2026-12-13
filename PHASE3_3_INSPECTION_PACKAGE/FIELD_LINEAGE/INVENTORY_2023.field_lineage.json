@@ -1,0 +1,90 @@
+[
+  {
+    "object_name": "ZI_MARD_B",
+    "cds_layer": "BASIC",
+    "primary_source": "MARD",
+    "exposed_fields": [
+      "Material",
+      "Plant",
+      "StorageLocation",
+      "MEINS",
+      "CurrentStockQuantity"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_MBEW_B",
+    "cds_layer": "BASIC",
+    "primary_source": "MBEW",
+    "exposed_fields": [
+      "MATNR",
+      "ValuationArea",
+      "WAERS",
+      "StockValue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_INVENTORY_COMP",
+    "cds_layer": "COMPOSITE",
+    "primary_source": "ZI_MARD_B",
+    "exposed_fields": [
+      "Material",
+      "Plant",
+      "StorageLocation",
+      "ValuationArea",
+      "WAERS",
+      "MEINS",
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "cds_layer": "CUBE",
+    "primary_source": "ZI_INVENTORY_COMP",
+    "exposed_fields": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation",
+      "WAERS",
+      "MEINS",
+      "CurrentStockQuantity",
+      "StockValue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "cds_layer": "CONSUMPTION",
+    "primary_source": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "exposed_fields": [
+      "Material",
+      "Plant",
+      "ValuationArea",
+      "StorageLocation",
+      "WAERS",
+      "MEINS",
+      "CalcPriceUnit",
+      "CurrentStockQuantity",
+      "StockValue",
+      "ValuationRatio"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "cds_layer": "DCL",
+    "primary_source": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "exposed_fields": [],
+    "joins": [],
+    "where_refs": []
+  }
+]

@@ -1,0 +1,249 @@
+{
+  "release_filter": "ALL",
+  "total_knowledge_records": 390,
+  "total_consolidated_categories": 27,
+  "consolidated_counts_by_category": {
+    "ANNOTATION": {
+      "2023": 52,
+      "2025": 50
+    },
+    "FUNCTION": {
+      "2023": 23,
+      "2025": 23
+    },
+    "DATA_TYPE": {
+      "2023": 19,
+      "2025": 19
+    },
+    "CASTING_RULE": {
+      "2023": 8,
+      "2025": 8
+    },
+    "KPI": {
+      "2023": 30,
+      "2025": 30
+    },
+    "SEMANTIC_RULE": {
+      "2023": 12,
+      "2025": 12
+    },
+    "ACTIVATION_ERROR": {
+      "2023": 6,
+      "2025": 6
+    },
+    "PARAMETER": {
+      "2023": 3,
+      "2025": 3
+    },
+    "ARITHMETIC_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CASE_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "TYPED_LITERAL": {
+      "2023": 3,
+      "2025": 3
+    },
+    "SESSION_FIELD": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CURRENCY_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "QUANTITY_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CALCULATED_UNIT_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "SQL_AGGREGATION": {
+      "2023": 2,
+      "2025": 2
+    },
+    "ANALYTICAL_AGGREGATION": {
+      "2023": 2,
+      "2025": 2
+    },
+    "EXCEPTION_AGGREGATION": {
+      "2023": 1,
+      "2025": 1
+    },
+    "CLASSIC_QUERY_FORMULA": {
+      "2023": 2,
+      "2025": 2
+    },
+    "PROJECTION_FORMULA": {
+      "2023": 1,
+      "2025": 1
+    },
+    "FORMULA_FUNCTION": {
+      "2023": 3,
+      "2025": 3
+    },
+    "RESTRICTED_MEASURE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CALCULATED_MEASURE": {
+      "2023": 3,
+      "2025": 3
+    },
+    "JOIN_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "ASSOCIATION_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CARDINALITY_RULE": {
+      "2023": 2,
+      "2025": 2
+    },
+    "CODE_TEMPLATE": {
+      "2023": 6,
+      "2025": 6
+    }
+  },
+  "python_rules": {
+    "total": 50,
+    "documentation_or_reference_verified": 48,
+    "unverified_or_proposed": 2,
+    "with_syntax_template": 41,
+    "with_correct_examples": 20
+  },
+  "templates": {
+    "total": 47,
+    "generation_ready": 47,
+    "definition_complete_count": 47,
+    "sap_syntax_verified_count": 0,
+    "sap_activated_count": 0,
+    "activated_source_verified_count": 0,
+    "sac_status": "OUT_OF_SCOPE",
+    "incomplete": 0,
+    "incomplete_details": {},
+    "by_layer": {
+      "BASIC": 9,
+      "TEXT": 3,
+      "DIMENSION": 5,
+      "COMPOSITE": 7,
+      "HELPER": 1,
+      "CUBE": 10,
+      "CONSUMPTION": 8,
+      "DCL": 4
+    }
+  },
+  "object_types": {
+    "total": 12,
+    "supported_2023": 12,
+    "supported_2025": 10
+  },
+  "annotations": {
+    "compatible_2023": 51,
+    "compatible_2025": 49,
+    "python_annotation_rules": 26
+  },
+  "formulas": {
+    "total": 39,
+    "with_syntax": 39,
+    "release_2023": 39,
+    "release_2025": 39
+  },
+  "parameters": {
+    "total": 16,
+    "with_ddic_element": 5
+  },
+  "functions": {
+    "total": 28,
+    "with_return_or_syntax": 17,
+    "unsupported_in_sql": [
+      "NDIV0"
+    ]
+  },
+  "datatypes_and_casts": {
+    "data_types": 21,
+    "cast_matrix_sources": 20,
+    "direct_curr_to_decfloat34_blocked": true
+  },
+  "errors": {
+    "total_known_errors": 22,
+    "with_invalid_and_corrected_code": 5,
+    "auto_fix_eligible": 4
+  },
+  "conflicts": {
+    "consolidated_conflict_count": 1,
+    "unresolved_conflict_count": 1,
+    "resolved_conflict_count": 0,
+    "details": [
+      {
+        "external_id": "view_entity_delta.remove.@Semantics.currencyCode",
+        "existing_id": "semantics_currencyCode",
+        "classification": "CONFLICTING_KNOWLEDGE",
+        "note": "External YAML claims @Semantics.currencyCode is removed in View Entities, but S/4HANA Cube/Basic View Entities still use @Semantics.currencyCode: true on currency key fields."
+      }
+    ]
+  },
+  "retrieval_coverage": {
+    "used_knowledge_ids_count": 0,
+    "unused_python_rule_ids": [
+      "ANN_HEADER_ENDUSERTEXT_LABEL",
+      "ANN_HEADER_VDM_VIEWTYPE",
+      "ANN_HEADER_ANALYTICS_CUBE",
+      "ANN_HEADER_ANALYTICS_INTERNAL_NAME",
+      "ANN_HEADER_OBJECTMODEL_MODELING_PATTERN_CUBE",
+      "ANN_HEADER_OBJECTMODEL_CAPABILITIES_CUBE",
+      "ANN_HEADER_ACCESS_CONTROL",
+      "ANN_HEADER_IGNORE_PROPAGATED",
+      "ANN_HEADER_USAGETYPE",
+      "ANN_HEADER_VIEW_ENHANCEMENT",
+      "ANN_FIELD_AGGREGATION_DEFAULT",
+      "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+      "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+      "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+      "ANN_FIELD_SEMANTICS_UNIT_CODE",
+      "ANN_FIELD_FOREIGN_KEY_ASSOC",
+      "ANN_FIELD_TEXT_ASSOC",
+      "ANN_DIMENSION_CATEGORY",
+      "ANN_TEXT_CATEGORY",
+      "ANN_FUTURE_CONSUMPTION_BOUNDARY",
+      "ANN_TRANSIENT_QUERY_AUTH_NOT_ALLOWED",
+      "ANN_TRANSIENT_QUERY_OBJECTMODEL",
+      "ANN_FIELD_AGGREGATION_FORMULA_PAIR",
+      "ANN_FIELD_EXCEPTION_AGGREGATION_DISTINCT",
+      "ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",
+      "ANN_PARAM_ENVIRONMENT_SYSTEM_FIELD",
+      "PARAM_DISPLAY_CURRENCY",
+      "PARAM_EXCHANGE_RATE_TYPE",
+      "PARAM_REPORTING_PERIOD_DEFERRAL",
+      "PARAM_SOURCE_FORWARDING",
+      "DT_CURR_REQUIRES_CUKY_REF",
+      "DT_QUAN_REQUIRES_UNIT_REF",
+      "CAST_NO_CUKY_ARBITRARY",
+      "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+      "FUNC_NO_NDIV0_IN_DDL",
+      "FUNC_CURRENCY_CONVERSION",
+      "EXPR_TYPED_LITERALS_REQUIRED",
+      "EXPR_CASE_MEASURE_BRANCHES",
+      "CURR_CONVERTED_TARGET_REF",
+      "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+      "QUAN_UNIT_COMPATIBILITY",
+      "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+      "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+      "ARCH_CUBE_ENTITY_PREFERENCE",
+      "ASSOC_VERIFY_TARGET_AND_KEYS",
+      "JOIN_PREVENT_ROW_MULTIPLICATION",
+      "GRAIN_EXPLICIT_DECLARATION",
+      "AUTH_NO_SILENT_DISABLE",
+      "NAMING_CUSTOMER_CUBE_CONVENTION",
+      "COMPAT_NO_DATASPHERE_OR_S3X"
+    ]
+  },
+  "live_activation_status": "OFFLINE_ONLY_NO_LIVE_SAP_ACTIVATION"
+}

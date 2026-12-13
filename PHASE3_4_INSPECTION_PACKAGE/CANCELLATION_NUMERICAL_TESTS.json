@@ -1,0 +1,16 @@
+{
+  "status": "PASSED",
+  "left_outer_join_leaked_revenue": 2300.0,
+  "inner_join_valid_metrics": {
+    "TotalNetRevenue": 1800.0,
+    "TotalBilledQuantity": 18.0,
+    "CurrentYearRevenue": 1000.0,
+    "PreviousYearRevenue": 800.0,
+    "DistinctBillingDocumentCount": 2,
+    "DistinctCustomerCount": 1,
+    "AverageInvoiceValue": 900.0,
+    "AverageSellingPrice": 100.0,
+    "YoYRevenueGrowthPercentage": 25.0
+  },
+  "assertions_verified": false
+}

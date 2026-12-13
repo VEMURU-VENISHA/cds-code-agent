@@ -1,0 +1,3128 @@
+{
+  "workflow_id": "wf-e7d89442da",
+  "approved_plan_hash": "297c110d76ec3effc06a2fbfae049a73c8388377c41fe49359a1ccbabc8cd94c",
+  "selected_release": "2025",
+  "object_type_spec": {
+    "object_type": "CUBE_VIEW",
+    "cds_layer": "CUBE",
+    "supported_definition_syntax": "@VDM.viewType: #COMPOSITE @Analytics.dataCategory: #CUBE define view entity <NAME> [with parameters ...] as select from <BASIC_OR_COMPOSITE>",
+    "supported_source_types": [
+      "BASIC_VIEW",
+      "COMPOSITE_VIEW"
+    ],
+    "allowed_annotations": [
+      "@EndUserText.label",
+      "@VDM.viewType: #COMPOSITE",
+      "@Analytics.dataCategory: #CUBE",
+      "@Analytics.internalName: #LOCAL",
+      "@AccessControl.authorizationCheck",
+      "@Metadata.ignorePropagatedAnnotations",
+      "@AbapCatalog.viewEnhancementCategory",
+      "@ObjectModel.usageType",
+      "@Aggregation.default",
+      "@Semantics.*",
+      "@ObjectModel.foreignKey.association"
+    ],
+    "forbidden_annotations": [
+      "@Analytics.query: true",
+      "@AnalyticsDetails.query.formula",
+      "@OData.publish",
+      "@Datasphere.*"
+    ],
+    "parameter_support": true,
+    "association_support": true,
+    "join_support": true,
+    "union_support": true,
+    "expression_support": [
+      "FIELD_PROJECTION",
+      "ARITHMETIC",
+      "CASE",
+      "SAFE_CAST",
+      "CURRENCY_CONVERSION",
+      "UNIT_CONVERSION",
+      "GET_NUMERIC_VALUE",
+      "CURR_TO_DECFLOAT_AMOUNT"
+    ],
+    "aggregation_support": true,
+    "formula_support": [
+      "SQL_EXPRESSION_ONLY",
+      "ROW_LEVEL_ARITHMETIC"
+    ],
+    "authorization_behavior": "Mandatory @AccessControl.authorizationCheck: #CHECK + DCL inheritance.",
+    "analytical_consumption_behavior": "InA/Transient Analytical Provider consumed by Consumption Analytical Query.",
+    "release_support": {
+      "2023": "SUPPORTED",
+      "2025": "SUPPORTED"
+    },
+    "evidence_status": "DOCUMENTATION_VERIFIED"
+  },
+  "object_spec": {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "cds_layer": "CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "business_purpose": "Analytical Cube for Collections Performance",
+    "source_objects": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "projected_fields": [],
+    "keys": [
+      {
+        "source_alias": null,
+        "source_field": "CompanyCode",
+        "target_alias": "CompanyCode",
+        "data_type": "CHAR",
+        "is_key": true,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      },
+      {
+        "source_alias": null,
+        "source_field": "Customer",
+        "target_alias": "Customer",
+        "data_type": "CHAR",
+        "is_key": true,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      },
+      {
+        "source_alias": null,
+        "source_field": "BELNR",
+        "target_alias": "BELNR",
+        "data_type": "CHAR",
+        "is_key": true,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      }
+    ],
+    "dimensions": [
+      {
+        "source_alias": null,
+        "source_field": "PostingDate",
+        "target_alias": "PostingDate",
+        "data_type": "DATS",
+        "is_key": false,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      },
+      {
+        "source_alias": null,
+        "source_field": "DueDate",
+        "target_alias": "DueDate",
+        "data_type": "DATS",
+        "is_key": false,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      }
+    ],
+    "currency_references": [
+      {
+        "source_alias": null,
+        "source_field": "WAERS",
+        "target_alias": "WAERS",
+        "data_type": "CUKY",
+        "is_key": false,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      }
+    ],
+    "quantity_references": [],
+    "measures": [
+      {
+        "source_alias": null,
+        "source_field": "OpenAmount",
+        "target_alias": "OpenAmount",
+        "expression": null,
+        "data_type": "CURR",
+        "aggregation_behavior": "ADDITIVE",
+        "aggregation_default": "#SUM",
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "label": null,
+        "is_calculated": false,
+        "formula_id": null,
+        "annotations": []
+      }
+    ],
+    "calculations": [
+      {
+        "source_alias": null,
+        "source_field": null,
+        "target_alias": "AgingBucket",
+        "expression": "case when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 0 then 'Current' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 30 then '1-30 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 60 then '31-60 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 90 then '61-90 Days' else '90+ Days' end",
+        "data_type": "CHAR",
+        "aggregation_behavior": "NONE",
+        "aggregation_default": "#NONE",
+        "currency_reference": null,
+        "quantity_reference": null,
+        "label": null,
+        "is_calculated": true,
+        "formula_id": null,
+        "annotations": []
+      },
+      {
+        "source_alias": null,
+        "source_field": null,
+        "target_alias": "DaysOverdue",
+        "expression": "dats_days_between( Source.DueDate, $parameters.P_KeyDate )",
+        "data_type": "INT4",
+        "aggregation_behavior": "NONE",
+        "aggregation_default": "#NONE",
+        "currency_reference": null,
+        "quantity_reference": null,
+        "label": null,
+        "is_calculated": true,
+        "formula_id": null,
+        "annotations": []
+      }
+    ],
+    "joins": [],
+    "associations": [],
+    "parameters": [
+      {
+        "name": "P_KeyDate",
+        "data_type": "abap.dats",
+        "purpose": "As-of key date for open items, snapshots, and aging",
+        "default_value": "$session.system_date",
+        "source_mapping": null,
+        "annotations": [],
+        "verification_status": "DOCUMENTATION_VERIFIED"
+      }
+    ],
+    "parameter_forwarding": {},
+    "filters": [],
+    "formulas": [],
+    "aggregation_rules": [],
+    "currency_references_names": [],
+    "unit_references_names": [],
+    "required_annotations": [],
+    "authorization_policy": {
+      "check": "#CHECK"
+    },
+    "dependencies": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "template_candidates": [
+      "CUBE_STANDARD",
+      "CUBE_PARAMETERIZED",
+      "CUBE_AGING",
+      "CUBE_SNAPSHOT",
+      "CUBE_RESTRICTED_MEASURES"
+    ],
+    "release_compatibility": "SUPPORTED",
+    "functional_tests": [
+      "DistinctCustomerCount"
+    ]
+  },
+  "object_contract": {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "required_source_fields": {
+      "ZI_COLLECTIONS_COMP": [
+        "CompanyCode",
+        "Customer",
+        "BELNR",
+        "PostingDate",
+        "DueDate"
+      ]
+    },
+    "required_output_aliases": [
+      "CompanyCode",
+      "Customer",
+      "BELNR",
+      "PostingDate",
+      "DueDate",
+      "WAERS",
+      "OpenAmount",
+      "AgingBucket",
+      "DaysOverdue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CompanyCode": "CHAR",
+      "Customer": "CHAR",
+      "BELNR": "CHAR",
+      "PostingDate": "DATS",
+      "DueDate": "DATS",
+      "WAERS": "CUKY",
+      "OpenAmount": "CURR",
+      "AgingBucket": "CHAR",
+      "DaysOverdue": "INT4"
+    },
+    "keys": [
+      "CompanyCode",
+      "Customer",
+      "BELNR"
+    ],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "OpenAmount",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "OpenAmount",
+      "AgingBucket",
+      "DaysOverdue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_AGING_BUCKET_BOUNDARIES",
+        "business_meaning": "Compute AgingBucket using approved day-overdue CASE boundaries alongside DaysOverdue.",
+        "rule_category": "AGING_BUCKET",
+        "required_source_fields": [
+          "DueDate",
+          "P_KeyDate"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CUBE",
+        "expected_expression_pattern": "case when dats_days_between(",
+        "functional_test_expectation": "AgingBucket maps overdue days into approved intervals ('Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days').",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "selected_templates": [
+    {
+      "template_id": "CUBE_STANDARD",
+      "template_name": "Standard Analytical Cube",
+      "applicable_cds_layer": "CUBE",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #COMPOSITE",
+        "@Analytics.dataCategory: #CUBE",
+        "@Aggregation.default"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.query",
+        "@Datasphere.*"
+      ],
+      "parameter_definitions": [],
+      "parameter_forwarding_rules": [
+        "Forward every source parameter as ( P_Param : $parameters.P_Param )"
+      ],
+      "cast_rules": [
+        "Never cast CUKY/UNIT; never direct-cast CURR->DECFLOAT34; use curr_to_decfloat_amount or two-step DEC cast"
+      ],
+      "code_skeleton": "@EndUserText.label: '<Label>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <CubeName>\n  as select from <BasicView> as Source\n{\n  key Source.<KeyField>,\n      Source.<DimensionField>,\n      @Semantics.currencyCode: true\n      Source.<CurrencyField>,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: '<CurrencyField>'\n      Source.<AmountField>\n}",
+      "generation_instructions": [
+        "Mark @VDM.viewType: #COMPOSITE and @Analytics.dataCategory: #CUBE.",
+        "Apply @Aggregation.default: #SUM ONLY on truly additive measures.",
+        "Defer post-aggregation ratios, percentages, averages, and distinct counts to Consumption Analytical Query."
+      ],
+      "pre_generation_validation_rules": [
+        "No #SUM on dimensions/IDs/ratios",
+        "Verify currency/unit refs on every CURR/QUAN measure",
+        "Forward all source parameters"
+      ],
+      "post_generation_validation_rules": [
+        "No NDIV0 in Cube DDL",
+        "No placeholder expressions",
+        "All associations exposed if referenced"
+      ],
+      "known_error_conditions": [
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY"
+      ],
+      "sac_compatibility_requirements": [
+        "Expose #SUM measures and dimension keys"
+      ]
+    },
+    {
+      "template_id": "CUBE_PARAMETERIZED",
+      "template_name": "Parameterized Analytical Cube",
+      "applicable_cds_layer": "CUBE",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #COMPOSITE",
+        "@Analytics.dataCategory: #CUBE"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.query"
+      ],
+      "parameter_definitions": [
+        "Declare required parameters matching ParametersRegistry (vdm_v_display_currency, kurst, abap.dats, abap.numc(4))"
+      ],
+      "parameter_forwarding_rules": [
+        "Forward every source parameter as ( P_Param : $parameters.P_Param )"
+      ],
+      "cast_rules": [
+        "Never cast CUKY/UNIT; never direct-cast CURR->DECFLOAT34; use curr_to_decfloat_amount or two-step DEC cast"
+      ],
+      "code_skeleton": "@EndUserText.label: '<LABEL>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <OBJECT_NAME>\n  <PARAMETERS>\n  as select from <SOURCE_VIEW> as Source\n  <JOINS_AND_ASSOCIATIONS>\n{\n  <KEYS_DIMENSIONS_MEASURES>\n}",
+      "generation_instructions": [
+        "Mark @VDM.viewType: #COMPOSITE and @Analytics.dataCategory: #CUBE.",
+        "Apply @Aggregation.default: #SUM ONLY on truly additive measures.",
+        "Defer post-aggregation ratios, percentages, averages, and distinct counts to Consumption Analytical Query."
+      ],
+      "pre_generation_validation_rules": [
+        "No #SUM on dimensions/IDs/ratios",
+        "Verify currency/unit refs on every CURR/QUAN measure",
+        "Forward all source parameters"
+      ],
+      "post_generation_validation_rules": [
+        "No NDIV0 in Cube DDL",
+        "No placeholder expressions",
+        "All associations exposed if referenced"
+      ],
+      "known_error_conditions": [
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY"
+      ],
+      "sac_compatibility_requirements": [
+        "Direct S/4HANA live InA consumption (pending S3D syntax/activation verification)"
+      ]
+    },
+    {
+      "template_id": "CUBE_AGING",
+      "template_name": "Aging Analytical Cube",
+      "applicable_cds_layer": "CUBE",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #COMPOSITE",
+        "@Analytics.dataCategory: #CUBE"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.query",
+        "@AnalyticsDetails.query.formula",
+        "@OData.publish",
+        "@Datasphere.*"
+      ],
+      "parameter_definitions": [
+        "P_KeyDate : abap.dats"
+      ],
+      "parameter_forwarding_rules": [
+        "Forward every source parameter as ( P_Param : $parameters.P_Param )"
+      ],
+      "cast_rules": [
+        "Never cast CUKY/UNIT; never direct-cast CURR->DECFLOAT34; use curr_to_decfloat_amount or two-step DEC cast"
+      ],
+      "code_skeleton": "@EndUserText.label: '<LABEL>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <OBJECT_NAME>\n  <PARAMETERS>\n  as select from <SOURCE_VIEW> as Source\n  <JOINS_AND_ASSOCIATIONS>\n{\n  <KEYS_DIMENSIONS_MEASURES>\n}",
+      "generation_instructions": [
+        "Mark @VDM.viewType: #COMPOSITE and @Analytics.dataCategory: #CUBE.",
+        "Apply @Aggregation.default: #SUM ONLY on truly additive measures.",
+        "Defer post-aggregation ratios, percentages, averages, and distinct counts to Consumption Analytical Query."
+      ],
+      "pre_generation_validation_rules": [
+        "No #SUM on dimensions/IDs/ratios",
+        "Verify currency/unit refs on every CURR/QUAN measure",
+        "Forward all source parameters"
+      ],
+      "post_generation_validation_rules": [
+        "No NDIV0 in Cube DDL",
+        "No placeholder expressions",
+        "All associations exposed if referenced"
+      ],
+      "known_error_conditions": [
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY"
+      ],
+      "sac_compatibility_requirements": [
+        "Direct S/4HANA live InA consumption (pending S3D syntax/activation verification)"
+      ]
+    },
+    {
+      "template_id": "CUBE_SNAPSHOT",
+      "template_name": "Snapshot Analytical Cube",
+      "applicable_cds_layer": "CUBE",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #COMPOSITE",
+        "@Analytics.dataCategory: #CUBE"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.query",
+        "@AnalyticsDetails.query.formula",
+        "@OData.publish",
+        "@Datasphere.*"
+      ],
+      "parameter_definitions": [
+        "P_KeyDate : abap.dats"
+      ],
+      "parameter_forwarding_rules": [
+        "Forward every source parameter as ( P_Param : $parameters.P_Param )"
+      ],
+      "cast_rules": [
+        "Never cast CUKY/UNIT; never direct-cast CURR->DECFLOAT34; use curr_to_decfloat_amount or two-step DEC cast"
+      ],
+      "code_skeleton": "@EndUserText.label: '<LABEL>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <OBJECT_NAME>\n  <PARAMETERS>\n  as select from <SOURCE_VIEW> as Source\n  <JOINS_AND_ASSOCIATIONS>\n{\n  <KEYS_DIMENSIONS_MEASURES>\n}",
+      "generation_instructions": [
+        "Mark @VDM.viewType: #COMPOSITE and @Analytics.dataCategory: #CUBE.",
+        "Apply @Aggregation.default: #SUM ONLY on truly additive measures.",
+        "Defer post-aggregation ratios, percentages, averages, and distinct counts to Consumption Analytical Query."
+      ],
+      "pre_generation_validation_rules": [
+        "No #SUM on dimensions/IDs/ratios",
+        "Verify currency/unit refs on every CURR/QUAN measure",
+        "Forward all source parameters"
+      ],
+      "post_generation_validation_rules": [
+        "No NDIV0 in Cube DDL",
+        "No placeholder expressions",
+        "All associations exposed if referenced"
+      ],
+      "known_error_conditions": [
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY"
+      ],
+      "sac_compatibility_requirements": [
+        "Direct S/4HANA live InA consumption (pending S3D syntax/activation verification)"
+      ]
+    },
+    {
+      "template_id": "CUBE_RESTRICTED_MEASURES",
+      "template_name": "Cube Supporting Restricted Measures",
+      "applicable_cds_layer": "CUBE",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #COMPOSITE",
+        "@Analytics.dataCategory: #CUBE"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.query",
+        "@AnalyticsDetails.query.formula",
+        "@OData.publish",
+        "@Datasphere.*"
+      ],
+      "parameter_definitions": [],
+      "parameter_forwarding_rules": [
+        "Forward every source parameter as ( P_Param : $parameters.P_Param )"
+      ],
+      "cast_rules": [
+        "Never cast CUKY/UNIT; never direct-cast CURR->DECFLOAT34; use curr_to_decfloat_amount or two-step DEC cast"
+      ],
+      "code_skeleton": "@EndUserText.label: '<LABEL>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <OBJECT_NAME>\n  <PARAMETERS>\n  as select from <SOURCE_VIEW> as Source\n  <JOINS_AND_ASSOCIATIONS>\n{\n  <KEYS_DIMENSIONS_MEASURES>\n}",
+      "generation_instructions": [
+        "Mark @VDM.viewType: #COMPOSITE and @Analytics.dataCategory: #CUBE.",
+        "Apply @Aggregation.default: #SUM ONLY on truly additive measures.",
+        "Defer post-aggregation ratios, percentages, averages, and distinct counts to Consumption Analytical Query."
+      ],
+      "pre_generation_validation_rules": [
+        "No #SUM on dimensions/IDs/ratios",
+        "Verify currency/unit refs on every CURR/QUAN measure",
+        "Forward all source parameters"
+      ],
+      "post_generation_validation_rules": [
+        "No NDIV0 in Cube DDL",
+        "No placeholder expressions",
+        "All associations exposed if referenced"
+      ],
+      "known_error_conditions": [
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY"
+      ],
+      "sac_compatibility_requirements": [
+        "Direct S/4HANA live InA consumption (pending S3D syntax/activation verification)"
+      ]
+    }
+  ],
+  "verified_source_tables": [
+    {
+      "table_name": "BSID",
+      "description": "Accounting Secondary Index Customers (Synthetic Offline Fixture - Not SAP Verified)",
+      "table_category": "UNKNOWN",
+      "delivery_class": "UNKNOWN",
+      "client_dependent": null,
+      "fields": [
+        {
+          "field_name": "MANDT",
+          "description": "MANDT",
+          "is_key": true,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "MANDT",
+          "domain": "CLNT",
+          "abap_data_type": "CLNT",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "BUKRS",
+          "description": "Company Code",
+          "is_key": true,
+          "is_foreign_key": true,
+          "check_table": "T001",
+          "foreign_key_table": "T001",
+          "foreign_key_field": "BUKRS",
+          "data_element": "BUKRS",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "KUNNR",
+          "description": "Customer",
+          "is_key": true,
+          "is_foreign_key": true,
+          "check_table": "KNA1",
+          "foreign_key_table": "KNA1",
+          "foreign_key_field": "KUNNR",
+          "data_element": "KUNNR",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "BELNR",
+          "description": "Accounting Document",
+          "is_key": true,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "BELNR",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "BUDAT",
+          "description": "Posting Date",
+          "is_key": false,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "BUDAT",
+          "domain": "DATS",
+          "abap_data_type": "DATS",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": true,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "NETDT",
+          "description": "Due Date",
+          "is_key": false,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "NETDT",
+          "domain": "DATS",
+          "abap_data_type": "DATS",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": true,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "DMBTR",
+          "description": "Open Amount",
+          "is_key": false,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "DMBTR",
+          "domain": "CURR",
+          "abap_data_type": "CURR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": "WAERS",
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "WAERS",
+          "description": "Company Code Currency",
+          "is_key": false,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "WAERS",
+          "domain": "CUKY",
+          "abap_data_type": "CUKY",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        }
+      ],
+      "primary_keys": [
+        "MANDT",
+        "BUKRS",
+        "KUNNR",
+        "BELNR"
+      ],
+      "foreign_keys": [
+        {
+          "source_field": "BUKRS",
+          "target_table": "T001",
+          "target_field": "BUKRS"
+        },
+        {
+          "source_field": "KUNNR",
+          "target_table": "KNA1",
+          "target_field": "KUNNR"
+        }
+      ],
+      "check_tables": [
+        "T001",
+        "KNA1"
+      ],
+      "existing_cds_dependencies": [],
+      "existing_reusable_cds_views": [],
+      "relevant_associations": [],
+      "relationship_evidence": [],
+      "release_availability": "UNKNOWN",
+      "retrieval_status": "VERIFIED",
+      "verification_status": "UNKNOWN",
+      "error_message": null,
+      "source_evidence": [
+        "SYNTHETIC_OFFLINE_FIXTURE_NOT_SAP_VERIFIED"
+      ],
+      "sap_system_id": "S3D",
+      "sap_client": "",
+      "sap_release": "2025",
+      "retrieved_at": "2026-12-13 11:39:43.823623+00:00"
+    }
+  ],
+  "approved_field_mappings": [
+    {
+      "required_business_field": "DistinctCustomerCount",
+      "role": "KPI",
+      "actual_source_field": null,
+      "source_table": null,
+      "source_cds": null,
+      "field_description": "",
+      "data_type": "UNKNOWN",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "UNKNOWN",
+      "mapping_type": "DERIVED",
+      "aggregation_behavior": "FORMULA",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "DEFERRED_TO_CONSUMPTION",
+      "alternative_candidates": [],
+      "mapping_evidence": [],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Post-aggregation KPI computed in Consumption Analytical Query over Cube base measures.",
+      "confidence": 0.95
+    },
+    {
+      "required_business_field": "AgingBucket",
+      "role": "CALCULATED_MEASURE",
+      "actual_source_field": "NETDT",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "UNKNOWN",
+      "mapping_type": "DERIVED",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": "case when dats_days_between( NETDT, $parameters.P_KeyDate ) <= 0 then 'Current' when dats_days_between( NETDT, $parameters.P_KeyDate ) <= 30 then '1-30 Days' when dats_days_between( NETDT, $parameters.P_KeyDate ) <= 60 then '31-60 Days' when dats_days_between( NETDT, $parameters.P_KeyDate ) <= 90 then '61-90 Days' else '90+ Days' end",
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "DERIVED_FROM_VERIFIED_DATE",
+      "alternative_candidates": [],
+      "mapping_evidence": [],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Derived approved AgingBucket intervals from BSID.NETDT.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "DaysOverdue",
+      "role": "CALCULATED_MEASURE",
+      "actual_source_field": "NETDT",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "",
+      "data_type": "INT4",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "UNKNOWN",
+      "mapping_type": "DERIVED",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": "dats_days_between( NETDT, $parameters.P_KeyDate )",
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "DERIVED_FROM_VERIFIED_DATE",
+      "alternative_candidates": [],
+      "mapping_evidence": [],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Derived days overdue from BSID.NETDT.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "OpenAmount",
+      "role": "MEASURE",
+      "actual_source_field": "DMBTR",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Open Amount",
+      "data_type": "CURR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "UNKNOWN",
+      "mapping_type": "DIRECT",
+      "aggregation_behavior": "ADDITIVE",
+      "currency_reference": "WAERS",
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "SAP_VERIFIED",
+      "alternative_candidates": [],
+      "mapping_evidence": [],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Mapped OpenAmount to BSID.DMBTR.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "CompanyCode",
+      "role": "IDENTIFIER",
+      "actual_source_field": "BUKRS",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Company Code",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": true,
+      "field_classification": "KEY",
+      "mapping_type": "ALIAS_MAPPING",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Matched BSID.BUKRS (CHAR, UNKNOWN)"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Mapped to BSID.BUKRS.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "Customer",
+      "role": "IDENTIFIER",
+      "actual_source_field": "KUNNR",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Customer",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": true,
+      "field_classification": "KEY",
+      "mapping_type": "ALIAS_MAPPING",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Matched BSID.KUNNR (CHAR, UNKNOWN)"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Mapped to BSID.KUNNR.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "PostingDate",
+      "role": "DIMENSION",
+      "actual_source_field": "BUDAT",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Posting Date",
+      "data_type": "DATS",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "DIMENSION",
+      "mapping_type": "ALIAS_MAPPING",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Matched BSID.BUDAT (DATS, UNKNOWN)"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Mapped to BSID.BUDAT.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "BELNR",
+      "role": "IDENTIFIER",
+      "actual_source_field": "BELNR",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Accounting Document",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": true,
+      "field_classification": "IDENTIFIER",
+      "mapping_type": "DIRECT",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Auto-included technical dependency for BSID"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Required technical dependency from BSID.BELNR.",
+      "confidence": 1.0
+    },
+    {
+      "required_business_field": "DueDate",
+      "role": "DIMENSION",
+      "actual_source_field": "NETDT",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Due Date",
+      "data_type": "DATS",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "DIMENSION",
+      "mapping_type": "DIRECT",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Auto-included technical dependency for BSID"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Required technical dependency from BSID.NETDT.",
+      "confidence": 1.0
+    },
+    {
+      "required_business_field": "WAERS",
+      "role": "CURRENCY_CODE",
+      "actual_source_field": "WAERS",
+      "source_table": "BSID",
+      "source_cds": null,
+      "field_description": "Company Code Currency",
+      "data_type": "CUKY",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "CURRENCY_CODE",
+      "mapping_type": "DIRECT",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Auto-included technical dependency for BSID"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Required technical dependency from BSID.WAERS.",
+      "confidence": 1.0
+    }
+  ],
+  "approved_relationships": [],
+  "dependency_generated_metadata": {
+    "ZI_COLLECTIONS_COMP": {
+      "cds_name": "ZI_COLLECTIONS_COMP",
+      "entity_type": "VIEW_ENTITY",
+      "primary_source": "ZI_BSID_B",
+      "fields": [
+        "CompanyCode",
+        "Customer",
+        "BELNR",
+        "PostingDate",
+        "DueDate",
+        "WAERS",
+        "OpenAmount"
+      ],
+      "parameters": [],
+      "associations": [],
+      "annotations": [
+        "EndUserText.label",
+        "AccessControl.authorizationCheck",
+        "AbapCatalog.viewEnhancementCategory",
+        "VDM.viewType"
+      ],
+      "sap_verified": false,
+      "actual_schema": {
+        "object_name": "ZI_COLLECTIONS_COMP",
+        "cds_layer": "COMPOSITE",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_BSID_B",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "ZI_BSID_B"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "CompanyCode",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "CompanyCode",
+            "source_expression": "Source.CompanyCode",
+            "referenced_qualified": [
+              [
+                "Source",
+                "CompanyCode"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Customer",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "Customer",
+            "source_expression": "Source.Customer",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Customer"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "BELNR",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "BELNR",
+            "source_expression": "Source.BELNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BELNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "PostingDate",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "PostingDate",
+            "source_expression": "Source.PostingDate",
+            "referenced_qualified": [
+              [
+                "Source",
+                "PostingDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DATS",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "DueDate",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "DueDate",
+            "source_expression": "Source.DueDate",
+            "referenced_qualified": [
+              [
+                "Source",
+                "DueDate"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DATS",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERS",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "WAERS",
+            "source_expression": "Source.WAERS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "OpenAmount",
+            "source_entity": "ZI_BSID_B",
+            "source_field": "OpenAmount",
+            "source_expression": "Source.OpenAmount",
+            "referenced_qualified": [
+              [
+                "Source",
+                "OpenAmount"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERS",
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "CompanyCode",
+          "Customer",
+          "BELNR",
+          "PostingDate",
+          "DueDate",
+          "WAERS",
+          "OpenAmount"
+        ],
+        "keys": [
+          "CompanyCode",
+          "Customer",
+          "BELNR"
+        ],
+        "currency_references": [
+          "WAERS"
+        ],
+        "unit_references": [],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      }
+    }
+  },
+  "filtered_annotations": [
+    {
+      "annotation_id": "api_releaseState",
+      "annotation_name": "@API.releaseState",
+      "namespace": "@API",
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:api_releaseState",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_currencyCode",
+      "annotation_name": "@Semantics.currencyCode",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW",
+        "PROJECTION_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:semantics_currencyCode",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_unitOfMeasure",
+      "annotation_name": "@Semantics.unitOfMeasure",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW",
+        "PROJECTION_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:semantics_unitOfMeasure",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_foreignKey_association",
+      "annotation_name": "@ObjectModel.foreignKey.association",
+      "namespace": "@ObjectModel",
+      "value_type": "AssociationName",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "DIMENSION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:objectModel_foreignKey_association",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_text_association",
+      "annotation_name": "@ObjectModel.text.association",
+      "namespace": "@ObjectModel",
+      "value_type": "AssociationName",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "DIMENSION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:objectModel_text_association",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_calendar_year",
+      "annotation_name": "@Semantics.calendar.year",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "DIMENSION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:semantics_calendar_year",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_businessDate_at",
+      "annotation_name": "@Semantics.businessDate.at",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:semantics_businessDate_at",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "metadata_allowExtensions",
+      "annotation_name": "@Metadata.allowExtensions",
+      "namespace": "@Metadata",
+      "value_type": "Boolean",
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW",
+        "PROJECTION_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_help_s4_2025"
+      ],
+      "release_compatibility": {
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2025:ANN:metadata_allowExtensions",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    }
+  ],
+  "filtered_functions": [],
+  "unsupported_functions": [
+    {
+      "function_id": "fn_division",
+      "function_name": "DIVISION",
+      "category": "FUNCTION",
+      "syntax": "division( arg1, arg2, decimals )",
+      "argument_names": [
+        "arg1",
+        "arg2",
+        "decimals"
+      ],
+      "argument_data_types": [
+        "DEC/INT/CURR/QUAN (stripped)",
+        "DEC/INT/CURR/QUAN (stripped)",
+        "INT1/INT2/INT4 literal"
+      ],
+      "mandatory_arguments": [
+        "arg1",
+        "arg2",
+        "decimals"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "DEC",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "unsupported_expression_contexts": [
+        "DIRECT_CURR_QUAN_WITHOUT_STRIPPING"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_division",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_coalesce",
+      "function_name": "COALESCE",
+      "category": "FUNCTION",
+      "syntax": "coalesce( expr1, expr2 )",
+      "argument_names": [
+        "expr1",
+        "expr2"
+      ],
+      "argument_data_types": [
+        "Comparable expressions"
+      ],
+      "mandatory_arguments": [
+        "expr1",
+        "expr2"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "Inferred from expr1/expr2",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW",
+        "PROJECTION_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST",
+        "CASE"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_coalesce",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_dats_days_between",
+      "function_name": "DATS_DAYS_BETWEEN",
+      "category": "FUNCTION",
+      "syntax": "dats_days_between( date1, date2 )",
+      "argument_names": [
+        "date1",
+        "date2"
+      ],
+      "argument_data_types": [
+        "DATS",
+        "DATS"
+      ],
+      "mandatory_arguments": [
+        "date1",
+        "date2"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "INT4",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_dats_days_between",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_concat_with_space",
+      "function_name": "CONCAT_WITH_SPACE",
+      "category": "FUNCTION",
+      "syntax": "concat_with_space( string1, string2, spaces )",
+      "argument_names": [
+        "string1",
+        "string2",
+        "spaces"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING",
+        "CHAR/SSTRING",
+        "INT1/INT2/INT4"
+      ],
+      "mandatory_arguments": [
+        "string1",
+        "string2",
+        "spaces"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "CHAR/SSTRING",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_concat_with_space",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_currency_conversion",
+      "function_name": "CURRENCY_CONVERSION",
+      "category": "FUNCTION",
+      "syntax": "CURRENCY_CONVERSION( amount => ..., source_currency => ..., target_currency => ..., exchange_rate_date => ..., exchange_rate_type => 'M', client => $session.client, round => 'X', error_handling => 'SET_TO_NULL' )",
+      "argument_names": [
+        "amount",
+        "source_currency",
+        "target_currency",
+        "exchange_rate_date",
+        "exchange_rate_type",
+        "client",
+        "round",
+        "error_handling"
+      ],
+      "mandatory_arguments": [
+        "amount",
+        "source_currency",
+        "target_currency",
+        "exchange_rate_date"
+      ],
+      "optional_arguments": [
+        "exchange_rate_type",
+        "client",
+        "round",
+        "error_handling"
+      ],
+      "return_data_type": "CURR",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_currency_conversion",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_unit_conversion",
+      "function_name": "UNIT_CONVERSION",
+      "category": "FUNCTION",
+      "syntax": "UNIT_CONVERSION( quantity => ..., source_unit => ..., target_unit => ..., client => $session.client, error_handling => 'FAIL_ON_ERROR' )",
+      "argument_names": [
+        "quantity",
+        "source_unit",
+        "target_unit",
+        "client",
+        "error_handling"
+      ],
+      "mandatory_arguments": [
+        "quantity",
+        "source_unit",
+        "target_unit"
+      ],
+      "optional_arguments": [
+        "client",
+        "error_handling"
+      ],
+      "return_data_type": "QUAN",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_unit_conversion",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_get_numeric_value",
+      "function_name": "GET_NUMERIC_VALUE",
+      "category": "FUNCTION",
+      "syntax": "get_numeric_value( amount_or_quantity )",
+      "argument_names": [
+        "amount_or_quantity"
+      ],
+      "argument_data_types": [
+        "CURR",
+        "QUAN"
+      ],
+      "mandatory_arguments": [
+        "amount_or_quantity"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "DEC/DECFLOAT34",
+      "supported_entity_types": [
+        "VIEW_ENTITY"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "unsupported_expression_contexts": [
+        "NON_CURR_QUAN_INPUT"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_get_numeric_value",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_curr_to_decfloat_amount",
+      "function_name": "CURR_TO_DECFLOAT_AMOUNT",
+      "category": "FUNCTION",
+      "syntax": "curr_to_decfloat_amount( curr_field )",
+      "argument_names": [
+        "curr_field"
+      ],
+      "argument_data_types": [
+        "CURR"
+      ],
+      "mandatory_arguments": [
+        "curr_field"
+      ],
+      "optional_arguments": [],
+      "return_data_type": "DECFLOAT34",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_curr_to_decfloat_amount",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_ndiv0",
+      "function_name": "NDIV0",
+      "category": "FUNCTION",
+      "syntax": "NDIV0( expr )",
+      "supported_entity_types": [],
+      "unsupported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST",
+        "VIEW_ENTITY"
+      ],
+      "validation_rules": [
+        "Never generate NDIV0 in ABAP CDS DDL; use CASE WHEN denom <> 0 THEN ... ELSE abap.decfloat34'0' END."
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_ndiv0",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNSUPPORTED"
+    },
+    {
+      "function_id": "fn_abs",
+      "function_name": "ABS",
+      "category": "FUNCTION",
+      "syntax": "abs( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "INT1/INT2/INT4/INT8/DEC/FLTP/DECFLOAT16/DECFLOAT34"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_abs",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_ceil",
+      "function_name": "CEIL",
+      "category": "FUNCTION",
+      "syntax": "ceil( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "DEC/FLTP/DECFLOAT16/DECFLOAT34"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_ceil",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_floor",
+      "function_name": "FLOOR",
+      "category": "FUNCTION",
+      "syntax": "floor( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "DEC/FLTP/DECFLOAT16/DECFLOAT34"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_floor",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_round",
+      "function_name": "ROUND",
+      "category": "FUNCTION",
+      "syntax": "round( arg, pos )",
+      "argument_names": [
+        "arg",
+        "pos"
+      ],
+      "argument_data_types": [
+        "DEC/DECFLOAT16/DECFLOAT34",
+        "INT1/INT2/INT4"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_round",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_mod",
+      "function_name": "MOD",
+      "category": "FUNCTION",
+      "syntax": "mod( arg1, arg2 )",
+      "argument_names": [
+        "arg1",
+        "arg2"
+      ],
+      "argument_data_types": [
+        "INT1/INT2/INT4/INT8",
+        "INT1/INT2/INT4/INT8"
+      ],
+      "return_data_type": "INT",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_mod",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_div",
+      "function_name": "DIV",
+      "category": "FUNCTION",
+      "syntax": "div( arg1, arg2 )",
+      "argument_names": [
+        "arg1",
+        "arg2"
+      ],
+      "argument_data_types": [
+        "INT1/INT2/INT4/INT8",
+        "INT1/INT2/INT4/INT8"
+      ],
+      "return_data_type": "INT",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_div",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_concat",
+      "function_name": "CONCAT",
+      "category": "FUNCTION",
+      "syntax": "concat( arg1, arg2 )",
+      "argument_names": [
+        "arg1",
+        "arg2"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING",
+        "CHAR/SSTRING"
+      ],
+      "return_data_type": "CHAR/SSTRING",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_concat",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_substring",
+      "function_name": "SUBSTRING",
+      "category": "FUNCTION",
+      "syntax": "substring( arg, pos, len )",
+      "argument_names": [
+        "arg",
+        "pos",
+        "len"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING",
+        "INT4",
+        "INT4"
+      ],
+      "return_data_type": "CHAR/SSTRING",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_substring",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_length",
+      "function_name": "LENGTH",
+      "category": "FUNCTION",
+      "syntax": "length( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING/NUMC"
+      ],
+      "return_data_type": "INT4",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_length",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_upper",
+      "function_name": "UPPER",
+      "category": "FUNCTION",
+      "syntax": "upper( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_upper",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_lower",
+      "function_name": "LOWER",
+      "category": "FUNCTION",
+      "syntax": "lower( arg )",
+      "argument_names": [
+        "arg"
+      ],
+      "argument_data_types": [
+        "CHAR/SSTRING"
+      ],
+      "return_data_type": "Same as arg",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_lower",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_dats_is_valid",
+      "function_name": "DATS_IS_VALID",
+      "category": "FUNCTION",
+      "syntax": "dats_is_valid( date )",
+      "argument_names": [
+        "date"
+      ],
+      "argument_data_types": [
+        "DATS"
+      ],
+      "return_data_type": "INT4",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_dats_is_valid",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_dats_add_days",
+      "function_name": "DATS_ADD_DAYS",
+      "category": "FUNCTION",
+      "syntax": "dats_add_days( date, days, on_error )",
+      "argument_names": [
+        "date",
+        "days",
+        "on_error"
+      ],
+      "argument_data_types": [
+        "DATS",
+        "INT4",
+        "CHAR"
+      ],
+      "return_data_type": "DATS",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_dats_add_days",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    },
+    {
+      "function_id": "fn_dats_add_months",
+      "function_name": "DATS_ADD_MONTHS",
+      "category": "FUNCTION",
+      "syntax": "dats_add_months( date, months, on_error )",
+      "argument_names": [
+        "date",
+        "months",
+        "on_error"
+      ],
+      "argument_data_types": [
+        "DATS",
+        "INT4",
+        "CHAR"
+      ],
+      "return_data_type": "DATS",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "supported_expression_contexts": [
+        "ABAP_CDS_SELECT_LIST"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:FUNCTION:fn_dats_add_months",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "UNKNOWN"
+    }
+  ],
+  "casting_rules": [
+    {
+      "rule_id": "CAST_CHAR_TO_CUKY",
+      "source_type": "abap.char",
+      "target_type": "abap.cuky",
+      "compatibility_status": "SUPPORTED",
+      "exact_syntax": "cast( 'USD' as abap.cuky )",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_CHAR_TO_CUKY",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_DECFLOAT34_TO_CURR",
+      "source_type": "abap.decfloat34",
+      "target_type": "abap.curr",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "conditions": "Direct DECFLOAT34 to CURR cast may fail; two-step cast via abap.dec(16,2) documented (not universally valid).",
+      "requires_annotation": "@Semantics.amount.currencyCode",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_DECFLOAT34_TO_CURR",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_INT4_TO_INT8",
+      "source_type": "abap.int4",
+      "target_type": "abap.int8",
+      "compatibility_status": "SUPPORTED",
+      "exact_syntax": "cast( field as abap.int8 )",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_INT4_TO_INT8",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_INT4_TO_DECFLOAT34",
+      "source_type": "abap.int4",
+      "target_type": "abap.decfloat34",
+      "compatibility_status": "SUPPORTED",
+      "exact_syntax": "cast( field as abap.decfloat34 )",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_INT4_TO_DECFLOAT34",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    }
+  ],
+  "blocked_casting_rules": [
+    {
+      "rule_id": "CAST_CUKY_TO_CHAR",
+      "source_type": "abap.cuky",
+      "target_type": "abap.char",
+      "compatibility_status": "UNSUPPORTED",
+      "conditions": "CAST source type CUKY is not supported in ABAP CDS.",
+      "supported_entity_types": [],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_CUKY_TO_CHAR",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_CURR_TO_DECFLOAT34",
+      "source_type": "abap.curr",
+      "target_type": "abap.decfloat34",
+      "compatibility_status": "UNSUPPORTED",
+      "alternative_functions": [
+        "CURR_TO_DECFLOAT_AMOUNT",
+        "GET_NUMERIC_VALUE"
+      ],
+      "currency_semantic_effect": "REMOVED_BY_ALTERNATIVE",
+      "supported_entity_types": [
+        "VIEW_ENTITY",
+        "DDIC_BASED_VIEW"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_CURR_TO_DECFLOAT34",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_QUAN_TO_DECFLOAT34",
+      "source_type": "abap.quan",
+      "target_type": "abap.decfloat34",
+      "compatibility_status": "UNSUPPORTED",
+      "alternative_functions": [
+        "GET_NUMERIC_VALUE"
+      ],
+      "quantity_semantic_effect": "REMOVED_BY_ALTERNATIVE",
+      "supported_entity_types": [
+        "VIEW_ENTITY"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_QUAN_TO_DECFLOAT34",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "CAST_DATS_TO_DATN",
+      "source_type": "abap.dats",
+      "target_type": "abap.datn",
+      "compatibility_status": "UNSUPPORTED",
+      "alternative_functions": [
+        "DATS_TO_DATN"
+      ],
+      "supported_entity_types": [
+        "VIEW_ENTITY"
+      ],
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:CASTING_RULE:CAST_DATS_TO_DATN",
+      "category": "CASTING_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    }
+  ],
+  "semantic_rules": [
+    {
+      "rule_id": "SDM_NUM_DIV_NUM",
+      "operation": "Number / Number",
+      "compatibility_status": "SUPPORTED",
+      "result_data_type": "DEC/DECFLOAT34",
+      "division_by_zero_handling": "CASE WHEN denom <> 0 THEN ... ELSE abap.decfloat34'0' END",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_NUM_DIV_NUM",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_AMT_PLUS_AMT",
+      "operation": "Amount + Amount",
+      "left_operand_data_type": "CURR",
+      "right_operand_data_type": "CURR",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "result_data_type": "CURR",
+      "currency_reference_required": true,
+      "required_annotations": [
+        "@Semantics.amount.currencyCode"
+      ],
+      "conditions": "Operands must share the same currency or be converted first.",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_AMT_PLUS_AMT",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_AMT_MUL_NUM",
+      "operation": "Amount * Number",
+      "left_operand_data_type": "CURR",
+      "right_operand_data_type": "DEC/INT",
+      "compatibility_status": "SUPPORTED",
+      "result_data_type": "CURR/DECFLOAT34",
+      "currency_reference_required": true,
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_AMT_MUL_NUM",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_AMT_DIV_QTY",
+      "operation": "Amount / Quantity",
+      "left_operand_data_type": "CURR",
+      "right_operand_data_type": "QUAN",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "result_data_type": "DECFLOAT34",
+      "required_functions": [
+        "GET_NUMERIC_VALUE",
+        "CURR_TO_DECFLOAT_AMOUNT"
+      ],
+      "calculated_unit_required": false,
+      "conditions": "Strip CURR/QUAN semantics in CDS View Entity or evaluate post-aggregation in Analytical Projection.",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_AMT_DIV_QTY",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_AMT_DIV_AMT_PCT",
+      "operation": "Amount / Amount (%)",
+      "left_operand_data_type": "CURR",
+      "right_operand_data_type": "CURR",
+      "compatibility_status": "SUPPORTED",
+      "result_data_type": "DECFLOAT34",
+      "applicable_cds_layers": [
+        "ANALYTICAL_PROJECTION"
+      ],
+      "required_annotations": [
+        "@Aggregation.default: #FORMULA"
+      ],
+      "formula_evaluation_order": "AGGREGATE_BEFORE_CALCULATION",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_AMT_DIV_AMT_PCT",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_QTY_PLUS_QTY",
+      "operation": "Quantity + Quantity",
+      "left_operand_data_type": "QUAN",
+      "right_operand_data_type": "QUAN",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "result_data_type": "QUAN",
+      "quantity_reference_required": true,
+      "required_annotations": [
+        "@Semantics.quantity.unitOfMeasure"
+      ],
+      "conditions": "Operands must share the same unit or be converted via UNIT_CONVERSION.",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_QTY_PLUS_QTY",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_QTY_DIV_QTY",
+      "operation": "Quantity / Quantity",
+      "left_operand_data_type": "QUAN",
+      "right_operand_data_type": "QUAN",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "result_data_type": "DECFLOAT34",
+      "required_functions": [
+        "GET_NUMERIC_VALUE"
+      ],
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_QTY_DIV_QTY",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_CASE_TYPED_ZERO",
+      "operation": "CASE ... ELSE 0",
+      "compatibility_status": "CONDITIONALLY_SUPPORTED",
+      "conditions": "Use typed literal (abap.int4'0', abap.decfloat34'0', abap.curr'0.00') in strict analytical/view entity contexts.",
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_CASE_TYPED_ZERO",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_SUM_CURR",
+      "operation": "SUM(CURR)",
+      "compatibility_status": "SUPPORTED",
+      "currency_reference_required": true,
+      "required_annotations": [
+        "@Aggregation.default: #SUM",
+        "@Semantics.amount.currencyCode"
+      ],
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_SUM_CURR",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    },
+    {
+      "rule_id": "SDM_COUNT_DISTINCT",
+      "operation": "COUNT_DISTINCT",
+      "compatibility_status": "SUPPORTED",
+      "applicable_cds_layers": [
+        "ANALYTICAL_PROJECTION"
+      ],
+      "required_annotations": [
+        "@AnalyticsDetails.exceptionAggregationSteps"
+      ],
+      "release": "2025",
+      "source_evidence_ids": [
+        "ev_tech_s4_2025"
+      ],
+      "documentation_verified": true,
+      "adt_verified": false,
+      "canonical_id": "2025:SEMANTIC_RULE:SDM_COUNT_DISTINCT",
+      "category": "SEMANTIC_RULE",
+      "trust_status": "DOCUMENTATION_VERIFIED"
+    }
+  ],
+  "formula_irs": [
+    {
+      "formula_id": "FORMULA_AGING_BUCKET",
+      "alias": "AgingBucket",
+      "numerator": "case when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 0 then 'Current' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 30 then '1-30 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 60 then '31-60 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 90 then '61-90 Days' else '90+ Days' end",
+      "denominator": "",
+      "operation": "SUBTRACT",
+      "calculation_phase": "ROW_LEVEL_CUBE",
+      "result_semantics": "DIMENSIONLESS",
+      "currency_reference": "",
+      "unit_reference": "",
+      "recommended_syntax": "case when dats_days_between( NetDueDate, $parameters.P_KeyDate ) <= 0 then 'NOT_DUE' when dats_days_between( NetDueDate, $parameters.P_KeyDate ) <= 30 then '1_30' else 'GT_30' end"
+    },
+    {
+      "formula_id": "FORMULA_AGING_BUCKET",
+      "alias": "DaysOverdue",
+      "numerator": "dats_days_between( Source.DueDate, $parameters.P_KeyDate )",
+      "denominator": "",
+      "operation": "SUBTRACT",
+      "calculation_phase": "ROW_LEVEL_CUBE",
+      "result_semantics": "DIMENSIONLESS",
+      "currency_reference": "",
+      "unit_reference": "",
+      "recommended_syntax": "case when dats_days_between( NetDueDate, $parameters.P_KeyDate ) <= 0 then 'NOT_DUE' when dats_days_between( NetDueDate, $parameters.P_KeyDate ) <= 30 then '1_30' else 'GT_30' end"
+    }
+  ],
+  "parameter_dependency_graph": {
+    "nodes": {
+      "ZI_BSID_B": {
+        "object_name": "ZI_BSID_B",
+        "layer": "BASIC",
+        "parameters": []
+      },
+      "ZI_COLLECTIONS_COMP": {
+        "object_name": "ZI_COLLECTIONS_COMP",
+        "layer": "COMPOSITE",
+        "parameters": []
+      },
+      "ZI_COLLECTIONS_CUBE": {
+        "object_name": "ZI_COLLECTIONS_CUBE",
+        "layer": "CUBE",
+        "parameters": [
+          "p_keydate"
+        ]
+      },
+      "ZC_COLLECTIONS_Q": {
+        "object_name": "ZC_COLLECTIONS_Q",
+        "layer": "CONSUMPTION",
+        "parameters": [
+          "p_keydate"
+        ]
+      },
+      "ZDCL_COLLECTIONS": {
+        "object_name": "ZDCL_COLLECTIONS",
+        "layer": "DCL",
+        "parameters": []
+      }
+    },
+    "edges": [
+      {
+        "from": "ZC_COLLECTIONS_Q",
+        "to": "ZI_COLLECTIONS_CUBE",
+        "parameter": "p_keydate"
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  "mandatory_rules": [
+    {
+      "rule_id": "PARAM_DISPLAY_CURRENCY",
+      "registry": "parameters",
+      "description": "Reporting display currency parameter used only when Cube currency conversion is explicitly required.",
+      "syntax_template": "P_DisplayCurrency : vdm_v_display_currency",
+      "validation_logic": "Verify DDIC data element vdm_v_display_currency exists in S3D; avoid unverified DISPLAYCURRENCY element."
+    },
+    {
+      "rule_id": "PARAM_EXCHANGE_RATE_TYPE",
+      "registry": "parameters",
+      "description": "Exchange rate type parameter (e.g. 'M') used with currency conversion.",
+      "syntax_template": "P_ExchangeRateType : kurst",
+      "validation_logic": "Verify DDIC element kurst in S3D; default typically 'M' when requested."
+    },
+    {
+      "rule_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+      "registry": "parameters",
+      "description": "Reporting-specific parameters (P_CurrentYear, P_PreviousYear, P_ToMonth, P_AtRiskFromMonth) belong to Consumption/Query views unless reusable Cube filtering explicitly requires them.",
+      "syntax_template": "P_CurrentYear : abap.numc(4)",
+      "validation_logic": "Do not inject reporting-specific parameters into non-parameterized Cubes automatically."
+    },
+    {
+      "rule_id": "PARAM_SOURCE_FORWARDING",
+      "registry": "parameters",
+      "description": "Every mandatory parameter of the source Basic/Composite/Cube CDS View must be satisfied or forwarded via dependent parameters.",
+      "syntax_template": "as select from <BasicView>( P_Param : $parameters.P_Param )",
+      "validation_logic": "Ensure 100% of source parameters without system defaults are bound in the select from (...) parameter list."
+    },
+    {
+      "rule_id": "DT_CURR_REQUIRES_CUKY_REF",
+      "registry": "data_types",
+      "description": "CURR fields in Cube projections require @Semantics.amount.currencyCode referencing a CUKY field.",
+      "syntax_template": "@Semantics.amount.currencyCode: '<CurrencyField>'",
+      "validation_logic": "Check currency_reference points to a projected field of type CUKY."
+    },
+    {
+      "rule_id": "DT_QUAN_REQUIRES_UNIT_REF",
+      "registry": "data_types",
+      "description": "QUAN fields in Cube projections require @Semantics.quantity.unitOfMeasure referencing a UNIT field.",
+      "syntax_template": "@Semantics.quantity.unitOfMeasure: '<UnitField>'",
+      "validation_logic": "Check quantity_reference points to a projected field of type UNIT."
+    },
+    {
+      "rule_id": "CAST_NO_CUKY_ARBITRARY",
+      "registry": "cast_compatibility",
+      "description": "Do not CAST CUKY or UNIT fields into numeric or arbitrary character types in CDS View Entities.",
+      "syntax_template": "",
+      "validation_logic": "Evaluate cast compatibility via evaluate_cast_compatibility()."
+    },
+    {
+      "rule_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+      "registry": "cast_compatibility",
+      "description": "Direct cast(CURR as abap.decfloat34) is unsupported; use curr_to_decfloat_amount() or two-step cast via abap.dec.",
+      "syntax_template": "curr_to_decfloat_amount( NetAmount )",
+      "validation_logic": ""
+    },
+    {
+      "rule_id": "FUNC_NO_NDIV0_IN_DDL",
+      "registry": "functions",
+      "description": "NDIV0 is invalid in ABAP CDS DDL SQL expressions. Use CASE WHEN denominator <> 0 THEN division(...) ELSE cast( 0 as abap.dec(15,2) ) END; only use NDIV0 inside Consumption @AnalyticsDetails.query.formula annotations.",
+      "syntax_template": "case when <Denom> <> 0 then division(<Num>, <Denom>, 4) else cast( 0 as abap.dec(15,4) ) end",
+      "validation_logic": "Reject ndiv0( inside ABAP_CDS_SELECT_LIST for BASIC/COMPOSITE/CUBE/VIEW_ENTITY."
+    },
+    {
+      "rule_id": "FUNC_CURRENCY_CONVERSION",
+      "registry": "functions",
+      "description": "Use standard CDS currency_conversion() with verified amount, source_currency, target_currency, exchange_rate_date, and optional exchange_rate_type.",
+      "syntax_template": "currency_conversion( amount => <Amount>, source_currency => <SrcCurr>, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => <DateField>, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' )",
+      "validation_logic": "Ensure amount is CURR, source_currency/target_currency are CUKY, and output carries @Semantics.amount.currencyCode."
+    },
+    {
+      "rule_id": "EXPR_TYPED_LITERALS_REQUIRED",
+      "registry": "typed_literals",
+      "description": "In ABAP CDS view entity expressions (especially CASE branches and arithmetic with CURR/DEC), use typed literals like cast( 0 as abap.dec(15,2) ) or abap.dec'0.00' instead of bare 0 where type inference conflicts.",
+      "syntax_template": "cast( 0 as abap.dec(15,2) )",
+      "validation_logic": ""
+    },
+    {
+      "rule_id": "EXPR_CASE_MEASURE_BRANCHES",
+      "registry": "expressions",
+      "description": "In measure-related CASE expressions, all THEN/ELSE branches must return compatible numeric/formula types and not mix incompatible units or untyped literals.",
+      "syntax_template": "",
+      "validation_logic": ""
+    },
+    {
+      "rule_id": "CURR_CONVERTED_TARGET_REF",
+      "registry": "currency",
+      "description": "Every currency-converted amount must reference the target currency parameter/field via @Semantics.amount.currencyCode.",
+      "syntax_template": "",
+      "validation_logic": "Ensure @Semantics.amount.currencyCode points to the target currency projection field, not source currency."
+    },
+    {
+      "rule_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+      "registry": "currency",
+      "description": "Do not aggregate mixed currencies into a single untagged total; project the currency code field or perform verified currency conversion.",
+      "syntax_template": "",
+      "validation_logic": ""
+    },
+    {
+      "rule_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+      "registry": "calculated_units",
+      "description": "Do not invent synthetic DDIC elements such as PERCENTAGEUNIT or CALCULATEDCURRENCYUNIT; verify calculated unit elements or keep ratios dimensionless in Consumption.",
+      "syntax_template": "",
+      "validation_logic": ""
+    },
+    {
+      "rule_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+      "registry": "aggregation",
+      "description": "Never apply @Aggregation.default: #SUM to percentages, margins, averages, exchange rates, keys, or numeric identifiers.",
+      "syntax_template": "",
+      "validation_logic": "Ratios belong post-aggregation in Consumption or use #NONE/#FORMULA where supported."
+    },
+    {
+      "rule_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+      "registry": "architecture",
+      "description": "Prefer 'define view entity' for new S/4HANA Cubes unless release check requires DDIC-based 'define view'.",
+      "syntax_template": "define view entity ZI_... as select from ...",
+      "validation_logic": "Use VIEW_ENTITY across S/4HANA 2023 and 2025."
+    },
+    {
+      "rule_id": "GRAIN_EXPLICIT_DECLARATION",
+      "registry": "grain",
+      "description": "Cube grain must be explicitly stated (e.g., Billing Document Item) and aligned with projected key fields.",
+      "syntax_template": "key Source.KeyField as KeyField",
+      "validation_logic": "Every key column defining declared business grain is projected with `key` keyword."
+    },
+    {
+      "rule_id": "AUTH_NO_SILENT_DISABLE",
+      "registry": "authorization",
+      "description": "Preserve source authorization posture; never switch @AccessControl.authorizationCheck from #CHECK to #NOT_REQUIRED without explicit security approval.",
+      "syntax_template": "@AccessControl.authorizationCheck: #CHECK",
+      "validation_logic": "Cube/Consumption must not downgrade #CHECK when source uses #CHECK."
+    },
+    {
+      "rule_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+      "registry": "naming",
+      "description": "Custom CDS names must start with Z or Y (e.g. ZI_... / ZC_...), stay <= 30 characters, and use only [A-Z0-9_].",
+      "syntax_template": "ZI_<DOMAIN>_<LAYER> / ZC_<DOMAIN>_Q",
+      "validation_logic": "^[ZY][A-Z0-9_]{2,29}$"
+    },
+    {
+      "rule_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+      "registry": "sap_release_compatibility",
+      "description": "Scope excludes SAP Datasphere annotations and S3X targets; target SAP S/4HANA S3D (2023/2025) multi-layer CDS + Consumption analytical queries for SAC.",
+      "syntax_template": "",
+      "validation_logic": "Reject @Datasphere.* annotations and S3X targets; distinguish transient vs classic queries by release."
+    }
+  ],
+  "known_errors": [
+    {
+      "error_id": "ERR_NDIV0_UNKNOWN",
+      "actual_message": "Function NDIV0 is unknown",
+      "prevention_rule": "Block NDIV0 in FunctionValidator and StaticValidator; defer post-aggregation ratios to Consumption.",
+      "verified_corrected_code": "case when NetRevenue <> 0 then division( GrossProfit, NetRevenue, 4 ) else cast( 0 as abap.dec(15,4) ) end"
+    },
+    {
+      "error_id": "ERR_GET_NUMERIC_VALUE_PARAM",
+      "actual_message": "GET_NUMERIC_VALUE parameter type invalid",
+      "prevention_rule": "Validate operand is CURR or QUAN before emitting get_numeric_value(), or prefer curr_to_decfloat_amount() where supported.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_MISSING_CURRENCY_REF",
+      "actual_message": "Missing Semantics.amount.currencyCode",
+      "prevention_rule": "CurrencyValidator requires every CURR measure to project its CUKY field and carry @Semantics.amount.currencyCode.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+      "actual_message": "Wrong data type DISPLAYCURRENCY",
+      "prevention_rule": "ParameterValidator checks parameter DDIC types against verified patterns or S3D DDIC.",
+      "verified_corrected_code": "P_DisplayCurrency : vdm_v_display_currency"
+    },
+    {
+      "error_id": "ERR_CAST_CUKY_NOT_SUPPORTED",
+      "actual_message": "CAST source type CUKY not supported",
+      "prevention_rule": "CastValidator rejects casts from CUKY/UNIT to incompatible types.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+      "actual_message": "CALCULATEDCURRENCYUNIT not found",
+      "prevention_rule": "CalculatedUnitValidator forbids synthetic CALCULATEDCURRENCYUNIT references.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_TYPED_LITERAL_ZERO",
+      "actual_message": "Please use a typed literal instead of 0",
+      "prevention_rule": "LiteralValidator enforces typed literals in CASE and decimal/currency branches.",
+      "verified_corrected_code": "else cast( 0 as abap.dec(15,2) )"
+    },
+    {
+      "error_id": "ERR_DUPLICATE_ALIAS",
+      "actual_message": "Duplicate element/alias name in projection list",
+      "prevention_rule": "StaticValidator ensures all projected field aliases are case-insensitively unique.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_MISSING_PARAMETER_BINDING",
+      "actual_message": "Source view requires parameter binding",
+      "prevention_rule": "ParameterValidator checks all mandatory source parameters are passed.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_SUM_ON_NON_ADDITIVE",
+      "actual_message": "Invalid #SUM aggregation on non-additive field",
+      "prevention_rule": "AggregationValidator prevents #SUM on IDs, codes, dates, ratios, or rates.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+      "actual_message": "Mandatory parameter binding missing on source CDS view",
+      "prevention_rule": "ParameterDependencyPlanner validates parameter declarations & bindings across every dependency edge.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_AGGREGATION_ON_RATIO",
+      "actual_message": "Ratio, percentage, or rate field aggregated with @Aggregation.default: #SUM",
+      "prevention_rule": "AggregationValidator & FormulaCompiler block #SUM on ratios/percentages and place them in Consumption.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_DUPLICATE_KEY_GRAIN",
+      "actual_message": "Header/item join duplicates additive measures or omits item key",
+      "prevention_rule": "GrainValidator and RelationshipDiscovery block fan-out joins without explicit pre-aggregation.",
+      "verified_corrected_code": ""
+    }
+  ],
+  "reference_example_snippet": "// REFERENCE PATTERN ONLY (NOT S3D-VERIFIED LIVE DATA)\n// Illustrates a parameterized Analytical Cube with currency conversion and row-level Gross Profit.\n@EndUserText.label: 'Sales Billing Analytical Cube'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@ObjectModel.usageType: { serviceQuality: #C, sizeCategory: #XL, dataClass: #TRANSACTIONAL }\ndefine view entity ZI_SALESBILLING_CUBE_REF\n  with parameters\n    P_DisplayCurrency : vdm_v_display_currency,\n    P_ExchangeRateType : kurst\n  as select from I_BillingItemBasic as Source\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Customer as Customer,\n      Source.Product as Product,\n      Source.SalesOrganization as SalesOrganization,\n      Source.BillingDate as BillingDate,\n      @Semantics.currencyCode: true\n      $parameters.P_DisplayCurrency as DisplayCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.BillingQuantityUnit as BillingQuantityUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'DisplayCurrency'\n      currency_conversion(\n        amount => Source.NetAmount,\n        source_currency => Source.TransactionCurrency,\n        target_currency => $parameters.P_DisplayCurrency,\n        exchange_rate_date => Source.BillingDate,\n        exchange_rate_type => $parameters.P_ExchangeRateType,\n        error_handling => 'SET_TO_NULL'\n      ) as NetAmount,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'\n      Source.BillingQuantity as BillingQuantity\n}\n",
+  "knowledge_ids_supplied": [
+    "2025:ANN:api_releaseState",
+    "2025:ANN:metadata_allowExtensions",
+    "2025:ANN:objectModel_foreignKey_association",
+    "2025:ANN:objectModel_text_association",
+    "2025:ANN:semantics_businessDate_at",
+    "2025:ANN:semantics_calendar_year",
+    "2025:ANN:semantics_currencyCode",
+    "2025:ANN:semantics_unitOfMeasure",
+    "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+    "ARCH_CUBE_ENTITY_PREFERENCE",
+    "AUTH_NO_SILENT_DISABLE",
+    "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+    "CAST_NO_CUKY_ARBITRARY",
+    "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+    "COMPAT_NO_DATASPHERE_OR_S3X",
+    "CUBE_AGING",
+    "CUBE_PARAMETERIZED",
+    "CUBE_RESTRICTED_MEASURES",
+    "CUBE_SNAPSHOT",
+    "CUBE_STANDARD",
+    "CURR_CONVERTED_TARGET_REF",
+    "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+    "DT_CURR_REQUIRES_CUKY_REF",
+    "DT_QUAN_REQUIRES_UNIT_REF",
+    "ERR_AGGREGATION_ON_RATIO",
+    "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+    "ERR_CAST_CUKY_NOT_SUPPORTED",
+    "ERR_DUPLICATE_ALIAS",
+    "ERR_DUPLICATE_KEY_GRAIN",
+    "ERR_GET_NUMERIC_VALUE_PARAM",
+    "ERR_MISSING_CURRENCY_REF",
+    "ERR_MISSING_PARAMETER_BINDING",
+    "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+    "ERR_NDIV0_UNKNOWN",
+    "ERR_SUM_ON_NON_ADDITIVE",
+    "ERR_TYPED_LITERAL_ZERO",
+    "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+    "EXPR_CASE_MEASURE_BRANCHES",
+    "EXPR_TYPED_LITERALS_REQUIRED",
+    "FUNC_CURRENCY_CONVERSION",
+    "FUNC_NO_NDIV0_IN_DDL",
+    "GRAIN_EXPLICIT_DECLARATION",
+    "NAMING_CUSTOMER_CUBE_CONVENTION",
+    "PARAM_DISPLAY_CURRENCY",
+    "PARAM_EXCHANGE_RATE_TYPE",
+    "PARAM_REPORTING_PERIOD_DEFERRAL",
+    "PARAM_SOURCE_FORWARDING"
+  ],
+  "knowledge_metrics": {
+    "relevant_supplied_count": 47,
+    "total_kb_rules": 50,
+    "filtered_out_deployment_errors": 2,
+    "active_registries": [
+      "aggregation",
+      "architecture",
+      "authorization",
+      "calculated_units",
+      "cast_compatibility",
+      "currency",
+      "data_types",
+      "expressions",
+      "functions",
+      "grain",
+      "naming",
+      "parameters",
+      "sap_release_compatibility",
+      "typed_literals"
+    ]
+  },
+  "selection_reasons": {
+    "templates": "Selected ['CUBE_STANDARD', 'CUBE_PARAMETERIZED', 'CUBE_AGING', 'CUBE_SNAPSHOT', 'CUBE_RESTRICTED_MEASURES'] for layer=CUBE, release=2025",
+    "object_type": "Resolved compatibility matrix for CUBE/VIEW_ENTITY",
+    "mandatory_rules_retained": 21,
+    "total_kb_rules_available": 50,
+    "filtered_out_deployment_errors": 2,
+    "conflicts_detected": 1
+  },
+  "authorization_policy": {
+    "check": "#CHECK"
+  },
+  "sac_requirements": [
+    "Consumption analytical query must use modern transient projection ('provider contract analytical_query') or classic ('@Analytics.query: true') syntax cleanly for SAC Live InA consumption."
+  ]
+}

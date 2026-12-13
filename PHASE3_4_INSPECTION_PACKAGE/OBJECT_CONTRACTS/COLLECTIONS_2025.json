@@ -1,0 +1,377 @@
+{
+  "ZI_BSID_B": {
+    "object_name": "ZI_BSID_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_ITEM",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "BSID"
+    ],
+    "required_source_fields": {
+      "BSID": [
+        "BUKRS",
+        "GJAHR",
+        "BUZEI",
+        "KUNNR",
+        "BELNR",
+        "NETDT"
+      ]
+    },
+    "required_output_aliases": [
+      "CompanyCode",
+      "FiscalYear",
+      "BUZEI",
+      "Customer",
+      "BELNR",
+      "DueDate",
+      "WAERS",
+      "OpenAmount"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CompanyCode": "CHAR",
+      "FiscalYear": "NUMC",
+      "BUZEI": "NUMC",
+      "Customer": "CHAR",
+      "BELNR": "CHAR",
+      "DueDate": "DATS",
+      "WAERS": "CUKY",
+      "OpenAmount": "CURR"
+    },
+    "keys": [
+      "CompanyCode",
+      "FiscalYear",
+      "BUZEI",
+      "Customer",
+      "BELNR"
+    ],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR, GJAHR, BUZEI)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "OpenAmount",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "OpenAmount"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_COLLECTIONS_COMP": {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "cds_layer": "COMPOSITE",
+    "object_type": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "ZI_BSID_B"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [
+      "CompanyCode",
+      "FiscalYear",
+      "BUZEI",
+      "Customer",
+      "BELNR",
+      "DueDate",
+      "WAERS",
+      "OpenAmount"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CompanyCode": "CHAR",
+      "FiscalYear": "NUMC",
+      "BUZEI": "NUMC",
+      "Customer": "CHAR",
+      "BELNR": "CHAR",
+      "DueDate": "DATS",
+      "WAERS": "CUKY",
+      "OpenAmount": "CURR"
+    },
+    "keys": [
+      "CompanyCode",
+      "FiscalYear",
+      "BUZEI",
+      "Customer",
+      "BELNR"
+    ],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR, GJAHR, BUZEI)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "OpenAmount",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "OpenAmount"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_COLLECTIONS_CUBE": {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "required_source_fields": {
+      "ZI_COLLECTIONS_COMP": [
+        "CompanyCode",
+        "FiscalYear",
+        "Customer",
+        "BELNR",
+        "BUZEI",
+        "DueDate"
+      ]
+    },
+    "required_output_aliases": [
+      "CompanyCode",
+      "FiscalYear",
+      "Customer",
+      "BELNR",
+      "BUZEI",
+      "AgingBucket",
+      "DueDate",
+      "WAERS",
+      "OpenAmount",
+      "DaysOverdue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CompanyCode": "CHAR",
+      "FiscalYear": "NUMC",
+      "Customer": "CHAR",
+      "BELNR": "CHAR",
+      "BUZEI": "NUMC",
+      "AgingBucket": "CHAR",
+      "DueDate": "DATS",
+      "WAERS": "CUKY",
+      "OpenAmount": "CURR",
+      "DaysOverdue": "INT4"
+    },
+    "keys": [
+      "CompanyCode",
+      "FiscalYear",
+      "Customer",
+      "BELNR",
+      "BUZEI"
+    ],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR, GJAHR, BUZEI)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "OpenAmount",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "OpenAmount",
+      "DaysOverdue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_AGING_BUCKET_BOUNDARIES",
+        "business_meaning": "Compute AgingBucket using approved day-overdue CASE boundaries as a categorical dimension alongside DaysOverdue.",
+        "rule_category": "AGING_BUCKET",
+        "required_source_fields": [
+          "DueDate",
+          "P_KeyDate"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CUBE",
+        "expected_expression_pattern": "case when dats_days_between(",
+        "functional_test_expectation": "AgingBucket maps overdue days into approved intervals ('Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days').",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZC_COLLECTIONS_Q": {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "cds_layer": "CONSUMPTION",
+    "object_type": "CONSUMPTION_QUERY",
+    "entity_type": "PROJECTION_VIEW",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "required_source_fields": {
+      "ZI_COLLECTIONS_CUBE": [
+        "CompanyCode",
+        "FiscalYear",
+        "Customer",
+        "BELNR",
+        "BUZEI",
+        "DueDate"
+      ]
+    },
+    "required_output_aliases": [
+      "CompanyCode",
+      "FiscalYear",
+      "Customer",
+      "BELNR",
+      "BUZEI",
+      "AgingBucket",
+      "DueDate",
+      "WAERS",
+      "OpenAmount",
+      "DaysOverdue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CompanyCode": "CHAR",
+      "FiscalYear": "NUMC",
+      "Customer": "CHAR",
+      "BELNR": "CHAR",
+      "BUZEI": "NUMC",
+      "AgingBucket": "CHAR",
+      "DueDate": "DATS",
+      "WAERS": "CUKY",
+      "OpenAmount": "CURR",
+      "DaysOverdue": "INT4"
+    },
+    "keys": [
+      "CompanyCode",
+      "FiscalYear",
+      "Customer",
+      "BELNR",
+      "BUZEI"
+    ],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR, GJAHR, BUZEI)",
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "currency_bindings": [
+      {
+        "measure_alias": "OpenAmount",
+        "currency_field": "WAERS",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {},
+    "parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_forwarding": {
+      "P_KeyDate": "$parameters.P_KeyDate"
+    },
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "OpenAmount",
+      "DaysOverdue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#NOT_ALLOWED",
+      "inherited_from": "ZI_COLLECTIONS_CUBE"
+    }
+  },
+  "ZDCL_COLLECTIONS": {
+    "object_name": "ZDCL_COLLECTIONS",
+    "cds_layer": "DCL",
+    "object_type": "DCL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2025",
+    "business_domain": "Collections",
+    "source_objects": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [],
+    "strict_aliases_only": false,
+    "output_data_types": {},
+    "keys": [],
+    "grain": "BSID(MANDT, BUKRS, KUNNR, BELNR, GJAHR, BUZEI)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "grant_select_on": "ZI_COLLECTIONS_CUBE",
+      "pfcg_object": "F_BKPF_BUK",
+      "auth_field": "BUKRS",
+      "pfcg_field": "CompanyCode"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "object_name": "ZI_BSID_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "OpenAmount",
+        "source_entity": "BSID",
+        "source_field": "DMBTR",
+        "source_expression": "Source.DMBTR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DMBTR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "OpenAmount",
+        "source_expression": "Source.OpenAmount",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OpenAmount"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "OpenAmount",
+        "source_expression": "Source.OpenAmount",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OpenAmount"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZDCL_COLLECTIONS",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

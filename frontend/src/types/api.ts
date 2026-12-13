@@ -20,9 +20,35 @@ export interface SAPStatusSummary {
   sap_package: string | null;
   sap_transport_request: string | null;
   gemini_configured: boolean;
+  gemini_status?: string;
+  gemini_metadata_authorized?: boolean;
+  allow_gemini_metadata?: boolean;
+  analysis_mode?: string;
   gemini_model: string;
   candidate_ports: Record<string, number>;
   missing_connection_fields: string[];
+  missing_sap_fields?: string[];
+  missing_gemini_fields?: string[];
+  env_file_status?: {
+    project_env_exists?: boolean;
+    env_file_exists?: boolean;
+    project_env_path?: string;
+    active_env_path?: string | null;
+    example_env_exists?: boolean;
+    example_env_path?: string;
+    env_example_path?: string;
+    cwd?: string;
+  };
+  configuration_instructions?: string[];
+}
+
+export interface GeminiConnectionResult {
+  connected: boolean;
+  status: string;
+  model: string;
+  missing_variables: string[];
+  message: string;
+  settings?: Record<string, unknown>;
 }
 
 export interface SAPConnectionResult {
@@ -339,3 +365,268 @@ export interface CreationActivationResult {
   eclipse_instructions: string[];
   diagnostics: Array<{ severity: string; message: string; line: number | null }>;
 }
+
+export interface TableInputParseResult {
+  raw_count: number;
+  valid_tables: string[];
+  invalid_tables: string[];
+  duplicates_removed: string[];
+}
+
+export interface ReleaseContext {
+  selected_release: "2023" | "2025";
+  detected_release: string;
+  sap_system_id: string;
+  sap_client: string;
+  sap_basis: string;
+  s4core: string;
+  support_package: string;
+  compatibility_status: string;
+  live_deployment_allowed: boolean;
+  mismatch_reason?: string | null;
+  evidence: string[];
+  verified_at: string;
+}
+
+export interface TableFieldMetadata {
+  field_name: string;
+  description: string;
+  is_key: boolean;
+  abap_data_type: string;
+  data_element: string;
+  domain: string;
+  provenance: string;
+}
+
+export interface TableMetadataRecord {
+  table_name: string;
+  description: string;
+  retrieval_status: "VERIFIED" | "NOT_FOUND" | "INCOMPLETE" | "FAILED" | "CACHED";
+  verification_status: string;
+  primary_keys: string[];
+  fields: TableFieldMetadata[];
+  existing_reusable_cds_views: string[];
+  error_message?: string | null;
+}
+
+export interface BatchTableExtractionResult {
+  submitted_count: number;
+  verified_count: number;
+  not_found_count: number;
+  incomplete_count: number;
+  failed_count: number;
+  tables: TableMetadataRecord[];
+}
+
+export interface TableSelectionItem {
+  table_name: string;
+  business_purpose: string;
+  classification: string;
+  relevance: string;
+  required_business_fields_available: string[];
+  kpis_supported: string[];
+  dimensions_supported: string[];
+  decision: string;
+  selection_reason: string;
+  rejection_reason?: string | null;
+  confidence: number;
+  proposed_usage: string;
+  reusable_cds_views: string[];
+}
+
+export interface TableSelectionResult {
+  selected_tables: string[];
+  rejected_tables: string[];
+  conditional_tables: string[];
+  unresolved_tables: string[];
+  items: TableSelectionItem[];
+  missing_business_info: string[];
+  requires_scope_expansion_approval: boolean;
+  warnings: string[];
+}
+
+export interface RelationshipEdge {
+  source_table: string;
+  target_table: string;
+  source_fields: string[];
+  target_fields: string[];
+  join_conditions: string[];
+  join_type: string;
+  association_name: string;
+  proposed_cardinality: string;
+  grain_impact: string;
+  duplicate_record_risk: string;
+}
+
+export interface RelationshipGraphResult {
+  nodes: string[];
+  edges: RelationshipEdge[];
+  disconnected_tables: string[];
+  circular_dependencies: string[][];
+  risks: Array<{ risk_type: string; severity: string; description: string; affected_tables: string[] }>;
+  has_blocking_risks: boolean;
+}
+
+export interface PlannedObjectSpec {
+  object_name: string;
+  object_type: string;
+  cds_layer: string;
+  business_purpose: string;
+  source_objects: string[];
+  dependencies: string[];
+  template_candidates: string[];
+}
+
+export interface MultiLayerArchitecturePlan {
+  plan_id: string;
+  plan_version: number;
+  selected_release: string;
+  objects: PlannedObjectSpec[];
+  dependency_graph: Record<string, string[]>;
+  topological_order: string[];
+  parameter_forwarding_matrix: Array<Record<string, unknown>>;
+  blocking_reasons: string[];
+  warnings: string[];
+  approved: boolean;
+  approval_hash?: string | null;
+}
+
+export interface GeneratedObjectArtifact {
+  object_name: string;
+  object_type: string;
+  cds_layer: string;
+  ddl_source: string;
+  source_hash: string;
+  source_objects: string[];
+  projected_fields: string[];
+  parameters: string[];
+  formulas: string[];
+  annotations_used: string[];
+  template_ids_used: string[];
+  dependencies: string[];
+  generation_decisions: string[];
+  warnings: string[];
+  generation_engine: string;
+}
+
+export interface SACVerificationResult {
+  query_name: string;
+  selected_release: string;
+  cds_query_generated: boolean;
+  static_analytical_validation_passed: boolean;
+  sap_syntax_validation_passed: boolean;
+  query_activated: boolean;
+  analytical_engine_execution_verified: boolean;
+  query_discoverability_verified: boolean;
+  sac_connection_available: boolean;
+  sac_query_retrieval_verified: boolean;
+  sac_kpi_results_verified: boolean;
+  overall_status: string;
+  exposure_mechanism: string;
+  odata_required: boolean;
+  checks: Array<{ check: string; status: string; detail: string }>;
+  manual_verification_steps: string[];
+  blockers: string[];
+  warnings: string[];
+}
+
+export interface WorkflowStage {
+  stage_id: string;
+  stage_label: string;
+  status: string;
+  can_continue?: boolean;
+  requires_user_input?: boolean;
+  requires_approval?: boolean;
+  blocking_errors?: string[];
+  warnings?: string[];
+  output?: Record<string, unknown>;
+  duration_ms?: number;
+}
+
+export interface WorkflowPreflightResult {
+  ready: boolean;
+  sap_ready: boolean;
+  gemini_ready: boolean;
+  require_llm: boolean;
+  blocking_reasons: string[];
+  missing_sap_fields: string[];
+  missing_gemini_fields: string[];
+  configuration_instructions: string[];
+  sap_connection: SAPConnectionResult;
+  release_context: Record<string, any>;
+  settings_summary: SAPStatusSummary;
+}
+
+export interface WorkflowSessionResponse {
+  workflow_id: string;
+  sap_release: "2023" | "2025";
+  basic_view_name: string;
+  available_tables: string[];
+  invalid_tables: string[];
+  business_requirement: string;
+  execution_mode?: string;
+  require_llm?: boolean;
+  current_stage: string;
+  overall_status: string;
+  stage_order: string[];
+  stages: Record<string, WorkflowStage>;
+  plan_version: number;
+  plan_approved: boolean;
+  approval_hash?: string | null;
+  deployment_approved: boolean;
+  context: Record<string, any>;
+}
+
+export interface KnowledgeExplorerResponse {
+  release: string;
+  layer_filter: string;
+  object_type_filter: string;
+  templates: Array<Record<string, any>>;
+  annotations: Array<Record<string, any>>;
+  consolidated_annotation_count: number;
+  formulas: Array<Record<string, any>>;
+  parameters: Array<Record<string, any>>;
+  functions: Array<Record<string, any>>;
+  data_types: Array<Record<string, any>>;
+  cast_matrix: Record<string, any>;
+  errors: Array<Record<string, any>>;
+  object_types: Array<Record<string, any>>;
+  reference_examples: Array<{ name: string; relative_path: string; size_bytes: number; preview: string }>;
+  external_archives_present: Record<string, boolean>;
+  offline_notice: string;
+}
+
+export interface ContextInspectorResponse {
+  workflow_id: string;
+  sap_release: string;
+  approval_hash?: string | null;
+  secrets_sanitized: boolean;
+  objects: Array<{
+    object_name: string;
+    cds_layer: string;
+    object_type: string;
+    generation_engine: string;
+    template_ids_used: string[];
+    knowledge_rules_used: string[];
+    sap_verified: boolean;
+    ddl_source: string;
+    prompt_preview: string;
+    generation_context: Record<string, any>;
+  }>;
+  validation_20_stage: Record<string, any>;
+  cross_layer_validation: Record<string, any>;
+  field_lineage: Array<Record<string, any>>;
+  kpi_lineage: Array<Record<string, any>>;
+  error_correction_attempts: Array<Record<string, any>>;
+}
+
+export interface OfflineLabFixture {
+  fixture_id: string;
+  title: string;
+  domain: string;
+  table_name: string;
+  business_requirement: string;
+  kpis: string[];
+  offline_only: boolean;
+}
+

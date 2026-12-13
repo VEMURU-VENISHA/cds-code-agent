@@ -1,0 +1,91 @@
+{
+  "workflow_id": "wf-f325d58f3c",
+  "overall_status": "PAUSED_GEMINI_QUOTA",
+  "artifact_count": 7,
+  "artifacts": [
+    {
+      "object_name": "ZI_VBRP_B",
+      "cds_layer": "BASIC",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 6821
+    },
+    {
+      "object_name": "ZI_KNA1_B",
+      "cds_layer": "BASIC",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 5280
+    },
+    {
+      "object_name": "ZI_MAKT_T",
+      "cds_layer": "TEXT",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 4426
+    },
+    {
+      "object_name": "ZI_TVKOT_T",
+      "cds_layer": "TEXT",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 4451
+    },
+    {
+      "object_name": "ZI_KNA1_D",
+      "cds_layer": "DIMENSION",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 4729
+    },
+    {
+      "object_name": "ZI_VBRK_B",
+      "cds_layer": "BASIC",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 0,
+      "tokens_total_across_attempts": 11632
+    },
+    {
+      "object_name": "ZI_SALES_AND_DISTRIBUTION_COMP",
+      "cds_layer": "COMPOSITE",
+      "generation_source": "GEMINI_3_8_FLASH",
+      "validation_result": "PASSED",
+      "correction_attempts": 2,
+      "tokens_total_across_attempts": 33317
+    }
+  ],
+  "ledger_entries": 16,
+  "telemetry": {
+    "total_requests": 4,
+    "executed_api_calls": 4,
+    "cumulative_requests": 16,
+    "prior_requests_preserved": 12,
+    "additional_requests_granted": 6,
+    "effective_max_requests": 18,
+    "prompt_token_count": 17321,
+    "candidates_token_count": 2792,
+    "thinking_token_count": 0,
+    "cached_token_count": 0,
+    "total_token_count": 20113,
+    "cumulative_token_count": 113111,
+    "total_duration_ms": 67261,
+    "rate_limit_errors": 1,
+    "max_requests_per_workflow": 18,
+    "max_tokens_per_workflow": 250000,
+    "returned_model_versions": [
+      "gemini-3.8-flash"
+    ]
+  },
+  "formula_audit": {
+    "items": []
+  },
+  "blocking_errors": [
+    "Gemini HTTP 429 / RESOURCE_EXHAUSTED after 1 attempt(s): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+  ]
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_INVENTORY_ANALYTICS_CUBE'
+@MappingRole: true
+define role ZDCL_INVENTORY_ANALYTICS {
+  grant select on ZI_INVENTORY_ANALYTICS_CUBE
+    where (Plant) = aspect pfcg_auth( M_MSEG_WWA, WERKS, actvt = '03' );
+}

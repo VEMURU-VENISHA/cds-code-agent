@@ -1,0 +1,320 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "NetRevenue",
+        "source_entity": "VBRP",
+        "source_field": "NETWR",
+        "source_expression": "Source.NETWR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NETWR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "NetRevenue",
+        "source_entity": "ZI_VBRP_B",
+        "source_field": "NetRevenue",
+        "source_expression": "Source.NetRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NetRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "NetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "NetRevenue",
+        "source_expression": "Source.NetRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NetRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "NetRevenueInDisplayCurrency",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "NetRevenueInDisplayCurrency",
+        "source_expression": "currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' )",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NetRevenue"
+          ],
+          [
+            "Source",
+            "WAERK"
+          ],
+          [
+            "Source",
+            "BillingDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "DisplayCurrency",
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "CurrentYearNetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "CurrentYearNetRevenue",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_CurrentYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BillingDate"
+          ],
+          [
+            "Source",
+            "NetRevenue"
+          ],
+          [
+            "Source",
+            "WAERK"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "DisplayCurrency",
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PreviousYearNetRevenue",
+        "source_entity": "ZI_SALES_COMP",
+        "source_field": "PreviousYearNetRevenue",
+        "source_expression": "case when substring( cast( Source.BillingDate as abap.char(8) ), 1, 4 ) = $parameters.P_PreviousYear then currency_conversion( amount => Source.NetRevenue, source_currency => Source.WAERK, target_currency => $parameters.P_DisplayCurrency, exchange_rate_date => Source.BillingDate, exchange_rate_type => $parameters.P_ExchangeRateType, error_handling => 'SET_TO_NULL' ) else cast( 0 as abap.curr(15,2) ) end",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BillingDate"
+          ],
+          [
+            "Source",
+            "NetRevenue"
+          ],
+          [
+            "Source",
+            "WAERK"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "DisplayCurrency",
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": [
+      {
+        "alias": "NetRevenueInDisplayCurrency",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "NetRevenueInDisplayCurrency",
+        "source_expression": "NetRevenueInDisplayCurrency",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "NetRevenueInDisplayCurrency"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "CurrentYearNetRevenue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "CurrentYearNetRevenue",
+        "source_expression": "CurrentYearNetRevenue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "CurrentYearNetRevenue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PreviousYearNetRevenue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "PreviousYearNetRevenue",
+        "source_expression": "PreviousYearNetRevenue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PreviousYearNetRevenue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "DISPLAY_CONVERTED",
+        "is_converted_currency": true,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "AverageInvoiceValue",
+        "source_entity": "ZI_SALES_PERFORMANCE_CUBE",
+        "source_field": "AverageInvoiceValue",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( NetRevenueInDisplayCurrency ), total => $projection.DistinctBillingDocumentCount )",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "NetRevenueInDisplayCurrency"
+        ],
+        "referenced_projection_fields": [
+          "DistinctBillingDocumentCount"
+        ],
+        "inferred_data_type": "DECFLOAT34",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "DisplayCurrency",
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#FORMULA",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

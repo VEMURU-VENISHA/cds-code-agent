@@ -1,0 +1,495 @@
+{
+  "phase": "PHASE_3_1_FINAL_SCOPE_AND_TECHNICAL_VERIFICATION",
+  "offline_mode": true,
+  "sap_s3d_reachable": false,
+  "sap_live_read_only": true,
+  "sac_connectivity_status": "OUT_OF_SCOPE",
+  "rsrt_workflow_requirement": "REMOVED_FROM_MANDATORY_WORKFLOW",
+  "gemini_verification": {
+    "gemini_key_configured": false,
+    "allow_gemini_metadata": true,
+    "gemini_metadata_authorized": true,
+    "status": "PENDING_GEMINI_KEY_OR_AUTH"
+  },
+  "reference_archives": {
+    "sales_performance_zip_found": false,
+    "collections_zip_found": false,
+    "status": "PENDING_OFFICIAL_ARCHIVES",
+    "detail": {
+      "found": {},
+      "missing": [
+        "Sales Performance-1.zip",
+        "Collections_Spec_Package.zip"
+      ],
+      "extraction_complete": false,
+      "note": "Awaiting archive files in project root or reference_archives/: ['Sales Performance-1.zip', 'Collections_Spec_Package.zip']. No reference fabrication performed.",
+      "imported_archives": []
+    }
+  },
+  "template_verification_summary": {
+    "total_templates": 47,
+    "total_template_release_pairs": 93,
+    "offline_validated_pairs": 93,
+    "sap_syntax_verified_count": 0,
+    "sap_activated_count": 0,
+    "activated_source_verified_count": 0,
+    "sac_status": "OUT_OF_SCOPE"
+  },
+  "formula_compiler_strategies": [
+    "BASIC_COMPOSITE_SQL",
+    "CUBE_EXPRESSION",
+    "CLASSIC_ANALYTICAL_QUERY",
+    "MODERN_ANALYTICAL_PROJECTION"
+  ],
+  "mutation_suites": {
+    "phase2_mutations": {
+      "total": 16,
+      "caught": 16,
+      "catch_rate": 100.0
+    },
+    "phase3_1_mutations": {
+      "total": 10,
+      "caught": 10,
+      "catch_rate": 100.0
+    }
+  },
+  "math_suite": {
+    "OFFLINE_MATH_ONLY": true,
+    "SAP_ANALYTICAL_ENGINE_VERIFIED": false,
+    "passed": true,
+    "checks": [
+      {
+        "name": "NetRevenue_2025_excl_cancelled_incl_returns_null",
+        "expected": 1300.0,
+        "actual": 1300.0,
+        "passed": true
+      },
+      {
+        "name": "BilledQuantity_2025",
+        "expected": 17.0,
+        "actual": 17.0,
+        "passed": true
+      },
+      {
+        "name": "DistinctInvoiceCount_2025",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "DistinctCustomerCount_2025",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "AverageInvoiceValue_2025",
+        "expected": 433.3333,
+        "actual": 433.3333,
+        "passed": true
+      },
+      {
+        "name": "AverageSellingPrice_2025_differs_from_AIV",
+        "expected": 76.4706,
+        "actual": 76.4706,
+        "passed": true
+      },
+      {
+        "name": "YoYGrowthPct_2025",
+        "expected": 30.0,
+        "actual": 30.0,
+        "passed": true
+      },
+      {
+        "name": "YoYGrowthZeroDenominatorSafe",
+        "expected": 0.0,
+        "actual": 0.0,
+        "passed": true
+      },
+      {
+        "name": "MarginPct_2025",
+        "expected": 40.0,
+        "actual": 40.0,
+        "passed": true
+      },
+      {
+        "name": "TargetVariance_2025",
+        "expected": 300.0,
+        "actual": 300.0,
+        "passed": true
+      },
+      {
+        "name": "WeightedAverageAmount_2025",
+        "expected": 575.0,
+        "actual": 575.0,
+        "passed": true
+      },
+      {
+        "name": "AgingBuckets_2025",
+        "expected": {
+          "NOT_DUE": 0.0,
+          "1_30": 1500.0,
+          "GT_30": -200.0
+        },
+        "actual": {
+          "NOT_DUE": 0.0,
+          "1_30": 1500.0,
+          "GT_30": -200.0
+        },
+        "passed": true
+      }
+    ]
+  },
+  "scenarios_5x2": {
+    "SALES_PERFORMANCE_2023": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_VBRP_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_VBRK_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_KNA1_DIM",
+          "layer": "DIMENSION"
+        },
+        {
+          "name": "ZI_MAKT_T",
+          "layer": "TEXT"
+        },
+        {
+          "name": "ZI_VBRP_FACT",
+          "layer": "COMPOSITE"
+        },
+        {
+          "name": "ZI_VBRP_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_VBRP_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_VBRP_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "SALES_PERFORMANCE_2025": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_VBRP_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_VBRK_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_KNA1_DIM",
+          "layer": "DIMENSION"
+        },
+        {
+          "name": "ZI_MAKT_T",
+          "layer": "TEXT"
+        },
+        {
+          "name": "ZI_VBRP_FACT",
+          "layer": "COMPOSITE"
+        },
+        {
+          "name": "ZI_VBRP_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_VBRP_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_VBRP_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "COLLECTIONS_2023": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_BSID_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_BSID_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_BSID_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_BSID_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "COLLECTIONS_2025": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_BSID_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_BSID_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_BSID_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_BSID_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "PROCUREMENT_2023": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_EKPO_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_EKKO_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_EKPO_FACT",
+          "layer": "COMPOSITE"
+        },
+        {
+          "name": "ZI_EKPO_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_EKPO_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_EKPO_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "PROCUREMENT_2025": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_EKPO_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_EKKO_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_EKPO_FACT",
+          "layer": "COMPOSITE"
+        },
+        {
+          "name": "ZI_EKPO_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_EKPO_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_EKPO_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "INVENTORY_2023": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_MBEW_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_MBEW_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_MBEW_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_MBEW_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "INVENTORY_2025": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_MBEW_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_MBEW_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_MBEW_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_MBEW_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "ACTUAL_VS_TARGET_2023": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_ZACTUAL_TGT_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_ZACTUAL_TGT_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_ZACTUAL_TGT_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_ZACTUAL_TGT_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    },
+    "ACTUAL_VS_TARGET_2025": {
+      "passed_20_stage": true,
+      "passed_cross_layer": true,
+      "sac_status": "OUT_OF_SCOPE",
+      "prompt_consistent": true,
+      "objects": [
+        {
+          "name": "ZI_ZACTUAL_TGT_B",
+          "layer": "BASIC"
+        },
+        {
+          "name": "ZI_ZACTUAL_TGT_CUBE",
+          "layer": "CUBE"
+        },
+        {
+          "name": "ZC_ZACTUAL_TGT_Q",
+          "layer": "CONSUMPTION"
+        },
+        {
+          "name": "Z_ZI_ZACTUAL_TGT_CUBE_DCL",
+          "layer": "DCL"
+        }
+      ]
+    }
+  },
+  "sample_sales_performance_sources": {
+    "SALES_PERFORMANCE_2023": {
+      "BASIC": {
+        "object_name": "ZI_VBRK_B",
+        "ddl_source": "@EndUserText.label: 'Header Basic View over VBRK'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_VBRK_B\n  as select from VBRK as Source\n{\n  key Source.VBELN as BillingDocument,\n      Source.KUNAG as Customer,\n      Source.FKDAT as BillingDate,\n      Source.VKORG as SalesOrganization\n}\n"
+      },
+      "DIMENSION": {
+        "object_name": "ZI_KNA1_DIM",
+        "ddl_source": "@EndUserText.label: 'Customer Analytical Dimension'\n@AccessControl.authorizationCheck: #CHECK\n@Analytics.dataCategory: #DIMENSION\n@ObjectModel.representativeKey: 'Customer'\n@VDM.viewType: #BASIC\ndefine view entity ZI_KNA1_DIM\n  as select from KNA1 as Source\n{\n  key Source.KUNNR as Customer,\n      Source.NAME1 as CustomerName,\n      Source.LAND1 as Country\n}\n"
+      },
+      "TEXT": {
+        "object_name": "ZI_MAKT_T",
+        "ddl_source": "@EndUserText.label: 'Material Language-Dependent Text'\n@AccessControl.authorizationCheck: #CHECK\n@ObjectModel.dataCategory: #TEXT\n@VDM.viewType: #BASIC\n@ObjectModel.representativeKey: 'Language'\ndefine view entity ZI_MAKT_T\n  as select from MAKT as Source\n{\n  key Source.MATNR as Material,\n  @Semantics.language: true\n  key Source.SPRAS as Language,\n      @Semantics.text: true\n      Source.MAKTX as MaterialName\n}\n"
+      },
+      "COMPOSITE": {
+        "object_name": "ZI_VBRP_FACT",
+        "ddl_source": "@EndUserText.label: 'Composite Fact joining ZI_VBRP_B and ZI_VBRK_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_VBRP_FACT\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_B as Source\n  inner join ZI_VBRK_B as Header\n    on Source.BillingDocument = Header.BillingDocument\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Header.Customer as Customer,\n      Header.BillingDate as BillingDate,\n      Header.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity\n}\nwhere BillingDate <= $parameters.P_KeyDate\n"
+      },
+      "CUBE": {
+        "object_name": "ZI_VBRP_CUBE",
+        "ddl_source": "@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_VBRP_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_FACT( P_KeyDate : $parameters.P_KeyDate ) as Source\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Source.Customer as Customer,\n      Source.BillingDate as BillingDate,\n      Source.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      ( Source.NetRevenue - Source.CostAmount ) as GrossProfit\n}\n"
+      },
+      "CONSUMPTION": {
+        "object_name": "ZC_VBRP_Q",
+        "ddl_source": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_VBRP_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_VBRP_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocumentItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  TransactionCurrency,\n  SalesUnit,\n  @EndUserText.label: 'Calculated Price Unit'\n  virtual CalcPriceUnit : dd_cds_calculated_unit,\n  @EndUserText.label: 'Percent Unit'\n  cast( '%' as abap.unit( 3 ) ) as PercentUnit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  NetRevenue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  CostAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  BilledQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  GrossProfit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['Customer'] }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageSellingPrice'\n  @Aggregation.default: #FORMULA\n  @Semantics.quantity.unitOfMeasure: 'CalcPriceUnit'\n  ratio_of( portion => curr_to_decfloat_amount( NetRevenue ), total => BilledQuantity ) as AverageSellingPrice,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'GrossMarginPct'\n  @Aggregation.default: #FORMULA\n  @Semantics.quantity.unitOfMeasure: 'PercentUnit'\n  ratio_of( portion => curr_to_decfloat_amount( NetRevenue ) - curr_to_decfloat_amount( CostAmount ), total => curr_to_decfloat_amount( NetRevenue ) ) * 100 as GrossMarginPct\n}\n"
+      },
+      "DCL": {
+        "object_name": "Z_ZI_VBRP_CUBE_DCL",
+        "ddl_source": "@EndUserText.label: 'Access Control for ZI_VBRP_CUBE'\n@MappingRole: true\ndefine role Z_ZI_VBRP_CUBE_DCL {\n  grant select on ZI_VBRP_CUBE\n    where inheriting conditions from entity;\n}\n"
+      }
+    },
+    "SALES_PERFORMANCE_2025": {
+      "BASIC": {
+        "object_name": "ZI_VBRK_B",
+        "ddl_source": "@EndUserText.label: 'Header Basic View over VBRK'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #BASIC\ndefine view entity ZI_VBRK_B\n  as select from VBRK as Source\n{\n  key Source.VBELN as BillingDocument,\n      Source.KUNAG as Customer,\n      Source.FKDAT as BillingDate,\n      Source.VKORG as SalesOrganization\n}\n"
+      },
+      "DIMENSION": {
+        "object_name": "ZI_KNA1_DIM",
+        "ddl_source": "@EndUserText.label: 'Customer Analytical Dimension'\n@AccessControl.authorizationCheck: #CHECK\n@Analytics.dataCategory: #DIMENSION\n@ObjectModel.representativeKey: 'Customer'\n@VDM.viewType: #BASIC\ndefine view entity ZI_KNA1_DIM\n  as select from KNA1 as Source\n{\n  key Source.KUNNR as Customer,\n      Source.NAME1 as CustomerName,\n      Source.LAND1 as Country\n}\n"
+      },
+      "TEXT": {
+        "object_name": "ZI_MAKT_T",
+        "ddl_source": "@EndUserText.label: 'Material Language-Dependent Text'\n@AccessControl.authorizationCheck: #CHECK\n@ObjectModel.dataCategory: #TEXT\n@VDM.viewType: #BASIC\n@ObjectModel.representativeKey: 'Language'\ndefine view entity ZI_MAKT_T\n  as select from MAKT as Source\n{\n  key Source.MATNR as Material,\n  @Semantics.language: true\n  key Source.SPRAS as Language,\n      @Semantics.text: true\n      Source.MAKTX as MaterialName\n}\n"
+      },
+      "COMPOSITE": {
+        "object_name": "ZI_VBRP_FACT",
+        "ddl_source": "@EndUserText.label: 'Composite Fact joining ZI_VBRP_B and ZI_VBRK_B'\n@AccessControl.authorizationCheck: #CHECK\n@AbapCatalog.viewEnhancementCategory: [#NONE]\n@VDM.viewType: #COMPOSITE\ndefine view entity ZI_VBRP_FACT\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_B as Source\n  inner join ZI_VBRK_B as Header\n    on Source.BillingDocument = Header.BillingDocument\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Header.Customer as Customer,\n      Header.BillingDate as BillingDate,\n      Header.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity\n}\nwhere BillingDate <= $parameters.P_KeyDate\n"
+      },
+      "CUBE": {
+        "object_name": "ZI_VBRP_CUBE",
+        "ddl_source": "@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@AccessControl.authorizationCheck: #CHECK\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@Analytics.internalName: #LOCAL\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity ZI_VBRP_CUBE\n  with parameters\n    P_KeyDate : abap.dats\n  as select from ZI_VBRP_FACT( P_KeyDate : $parameters.P_KeyDate ) as Source\n{\n  key Source.BillingDocument as BillingDocument,\n  key Source.BillingDocumentItem as BillingDocumentItem,\n      Source.Material as Material,\n      Source.Customer as Customer,\n      Source.BillingDate as BillingDate,\n      Source.SalesOrganization as SalesOrganization,\n      @Semantics.currencyCode: true\n      Source.TransactionCurrency as TransactionCurrency,\n      @Semantics.unitOfMeasure: true\n      Source.SalesUnit as SalesUnit,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.NetRevenue as NetRevenue,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      Source.CostAmount as CostAmount,\n      @Aggregation.default: #SUM\n      @Semantics.quantity.unitOfMeasure: 'SalesUnit'\n      Source.BilledQuantity as BilledQuantity,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: 'TransactionCurrency'\n      ( Source.NetRevenue - Source.CostAmount ) as GrossProfit\n}\n"
+      },
+      "CONSUMPTION": {
+        "object_name": "ZC_VBRP_Q",
+        "ddl_source": "@AccessControl.authorizationCheck: #NOT_ALLOWED\n@EndUserText.label: 'Analyze Sales Net Revenue, Cost Amount, Gross Profit, Gross '\n@VDM.viewType: #CONSUMPTION\n@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]\ndefine transient view entity ZC_VBRP_Q\n  provider contract analytical_query\n  with parameters\n    P_KeyDate : abap.dats\n  as projection on ZI_VBRP_CUBE( P_KeyDate : $parameters.P_KeyDate )\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocument,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDocumentItem,\n  @AnalyticsDetails.query.axis: #ROWS\n  Material,\n  @AnalyticsDetails.query.axis: #ROWS\n  Customer,\n  @AnalyticsDetails.query.axis: #ROWS\n  BillingDate,\n  @AnalyticsDetails.query.axis: #ROWS\n  SalesOrganization,\n  TransactionCurrency,\n  SalesUnit,\n  @EndUserText.label: 'Calculated Price Unit'\n  virtual CalcPriceUnit : dd_cds_calculated_unit,\n  @EndUserText.label: 'Percent Unit'\n  cast( '%' as abap.unit( 3 ) ) as PercentUnit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  NetRevenue,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  CostAmount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  BilledQuantity,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  GrossProfit,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'DistinctCustomerCount'\n  @Aggregation.default: #FORMULA\n  @AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['Customer'] }]\n  cast( 1 as abap.int4 ) as DistinctCustomerCount,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'AverageSellingPrice'\n  @Aggregation.default: #FORMULA\n  @Semantics.quantity.unitOfMeasure: 'CalcPriceUnit'\n  ratio_of( portion => curr_to_decfloat_amount( NetRevenue ), total => BilledQuantity ) as AverageSellingPrice,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @EndUserText.label: 'GrossMarginPct'\n  @Aggregation.default: #FORMULA\n  @Semantics.quantity.unitOfMeasure: 'PercentUnit'\n  ratio_of( portion => curr_to_decfloat_amount( NetRevenue ) - curr_to_decfloat_amount( CostAmount ), total => curr_to_decfloat_amount( NetRevenue ) ) * 100 as GrossMarginPct\n}\n"
+      },
+      "DCL": {
+        "object_name": "Z_ZI_VBRP_CUBE_DCL",
+        "ddl_source": "@EndUserText.label: 'Access Control for ZI_VBRP_CUBE'\n@MappingRole: true\ndefine role Z_ZI_VBRP_CUBE_DCL {\n  grant select on ZI_VBRP_CUBE\n    where inheriting conditions from entity;\n}\n"
+      }
+    }
+  }
+}

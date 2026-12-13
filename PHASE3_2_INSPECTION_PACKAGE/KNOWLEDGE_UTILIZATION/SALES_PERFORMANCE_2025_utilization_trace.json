@@ -1,0 +1,2977 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "prompt_char_length": 29021,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 33,
+      "supplied_and_applied_count": 5,
+      "knowledge_ids_supplied": [
+        "2025:ANN:api_releaseState",
+        "2025:ANN:metadata_allowExtensions",
+        "2025:ANN:objectModel_foreignKey_association",
+        "2025:ANN:objectModel_text_association",
+        "2025:ANN:semantics_businessDate_at",
+        "2025:ANN:semantics_calendar_year",
+        "2025:ANN:semantics_currencyCode",
+        "2025:ANN:semantics_unitOfMeasure",
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+        "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+        "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+        "ANN_FIELD_SEMANTICS_UNIT_CODE",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_IGNORE_PROPAGATED",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "BASIC_ITEM",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_IGNORE_PROPAGATED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_UNIT_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "prompt_char_length": 28751,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 33,
+      "supplied_and_applied_count": 3,
+      "knowledge_ids_supplied": [
+        "2025:ANN:api_releaseState",
+        "2025:ANN:metadata_allowExtensions",
+        "2025:ANN:objectModel_foreignKey_association",
+        "2025:ANN:objectModel_text_association",
+        "2025:ANN:semantics_businessDate_at",
+        "2025:ANN:semantics_calendar_year",
+        "2025:ANN:semantics_currencyCode",
+        "2025:ANN:semantics_unitOfMeasure",
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+        "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+        "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+        "ANN_FIELD_SEMANTICS_UNIT_CODE",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_IGNORE_PROPAGATED",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "BASIC_HEADER",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_IGNORE_PROPAGATED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_UNIT_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "prompt_char_length": 27918,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 33,
+      "supplied_and_applied_count": 3,
+      "knowledge_ids_supplied": [
+        "2025:ANN:api_releaseState",
+        "2025:ANN:metadata_allowExtensions",
+        "2025:ANN:objectModel_foreignKey_association",
+        "2025:ANN:objectModel_text_association",
+        "2025:ANN:semantics_businessDate_at",
+        "2025:ANN:semantics_calendar_year",
+        "2025:ANN:semantics_currencyCode",
+        "2025:ANN:semantics_unitOfMeasure",
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+        "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+        "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+        "ANN_FIELD_SEMANTICS_UNIT_CODE",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_IGNORE_PROPAGATED",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "BASIC_MASTER_DATA",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_IGNORE_PROPAGATED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_UNIT_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "prompt_char_length": 28024,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 27,
+      "supplied_and_applied_count": 3,
+      "knowledge_ids_supplied": [
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_TEXT_CATEGORY",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY",
+        "TEXT_LANGUAGE_DEPENDENT"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_TEXT_CATEGORY",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "prompt_char_length": 28036,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 27,
+      "supplied_and_applied_count": 3,
+      "knowledge_ids_supplied": [
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_TEXT_CATEGORY",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY",
+        "TEXT_LANGUAGE_DEPENDENT"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_TEXT_CATEGORY",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "prompt_char_length": 28207,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 32,
+      "supplied_and_applied_count": 3,
+      "knowledge_ids_supplied": [
+        "2025:ANN:objectModel_foreignKey_association",
+        "2025:ANN:objectModel_text_association",
+        "2025:ANN:semantics_calendar_year",
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_DIMENSION_CATEGORY",
+        "ANN_FIELD_FOREIGN_KEY_ASSOC",
+        "ANN_FIELD_TEXT_ASSOC",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ANALYTICS_INTERNAL_NAME",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DIMENSION_STANDARD",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ANALYTICS_INTERNAL_NAME",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_FOREIGN_KEY_ASSOC",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_TEXT_ASSOC",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_DIMENSION_CATEGORY",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "prompt_char_length": 32062,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 35,
+      "supplied_and_applied_count": 5,
+      "knowledge_ids_supplied": [
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_FOREIGN_KEY_ASSOC",
+        "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+        "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+        "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+        "ANN_FIELD_SEMANTICS_UNIT_CODE",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_IGNORE_PROPAGATED",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ANN_HEADER_VIEW_ENHANCEMENT",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "COMPOSITE_JOIN",
+        "COMPOSITE_PARAMETERIZED",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_IGNORE_PROPAGATED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VIEW_ENHANCEMENT",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_UNIT_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_FOREIGN_KEY_ASSOC",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "prompt_char_length": 36215,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 43,
+      "supplied_and_applied_count": 6,
+      "knowledge_ids_supplied": [
+        "2025:ANN:api_releaseState",
+        "2025:ANN:metadata_allowExtensions",
+        "2025:ANN:objectModel_foreignKey_association",
+        "2025:ANN:objectModel_text_association",
+        "2025:ANN:semantics_businessDate_at",
+        "2025:ANN:semantics_calendar_year",
+        "2025:ANN:semantics_currencyCode",
+        "2025:ANN:semantics_unitOfMeasure",
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_AGGREGATION_DEFAULT",
+        "ANN_FIELD_FOREIGN_KEY_ASSOC",
+        "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+        "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+        "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+        "ANN_FIELD_SEMANTICS_UNIT_CODE",
+        "ANN_FIELD_TEXT_ASSOC",
+        "ANN_HEADER_ACCESS_CONTROL",
+        "ANN_HEADER_ANALYTICS_CUBE",
+        "ANN_HEADER_ANALYTICS_INTERNAL_NAME",
+        "ANN_HEADER_ENDUSERTEXT_LABEL",
+        "ANN_HEADER_IGNORE_PROPAGATED",
+        "ANN_HEADER_OBJECTMODEL_CAPABILITIES_CUBE",
+        "ANN_HEADER_OBJECTMODEL_MODELING_PATTERN_CUBE",
+        "ANN_HEADER_USAGETYPE",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ANN_HEADER_VIEW_ENHANCEMENT",
+        "ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",
+        "ANN_PARAM_ENVIRONMENT_SYSTEM_FIELD",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CUBE_CURRENCY_CONVERSION",
+        "CUBE_PARAMETERIZED",
+        "CUBE_RESTRICTED_MEASURES",
+        "CUBE_STANDARD",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_ENDUSERTEXT_LABEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ANALYTICS_CUBE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ANALYTICS_INTERNAL_NAME",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_OBJECTMODEL_MODELING_PATTERN_CUBE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_OBJECTMODEL_CAPABILITIES_CUBE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_ACCESS_CONTROL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_IGNORE_PROPAGATED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_USAGETYPE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_HEADER_VIEW_ENHANCEMENT",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_AGGREGATION_DEFAULT",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_AMOUNT_CURR",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_QUAN_UNIT",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_CURRENCY_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_SEMANTICS_UNIT_CODE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_FOREIGN_KEY_ASSOC",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_TEXT_ASSOC",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_PARAM_ENVIRONMENT_SYSTEM_FIELD",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "prompt_char_length": 35869,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 32,
+      "supplied_and_applied_count": 5,
+      "knowledge_ids_supplied": [
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ANN_FIELD_AGGREGATION_FORMULA_PAIR",
+        "ANN_FIELD_EXCEPTION_AGGREGATION_DISTINCT",
+        "ANN_FUTURE_CONSUMPTION_BOUNDARY",
+        "ANN_HEADER_VDM_VIEWTYPE",
+        "ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",
+        "ANN_PARAM_ENVIRONMENT_SYSTEM_FIELD",
+        "ANN_TRANSIENT_QUERY_AUTH_NOT_ALLOWED",
+        "ANN_TRANSIENT_QUERY_OBJECTMODEL",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CONSUMPTION_DISTINCT_COUNT",
+        "CONSUMPTION_FORMULA_MEASURES",
+        "CONSUMPTION_PARAMETERIZED_QUERY",
+        "CONSUMPTION_TIME_COMPARISON",
+        "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "ANN_HEADER_VDM_VIEWTYPE",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FUTURE_CONSUMPTION_BOUNDARY",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "ANN_TRANSIENT_QUERY_AUTH_NOT_ALLOWED",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_TRANSIENT_QUERY_OBJECTMODEL",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_AGGREGATION_FORMULA_PAIR",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_FIELD_EXCEPTION_AGGREGATION_DISTINCT",
+          "registry": "annotations",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "SUPPLIED_AND_APPLIED"
+        },
+        {
+          "knowledge_id": "ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ANN_PARAM_ENVIRONMENT_SYSTEM_FIELD",
+          "registry": "annotations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": true,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  },
+  {
+    "object_name": "ZDCL_ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "DCL",
+    "prompt_char_length": 26308,
+    "prompt_consistent": true,
+    "prompt_issues": [],
+    "knowledge_utilization": {
+      "total_mandatory_traced": 24,
+      "supplied_and_applied_count": 0,
+      "knowledge_ids_supplied": [
+        "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+        "ARCH_CUBE_ENTITY_PREFERENCE",
+        "ASSOC_VERIFY_TARGET_AND_KEYS",
+        "AUTH_NO_SILENT_DISABLE",
+        "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+        "CAST_NO_CUKY_ARBITRARY",
+        "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+        "COMPAT_NO_DATASPHERE_OR_S3X",
+        "CURR_CONVERTED_TARGET_REF",
+        "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+        "DCL_PFCG_AUTHORIZATION",
+        "DT_CURR_REQUIRES_CUKY_REF",
+        "DT_QUAN_REQUIRES_UNIT_REF",
+        "ERR_AGGREGATION_ON_RATIO",
+        "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+        "ERR_CALC_UNIT_REF_ONCE",
+        "ERR_CASE_MEASURE_BRANCH",
+        "ERR_CAST_CUKY_NOT_SUPPORTED",
+        "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+        "ERR_DUPLICATE_ALIAS",
+        "ERR_DUPLICATE_KEY_GRAIN",
+        "ERR_GET_NUMERIC_VALUE_PARAM",
+        "ERR_INVALID_ASSOC_EXPOSURE",
+        "ERR_INVALID_OBJECT_NAME",
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_PARAMETER_BINDING",
+        "ERR_MISSING_PARAM_FORWARDING_RUNTIME",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_NDIV0_UNKNOWN",
+        "ERR_PERCENTAGEUNIT_NOT_FOUND",
+        "ERR_SAP_CSRF_FAILURE",
+        "ERR_SAP_ETAG_CONFLICT",
+        "ERR_SUM_ON_NON_ADDITIVE",
+        "ERR_TYPED_LITERAL_ZERO",
+        "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+        "EXPR_CASE_MEASURE_BRANCHES",
+        "EXPR_TYPED_LITERALS_REQUIRED",
+        "FUNC_CURRENCY_CONVERSION",
+        "FUNC_NO_NDIV0_IN_DDL",
+        "GRAIN_EXPLICIT_DECLARATION",
+        "JOIN_PREVENT_ROW_MULTIPLICATION",
+        "NAMING_CUSTOMER_CUBE_CONVENTION",
+        "PARAM_DISPLAY_CURRENCY",
+        "PARAM_EXCHANGE_RATE_TYPE",
+        "PARAM_REPORTING_PERIOD_DEFERRAL",
+        "PARAM_SOURCE_FORWARDING",
+        "QUAN_UNIT_COMPATIBILITY"
+      ],
+      "traces": [
+        {
+          "knowledge_id": "PARAM_DISPLAY_CURRENCY",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_EXCHANGE_RATE_TYPE",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_REPORTING_PERIOD_DEFERRAL",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "PARAM_SOURCE_FORWARDING",
+          "registry": "parameters",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "DT_CURR_REQUIRES_CUKY_REF",
+          "registry": "data_types",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "DT_QUAN_REQUIRES_UNIT_REF",
+          "registry": "data_types",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "CAST_NO_CUKY_ARBITRARY",
+          "registry": "cast_compatibility",
+          "in_prompt": true,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "SUPPLIED_AS_CONSTRAINT"
+        },
+        {
+          "knowledge_id": "CAST_NO_DIRECT_CURR_TO_DECFLOAT34",
+          "registry": "cast_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_NO_NDIV0_IN_DDL",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "FUNC_CURRENCY_CONVERSION",
+          "registry": "functions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_TYPED_LITERALS_REQUIRED",
+          "registry": "typed_literals",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "EXPR_CASE_MEASURE_BRANCHES",
+          "registry": "expressions",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_CONVERTED_TARGET_REF",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CURR_NO_MIXED_SUM_WITHOUT_KEY",
+          "registry": "currency",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "QUAN_UNIT_COMPATIBILITY",
+          "registry": "quantity",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "CALC_UNIT_NO_UNVERIFIED_SYNTHETIC",
+          "registry": "calculated_units",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AGG_NO_SUM_ON_RATIOS_OR_IDS",
+          "registry": "aggregation",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+          "registry": "architecture",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "ASSOC_VERIFY_TARGET_AND_KEYS",
+          "registry": "associations",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "JOIN_PREVENT_ROW_MULTIPLICATION",
+          "registry": "joins",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "GRAIN_EXPLICIT_DECLARATION",
+          "registry": "grain",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "AUTH_NO_SILENT_DISABLE",
+          "registry": "authorization",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+          "registry": "naming",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        },
+        {
+          "knowledge_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+          "registry": "sap_release_compatibility",
+          "in_prompt": false,
+          "syntax_observed_in_ddl": false,
+          "evidence_status": "UNUSED"
+        }
+      ]
+    }
+  }
+]

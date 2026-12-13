@@ -1,0 +1,797 @@
+{
+  "ZI_ZACTUAL_TGT_B": {
+    "object_name": "ZI_ZACTUAL_TGT_B",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZACTUAL_TGT",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZACTUAL_TGT"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "VKORG",
+        "source_expression": "Source.VKORG",
+        "referenced_qualified": [
+          [
+            "Source",
+            "VKORG"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "KUNNR",
+        "source_expression": "Source.KUNNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "KUNNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "WAERK",
+        "source_expression": "Source.WAERK",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERK"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "ACTUAL_AMT",
+        "source_expression": "Source.ACTUAL_AMT",
+        "referenced_qualified": [
+          [
+            "Source",
+            "ACTUAL_AMT"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "TARGET_AMT",
+        "source_expression": "Source.TARGET_AMT",
+        "referenced_qualified": [
+          [
+            "Source",
+            "TARGET_AMT"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "SalesOrganization",
+      "Customer",
+      "WAERK",
+      "ActualRevenue",
+      "TargetRevenue"
+    ],
+    "keys": [
+      "SalesOrganization",
+      "Customer"
+    ],
+    "currency_references": [
+      "WAERK"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_ACTUAL_TGT_COMP": {
+    "object_name": "ZI_ACTUAL_TGT_COMP",
+    "cds_layer": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_ZACTUAL_TGT_B",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_ZACTUAL_TGT_B"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "SalesOrganization",
+        "source_expression": "Source.SalesOrganization",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SalesOrganization"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "Customer",
+        "source_expression": "Source.Customer",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Customer"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "WAERK",
+        "source_expression": "Source.WAERK",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERK"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "ActualRevenue",
+        "source_expression": "Source.ActualRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "ActualRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "TargetRevenue",
+        "source_expression": "Source.TargetRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "TargetRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "SalesOrganization",
+      "Customer",
+      "WAERK",
+      "ActualRevenue",
+      "TargetRevenue"
+    ],
+    "keys": [
+      "SalesOrganization",
+      "Customer"
+    ],
+    "currency_references": [
+      "WAERK"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_ACTUAL_TGT_CUBE": {
+    "object_name": "ZI_ACTUAL_TGT_CUBE",
+    "cds_layer": "CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_ACTUAL_TGT_COMP",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_ACTUAL_TGT_COMP"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "SalesOrganization",
+        "source_expression": "Source.SalesOrganization",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SalesOrganization"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "Customer",
+        "source_expression": "Source.Customer",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Customer"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "WAERK",
+        "source_expression": "Source.WAERK",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERK"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "ActualRevenue",
+        "source_expression": "Source.ActualRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "ActualRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "TargetRevenue",
+        "source_expression": "Source.TargetRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "TargetRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "RevenueVariance",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "RevenueVariance",
+        "source_expression": "Source.ActualRevenue - Source.TargetRevenue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "ActualRevenue"
+          ],
+          [
+            "Source",
+            "TargetRevenue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "WAERK",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "SalesOrganization",
+      "Customer",
+      "WAERK",
+      "ActualRevenue",
+      "TargetRevenue",
+      "RevenueVariance"
+    ],
+    "keys": [
+      "SalesOrganization",
+      "Customer"
+    ],
+    "currency_references": [
+      "WAERK"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZC_ACTUAL_TGT_Q": {
+    "object_name": "ZC_ACTUAL_TGT_Q",
+    "cds_layer": "CONSUMPTION",
+    "entity_type": "PROJECTION_VIEW",
+    "primary_source": "ZI_ACTUAL_TGT_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_ACTUAL_TGT_CUBE"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "SalesOrganization",
+        "source_expression": "SalesOrganization",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "SalesOrganization"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "Customer",
+        "source_expression": "Customer",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "Customer"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "WAERK",
+        "source_expression": "WAERK",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "WAERK"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PercentUnit",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "PercentUnit",
+        "source_expression": "cast( '%' as abap.unit( 3 ) )",
+        "referenced_qualified": [],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNIT",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "ActualRevenue",
+        "source_expression": "ActualRevenue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "ActualRevenue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "TargetRevenue",
+        "source_expression": "TargetRevenue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "TargetRevenue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "RevenueVariance",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "RevenueVariance",
+        "source_expression": "RevenueVariance",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "RevenueVariance"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "TargetAttainmentPercentage",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "TargetAttainmentPercentage",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( ActualRevenue ), total => curr_to_decfloat_amount( TargetRevenue ) ) * 100",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "ActualRevenue",
+          "TargetRevenue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "DECFLOAT34",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": "PercentUnit",
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#FORMULA",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "SalesOrganization",
+      "Customer",
+      "WAERK",
+      "PercentUnit",
+      "ActualRevenue",
+      "TargetRevenue",
+      "RevenueVariance",
+      "TargetAttainmentPercentage"
+    ],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#NOT_ALLOWED",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZDCL_ACTUAL_TGT": {
+    "object_name": "ZDCL_ACTUAL_TGT",
+    "cds_layer": "DCL",
+    "entity_type": "ACCESS_CONTROL",
+    "primary_source": "ZI_ACTUAL_TGT_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_ACTUAL_TGT_CUBE"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [],
+    "exposed_fields": [],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "UNKNOWN",
+    "dcl_role_name": "ZDCL_ACTUAL_TGT",
+    "dcl_grant_target": "ZI_ACTUAL_TGT_CUBE",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "V_VBAK_VKO",
+    "dcl_pfcg_fields": [
+      "SalesOrganization"
+    ],
+    "dcl_auth_fields": [
+      "VKORG"
+    ],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  }
+}

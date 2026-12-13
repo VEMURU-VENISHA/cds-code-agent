@@ -1,0 +1,1353 @@
+{
+  "workflow_id": "wf-7704aca67f",
+  "approved_plan_hash": "fba41523f6d470f5e2a693123da40f1f16d1123f62bb0d4d3faf2a54459f5679",
+  "selected_release": "2023",
+  "object_type_spec": {
+    "object_type": "BASIC_VIEW",
+    "cds_layer": "BASIC",
+    "supported_definition_syntax": "define view entity <NAME> [with parameters ...] as select from <SAP_TABLE> [association ...]",
+    "supported_source_types": [
+      "SAP_DDIC_TABLE",
+      "SAP_DDIC_VIEW"
+    ],
+    "allowed_annotations": [
+      "@EndUserText.label",
+      "@VDM.viewType: #BASIC",
+      "@AccessControl.authorizationCheck",
+      "@Metadata.ignorePropagatedAnnotations",
+      "@AbapCatalog.viewEnhancementCategory",
+      "@ObjectModel.usageType",
+      "@Semantics.amount.currencyCode",
+      "@Semantics.currencyCode",
+      "@Semantics.quantity.unitOfMeasure",
+      "@Semantics.unitOfMeasure",
+      "@ObjectModel.foreignKey.association",
+      "@ObjectModel.text.association",
+      "@AnalyticsDetails.query"
+    ],
+    "forbidden_annotations": [
+      "@Analytics.dataCategory: #CUBE",
+      "@Analytics.query: true",
+      "@OData.publish",
+      "@Datasphere.*"
+    ],
+    "parameter_support": true,
+    "association_support": true,
+    "join_support": true,
+    "union_support": false,
+    "expression_support": [
+      "FIELD_PROJECTION",
+      "ALIAS",
+      "CASE",
+      "SAFE_CAST",
+      "DATE_FUNC",
+      "STRING_FUNC"
+    ],
+    "aggregation_support": false,
+    "formula_support": [
+      "SQL_EXPRESSION_ONLY"
+    ],
+    "authorization_behavior": "@AccessControl.authorizationCheck: #CHECK with source DCL where applicable.",
+    "analytical_consumption_behavior": "Not directly consumed in SAC; feeds Cube/Composite/Dimension.",
+    "release_support": {
+      "2023": "SUPPORTED",
+      "2025": "SUPPORTED"
+    },
+    "evidence_status": "DOCUMENTATION_VERIFIED"
+  },
+  "object_spec": {
+    "object_name": "ZI_KNA1_B",
+    "object_type": "BASIC_MASTER_DATA",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "business_purpose": "Basic master-data view for KNA1",
+    "source_objects": [
+      "KNA1"
+    ],
+    "projected_fields": [],
+    "keys": [
+      {
+        "source_alias": null,
+        "source_field": "KUNNR",
+        "target_alias": "KUNNR",
+        "data_type": "CHAR",
+        "is_key": true,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      }
+    ],
+    "dimensions": [
+      {
+        "source_alias": null,
+        "source_field": "NAME1",
+        "target_alias": "CustomerName",
+        "data_type": "CHAR",
+        "is_key": false,
+        "foreign_key_association": null,
+        "text_association": null,
+        "label": null,
+        "annotations": []
+      }
+    ],
+    "currency_references": [],
+    "quantity_references": [],
+    "measures": [],
+    "calculations": [],
+    "joins": [],
+    "associations": [],
+    "parameters": [],
+    "parameter_forwarding": {},
+    "filters": [],
+    "formulas": [],
+    "aggregation_rules": [],
+    "currency_references_names": [],
+    "unit_references_names": [],
+    "required_annotations": [],
+    "authorization_policy": {
+      "check": "#CHECK"
+    },
+    "dependencies": [],
+    "template_candidates": [
+      "BASIC_MASTER_DATA"
+    ],
+    "release_compatibility": "SUPPORTED",
+    "functional_tests": []
+  },
+  "object_contract": {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_MASTER_DATA",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales",
+    "source_objects": [
+      "KNA1"
+    ],
+    "required_source_fields": {
+      "KNA1": [
+        "KUNNR",
+        "NAME1"
+      ]
+    },
+    "required_output_aliases": [
+      "KUNNR",
+      "CustomerName"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "KUNNR": "CHAR",
+      "CustomerName": "CHAR"
+    },
+    "keys": [
+      "KUNNR"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+        "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+        "rule_category": "CANCELLATION",
+        "required_source_fields": [
+          "FKSTO"
+        ],
+        "required_transformation": "where FKSTO <> 'X'",
+        "applicable_cds_layer": "BASIC",
+        "expected_expression_pattern": "FKSTO <> 'X'",
+        "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "selected_templates": [
+    {
+      "template_id": "BASIC_MASTER_DATA",
+      "template_name": "Basic Master Data View",
+      "applicable_cds_layer": "BASIC",
+      "applicable_cds_definition_type": "VIEW_ENTITY",
+      "supported_sap_releases": [
+        "2023",
+        "2025"
+      ],
+      "mandatory_annotations": [
+        "@VDM.viewType: #BASIC"
+      ],
+      "forbidden_annotations": [
+        "@Analytics.dataCategory: #CUBE",
+        "@Analytics.query: true",
+        "@OData.publish",
+        "@Datasphere.*"
+      ],
+      "parameter_definitions": [],
+      "parameter_forwarding_rules": [],
+      "cast_rules": [
+        "Never cast CUKY/UNIT to numeric or direct CURR to DECFLOAT34"
+      ],
+      "code_skeleton": "@AbapCatalog.viewEnhancementCategory: [#NONE]\n@AccessControl.authorizationCheck: #CHECK\n@EndUserText.label: '<LABEL>'\n@VDM.viewType: #BASIC\ndefine view entity <OBJECT_NAME>\n  <PARAMETERS>\n  as select from <SOURCE_TABLE>\n{\n  <KEYS_AND_FIELDS>\n}",
+      "generation_instructions": [
+        "Project verified source fields cleanly without analytical aggregation.",
+        "Preserve CURR->CUKY and QUAN->UNIT semantic bindings.",
+        "Avoid Cube or Query annotations in Basic layer."
+      ],
+      "pre_generation_validation_rules": [
+        "Verify source table in DDIC",
+        "Verify PK keys selected",
+        "Verify currency/unit dependency columns included"
+      ],
+      "post_generation_validation_rules": [
+        "No @Analytics.query",
+        "No NDIV0 in DDL",
+        "All projected fields traced to source table"
+      ],
+      "known_error_conditions": [
+        "ERR_MISSING_CURRENCY_REF",
+        "ERR_MISSING_UNIT_REF",
+        "ERR_INVALID_OBJECT_NAME"
+      ],
+      "sac_compatibility_requirements": []
+    }
+  ],
+  "verified_source_tables": [
+    {
+      "table_name": "KNA1",
+      "description": "Customer Master General (Synthetic Offline Fixture - Not SAP Verified)",
+      "table_category": "UNKNOWN",
+      "delivery_class": "UNKNOWN",
+      "client_dependent": null,
+      "fields": [
+        {
+          "field_name": "MANDT",
+          "description": "MANDT",
+          "is_key": true,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "MANDT",
+          "domain": "CLNT",
+          "abap_data_type": "CLNT",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "KUNNR",
+          "description": "Customer ID",
+          "is_key": true,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "KUNNR",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "NAME1",
+          "description": "Customer Name",
+          "is_key": false,
+          "is_foreign_key": false,
+          "check_table": null,
+          "foreign_key_table": null,
+          "foreign_key_field": null,
+          "data_element": "NAME1",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        },
+        {
+          "field_name": "LAND1",
+          "description": "Country",
+          "is_key": false,
+          "is_foreign_key": true,
+          "check_table": "T005T",
+          "foreign_key_table": "T005T",
+          "foreign_key_field": "LAND1",
+          "data_element": "LAND1",
+          "domain": "CHAR",
+          "abap_data_type": "CHAR",
+          "length": null,
+          "decimal_precision": null,
+          "currency_ref_table": null,
+          "currency_ref_field": null,
+          "quantity_ref_table": null,
+          "quantity_ref_field": null,
+          "is_language": false,
+          "is_date": false,
+          "is_status": false,
+          "is_business_id": false,
+          "provenance": "UNKNOWN",
+          "source_evidence": []
+        }
+      ],
+      "primary_keys": [
+        "MANDT",
+        "KUNNR"
+      ],
+      "foreign_keys": [
+        {
+          "source_field": "LAND1",
+          "target_table": "T005T",
+          "target_field": "LAND1"
+        }
+      ],
+      "check_tables": [
+        "T005T"
+      ],
+      "existing_cds_dependencies": [],
+      "existing_reusable_cds_views": [],
+      "relevant_associations": [],
+      "relationship_evidence": [],
+      "release_availability": "UNKNOWN",
+      "retrieval_status": "VERIFIED",
+      "verification_status": "UNKNOWN",
+      "error_message": null,
+      "source_evidence": [
+        "SYNTHETIC_OFFLINE_FIXTURE_NOT_SAP_VERIFIED"
+      ],
+      "sap_system_id": "S3D",
+      "sap_client": "",
+      "sap_release": "2023",
+      "retrieved_at": "2026-12-13 11:39:39.072874+00:00"
+    }
+  ],
+  "approved_field_mappings": [
+    {
+      "required_business_field": "CustomerName",
+      "role": "DIMENSION",
+      "actual_source_field": "NAME1",
+      "source_table": "KNA1",
+      "source_cds": null,
+      "field_description": "Customer Name",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": false,
+      "field_classification": "DIMENSION",
+      "mapping_type": "ALIAS_MAPPING",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Matched KNA1.NAME1 (CHAR, UNKNOWN)"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Mapped to KNA1.NAME1.",
+      "confidence": 0.92
+    },
+    {
+      "required_business_field": "KUNNR",
+      "role": "IDENTIFIER",
+      "actual_source_field": "KUNNR",
+      "source_table": "KNA1",
+      "source_cds": null,
+      "field_description": "Customer ID",
+      "data_type": "CHAR",
+      "length": null,
+      "decimal_precision": null,
+      "is_key": true,
+      "field_classification": "IDENTIFIER",
+      "mapping_type": "DIRECT",
+      "aggregation_behavior": "NONE",
+      "currency_reference": null,
+      "quantity_reference": null,
+      "business_meaning": "",
+      "required_transformation": null,
+      "required_association": null,
+      "required_join": null,
+      "verification_status": "UNKNOWN",
+      "alternative_candidates": [],
+      "mapping_evidence": [
+        "Auto-included technical dependency for KNA1"
+      ],
+      "user_approved": false,
+      "missing_dependency": null,
+      "resolution": "Required technical dependency from KNA1.KUNNR.",
+      "confidence": 1.0
+    }
+  ],
+  "approved_relationships": [],
+  "dependency_generated_metadata": {},
+  "filtered_annotations": [
+    {
+      "annotation_id": "vdm_viewType",
+      "annotation_name": "@VDM.viewType",
+      "namespace": "@VDM",
+      "allowed_values": [
+        "#BASIC",
+        "#COMPOSITE",
+        "#CONSUMPTION"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "COMPOSITE",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:vdm_viewType",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "analytics_dataCategory",
+      "annotation_name": "@Analytics.dataCategory",
+      "namespace": "@Analytics",
+      "allowed_values": [
+        "#CUBE",
+        "#FACT",
+        "#DIMENSION",
+        "#AGGREGATIONLEVEL"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "DIMENSION"
+      ],
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:analytics_dataCategory",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "accessControl_authorizationCheck",
+      "annotation_name": "@AccessControl.authorizationCheck",
+      "namespace": "@AccessControl",
+      "allowed_values": [
+        "#CHECK",
+        "#NOT_REQUIRED",
+        "#NOT_ALLOWED",
+        "#PRIVILEGED_ONLY"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:accessControl_authorizationCheck",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "metadata_ignorePropagatedAnnotations",
+      "annotation_name": "@Metadata.ignorePropagatedAnnotations",
+      "namespace": "@Metadata",
+      "allowed_values": [
+        true,
+        false
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:metadata_ignorePropagatedAnnotations",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "abapCatalog_viewEnhancementCategory",
+      "annotation_name": "@AbapCatalog.viewEnhancementCategory",
+      "namespace": "@AbapCatalog",
+      "allowed_values": [
+        "#NONE",
+        "#PROJECTION_LIST",
+        "#GROUP_BY",
+        "#UNION"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:abapCatalog_viewEnhancementCategory",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_supportedCapabilities",
+      "annotation_name": "@ObjectModel.supportedCapabilities",
+      "namespace": "@ObjectModel",
+      "allowed_values": [
+        "#SQL_DATA_SOURCE",
+        "#CDS_MODELING_DATA_SOURCE",
+        "#ANALYTICAL_DIMENSION",
+        "#VALUE_HELP_PROVIDER",
+        "#LANGUAGE_DEPENDENT_TEXT"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "DIMENSION",
+        "TEXT",
+        "CUBE"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_objectmodel"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:objectModel_supportedCapabilities",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_representativeKey",
+      "annotation_name": "@ObjectModel.representativeKey",
+      "namespace": "@ObjectModel",
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "DIMENSION",
+        "TEXT"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_objectmodel"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:objectModel_representativeKey",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_amount_currencyCode",
+      "annotation_name": "@Semantics.amount.currencyCode",
+      "namespace": "@Semantics",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_semantics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:semantics_amount_currencyCode",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_quantity_unitOfMeasure",
+      "annotation_name": "@Semantics.quantity.unitOfMeasure",
+      "namespace": "@Semantics",
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_semantics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:semantics_quantity_unitOfMeasure",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "endUserText_label",
+      "annotation_name": "@EndUserText.label",
+      "namespace": "@EndUserText",
+      "value_type": "String",
+      "supported_scopes": [
+        "VIEW_HEADER",
+        "FIELD",
+        "PARAMETER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION",
+        "ANALYTICAL_PROJECTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_vdm_analytics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:endUserText_label",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_usageType_serviceQuality",
+      "annotation_name": "@ObjectModel.usageType.serviceQuality",
+      "parent_annotation": "@ObjectModel.usageType",
+      "namespace": "@ObjectModel",
+      "allowed_values": [
+        "#A",
+        "#B",
+        "#C",
+        "#D",
+        "#X",
+        "#P"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_objectmodel"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:objectModel_usageType_serviceQuality",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_usageType_sizeCategory",
+      "annotation_name": "@ObjectModel.usageType.sizeCategory",
+      "parent_annotation": "@ObjectModel.usageType",
+      "namespace": "@ObjectModel",
+      "allowed_values": [
+        "#S",
+        "#M",
+        "#L",
+        "#XL",
+        "#XXL"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_objectmodel"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:objectModel_usageType_sizeCategory",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "objectModel_usageType_dataClass",
+      "annotation_name": "@ObjectModel.usageType.dataClass",
+      "parent_annotation": "@ObjectModel.usageType",
+      "namespace": "@ObjectModel",
+      "allowed_values": [
+        "#MASTER",
+        "#TRANSACTIONAL",
+        "#ORGANIZATIONAL",
+        "#CUSTOMIZING",
+        "#META",
+        "#MIXED"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_objectmodel"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:objectModel_usageType_dataClass",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_text",
+      "annotation_name": "@Semantics.text",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "allowed_values": [
+        true,
+        false
+      ],
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "DIMENSION",
+        "TEXT"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_semantics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:semantics_text",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "semantics_language",
+      "annotation_name": "@Semantics.language",
+      "namespace": "@Semantics",
+      "value_type": "Boolean",
+      "allowed_values": [
+        true,
+        false
+      ],
+      "supported_scopes": [
+        "FIELD"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "TEXT"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_semantics"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:semantics_language",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "environment_systemField",
+      "annotation_name": "@Environment.systemField",
+      "namespace": "@Environment",
+      "allowed_values": [
+        "#CLIENT",
+        "#SYSTEM_DATE",
+        "#SYSTEM_LANGUAGE",
+        "#USER"
+      ],
+      "supported_scopes": [
+        "PARAMETER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CUBE",
+        "CONSUMPTION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_env_client"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:environment_systemField",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "clientHandling_type",
+      "annotation_name": "@ClientHandling.type",
+      "namespace": "@ClientHandling",
+      "allowed_values": [
+        "#CLIENT_DEPENDENT",
+        "#CLIENT_INDEPENDENT",
+        "#INHERITED"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_env_client"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:clientHandling_type",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "clientHandling_algorithm",
+      "annotation_name": "@ClientHandling.algorithm",
+      "namespace": "@ClientHandling",
+      "allowed_values": [
+        "#AUTOMATED",
+        "#SESSION_VARIABLE",
+        "#NONE"
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_env_client"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:clientHandling_algorithm",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "odata_publish",
+      "annotation_name": "@OData.publish",
+      "namespace": "@OData",
+      "value_type": "Boolean",
+      "allowed_values": [
+        true,
+        false
+      ],
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "CONSUMPTION"
+      ],
+      "restrictions": [
+        "Classic OData V2 publishing; RAP Service Definition/Binding preferred for OData V4"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_odata_hierarchy"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:odata_publish",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    },
+    {
+      "annotation_id": "hierarchy_parentChild",
+      "annotation_name": "@Hierarchy.parentChild",
+      "namespace": "@Hierarchy",
+      "supported_scopes": [
+        "VIEW_HEADER"
+      ],
+      "applicable_layers": [
+        "BASIC",
+        "DIMENSION"
+      ],
+      "release_compatibility": {
+        "2023": {
+          "status": "SUPPORTED"
+        },
+        "2025": {
+          "status": "SUPPORTED"
+        }
+      },
+      "documentation_verified": true,
+      "adt_verified": false,
+      "source_evidence_ids": [
+        "ev_help_odata_hierarchy"
+      ],
+      "verification_status": "DOCUMENTATION_VERIFIED",
+      "canonical_id": "2023:ANN:hierarchy_parentChild",
+      "category": "ANNOTATION",
+      "trust_status": "DOCUMENTATION_VERIFIED",
+      "resolved_compatibility_status": "SUPPORTED"
+    }
+  ],
+  "filtered_functions": [],
+  "unsupported_functions": [],
+  "casting_rules": [],
+  "blocked_casting_rules": [],
+  "semantic_rules": [],
+  "formula_irs": [],
+  "parameter_dependency_graph": {},
+  "mandatory_rules": [
+    {
+      "rule_id": "DT_CURR_REQUIRES_CUKY_REF",
+      "registry": "data_types",
+      "description": "CURR fields in Cube projections require @Semantics.amount.currencyCode referencing a CUKY field.",
+      "syntax_template": "@Semantics.amount.currencyCode: '<CurrencyField>'",
+      "validation_logic": "Check currency_reference points to a projected field of type CUKY."
+    },
+    {
+      "rule_id": "DT_QUAN_REQUIRES_UNIT_REF",
+      "registry": "data_types",
+      "description": "QUAN fields in Cube projections require @Semantics.quantity.unitOfMeasure referencing a UNIT field.",
+      "syntax_template": "@Semantics.quantity.unitOfMeasure: '<UnitField>'",
+      "validation_logic": "Check quantity_reference points to a projected field of type UNIT."
+    },
+    {
+      "rule_id": "ARCH_CUBE_ENTITY_PREFERENCE",
+      "registry": "architecture",
+      "description": "Prefer 'define view entity' for new S/4HANA Cubes unless release check requires DDIC-based 'define view'.",
+      "syntax_template": "define view entity ZI_... as select from ...",
+      "validation_logic": "Use VIEW_ENTITY across S/4HANA 2023 and 2025."
+    },
+    {
+      "rule_id": "GRAIN_EXPLICIT_DECLARATION",
+      "registry": "grain",
+      "description": "Cube grain must be explicitly stated (e.g., Billing Document Item) and aligned with projected key fields.",
+      "syntax_template": "key Source.KeyField as KeyField",
+      "validation_logic": "Every key column defining declared business grain is projected with `key` keyword."
+    },
+    {
+      "rule_id": "AUTH_NO_SILENT_DISABLE",
+      "registry": "authorization",
+      "description": "Preserve source authorization posture; never switch @AccessControl.authorizationCheck from #CHECK to #NOT_REQUIRED without explicit security approval.",
+      "syntax_template": "@AccessControl.authorizationCheck: #CHECK",
+      "validation_logic": "Cube/Consumption must not downgrade #CHECK when source uses #CHECK."
+    },
+    {
+      "rule_id": "NAMING_CUSTOMER_CUBE_CONVENTION",
+      "registry": "naming",
+      "description": "Custom CDS names must start with Z or Y (e.g. ZI_... / ZC_...), stay <= 30 characters, and use only [A-Z0-9_].",
+      "syntax_template": "ZI_<DOMAIN>_<LAYER> / ZC_<DOMAIN>_Q",
+      "validation_logic": "^[ZY][A-Z0-9_]{2,29}$"
+    },
+    {
+      "rule_id": "COMPAT_NO_DATASPHERE_OR_S3X",
+      "registry": "sap_release_compatibility",
+      "description": "Scope excludes SAP Datasphere annotations and S3X targets; target SAP S/4HANA S3D (2023/2025) multi-layer CDS + Consumption analytical queries for SAC.",
+      "syntax_template": "",
+      "validation_logic": "Reject @Datasphere.* annotations and S3X targets; distinguish transient vs classic queries by release."
+    }
+  ],
+  "known_errors": [
+    {
+      "error_id": "ERR_GET_NUMERIC_VALUE_PARAM",
+      "actual_message": "GET_NUMERIC_VALUE parameter type invalid",
+      "prevention_rule": "Validate operand is CURR or QUAN before emitting get_numeric_value(), or prefer curr_to_decfloat_amount() where supported.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_MISSING_UNIT_REF",
+      "actual_message": "Missing Semantics.quantity.unitOfMeasure",
+      "prevention_rule": "QuantityValidator requires every QUAN measure to project its UNIT field and carry @Semantics.quantity.unitOfMeasure.",
+      "verified_corrected_code": "@Aggregation.default: #SUM\n@Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'\nBillingQuantity"
+    },
+    {
+      "error_id": "ERR_MISSING_CURRENCY_REF",
+      "actual_message": "Missing Semantics.amount.currencyCode",
+      "prevention_rule": "CurrencyValidator requires every CURR measure to project its CUKY field and carry @Semantics.amount.currencyCode.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+      "actual_message": "Wrong data type DISPLAYCURRENCY",
+      "prevention_rule": "ParameterValidator checks parameter DDIC types against verified patterns or S3D DDIC.",
+      "verified_corrected_code": "P_DisplayCurrency : vdm_v_display_currency"
+    },
+    {
+      "error_id": "ERR_CAST_CUKY_NOT_SUPPORTED",
+      "actual_message": "CAST source type CUKY not supported",
+      "prevention_rule": "CastValidator rejects casts from CUKY/UNIT to incompatible types.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_PERCENTAGEUNIT_NOT_FOUND",
+      "actual_message": "PERCENTAGEUNIT not found",
+      "prevention_rule": "CalculatedUnitValidator forbids synthetic PERCENTAGEUNIT references.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+      "actual_message": "CALCULATEDCURRENCYUNIT not found",
+      "prevention_rule": "CalculatedUnitValidator forbids synthetic CALCULATEDCURRENCYUNIT references.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_CALC_UNIT_REF_ONCE",
+      "actual_message": "Calculated Unit reference only once",
+      "prevention_rule": "CalculatedUnitValidator ensures unique or explicitly compatible unit references per calculated measure.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_TYPED_LITERAL_ZERO",
+      "actual_message": "Please use a typed literal instead of 0",
+      "prevention_rule": "LiteralValidator enforces typed literals in CASE and decimal/currency branches.",
+      "verified_corrected_code": "else cast( 0 as abap.dec(15,2) )"
+    },
+    {
+      "error_id": "ERR_CASE_MEASURE_BRANCH",
+      "actual_message": "Then statement in measure rel. case expr. must be a valid formula or 1",
+      "prevention_rule": "ExpressionValidator checks CASE branch type uniformity and measure expression validity.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_INVALID_ASSOC_EXPOSURE",
+      "actual_message": "Association referenced in @ObjectModel.foreignKey.association is not exposed",
+      "prevention_rule": "AssociationValidator checks target existence and projection exposure.",
+      "verified_corrected_code": ""
+    },
+    {
+      "error_id": "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+      "actual_message": "Transient analytical query uses classic sqlViewName or classic query uses provider contract in unsupported context",
+      "prevention_rule": "ObjectTypeValidator separates classic DDIC analytical queries from transient analytical projection views.",
+      "verified_corrected_code": "@VDM.viewType: #CONSUMPTION\n@Analytics.query: true\ndefine transient view entity ZC_SALES_Q provider contract analytical_query as projection on ZI_CUBE"
+    },
+    {
+      "error_id": "ERR_DUPLICATE_KEY_GRAIN",
+      "actual_message": "Header/item join duplicates additive measures or omits item key",
+      "prevention_rule": "GrainValidator and RelationshipDiscovery block fan-out joins without explicit pre-aggregation.",
+      "verified_corrected_code": ""
+    }
+  ],
+  "reference_example_snippet": "{\n  \"template_id\": \"tech_basic_view_entity_2025\",\n  \"entity_type\": \"DEFINE VIEW ENTITY\",\n  \"layer\": \"BASIC\",\n  \"release\": \"2025\",\n  \"code_skeleton\": \"@VDM.viewType: #BASIC\\n@AccessControl.authorizationCheck: #CHECK\\ndefine view entity <Name> as select from <Table> { key <KeyField>, <Fields> }\",\n  \"source_evidence_ids\": [\"ev_tech_s4_2025\"],\n  \"documentation_verified\": true,\n  \"adt_verified\": false\n}\n",
+  "knowledge_ids_supplied": [
+    "2023:ANN:abapCatalog_viewEnhancementCategory",
+    "2023:ANN:accessControl_authorizationCheck",
+    "2023:ANN:analytics_dataCategory",
+    "2023:ANN:clientHandling_algorithm",
+    "2023:ANN:clientHandling_type",
+    "2023:ANN:endUserText_label",
+    "2023:ANN:environment_systemField",
+    "2023:ANN:hierarchy_parentChild",
+    "2023:ANN:metadata_ignorePropagatedAnnotations",
+    "2023:ANN:objectModel_representativeKey",
+    "2023:ANN:objectModel_supportedCapabilities",
+    "2023:ANN:objectModel_usageType_dataClass",
+    "2023:ANN:objectModel_usageType_serviceQuality",
+    "2023:ANN:objectModel_usageType_sizeCategory",
+    "2023:ANN:odata_publish",
+    "2023:ANN:semantics_amount_currencyCode",
+    "2023:ANN:semantics_language",
+    "2023:ANN:semantics_quantity_unitOfMeasure",
+    "2023:ANN:semantics_text",
+    "2023:ANN:vdm_viewType",
+    "ARCH_CUBE_ENTITY_PREFERENCE",
+    "AUTH_NO_SILENT_DISABLE",
+    "BASIC_MASTER_DATA",
+    "COMPAT_NO_DATASPHERE_OR_S3X",
+    "DT_CURR_REQUIRES_CUKY_REF",
+    "DT_QUAN_REQUIRES_UNIT_REF",
+    "ERR_CALCULATEDCURRENCYUNIT_NOT_FOUND",
+    "ERR_CALC_UNIT_REF_ONCE",
+    "ERR_CASE_MEASURE_BRANCH",
+    "ERR_CAST_CUKY_NOT_SUPPORTED",
+    "ERR_CLASSIC_VS_TRANSIENT_QUERY",
+    "ERR_DUPLICATE_KEY_GRAIN",
+    "ERR_GET_NUMERIC_VALUE_PARAM",
+    "ERR_INVALID_ASSOC_EXPOSURE",
+    "ERR_MISSING_CURRENCY_REF",
+    "ERR_MISSING_UNIT_REF",
+    "ERR_PERCENTAGEUNIT_NOT_FOUND",
+    "ERR_TYPED_LITERAL_ZERO",
+    "ERR_WRONG_DATA_TYPE_DISPLAYCURRENCY",
+    "GRAIN_EXPLICIT_DECLARATION",
+    "NAMING_CUSTOMER_CUBE_CONVENTION"
+  ],
+  "knowledge_metrics": {
+    "relevant_supplied_count": 41,
+    "total_kb_rules": 50,
+    "filtered_out_deployment_errors": 2,
+    "active_registries": [
+      "architecture",
+      "authorization",
+      "data_types",
+      "grain",
+      "naming",
+      "sap_release_compatibility"
+    ]
+  },
+  "selection_reasons": {
+    "templates": "Selected ['BASIC_MASTER_DATA'] for layer=BASIC, release=2023",
+    "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+    "mandatory_rules_retained": 7,
+    "total_kb_rules_available": 50,
+    "filtered_out_deployment_errors": 2,
+    "conflicts_detected": 1
+  },
+  "authorization_policy": {
+    "check": "#CHECK"
+  },
+  "sac_requirements": [
+    "Consumption analytical query must use modern transient projection ('provider contract analytical_query') or classic ('@Analytics.query: true') syntax cleanly for SAC Live InA consumption."
+  ]
+}

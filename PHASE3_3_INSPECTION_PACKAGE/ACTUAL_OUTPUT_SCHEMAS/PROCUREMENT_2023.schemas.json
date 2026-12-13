@@ -1,0 +1,1621 @@
+{
+  "ZI_EKPO_B": {
+    "object_name": "ZI_EKPO_B",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "EKPO",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "EKPO"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "PurchaseOrder",
+        "source_entity": "EKPO",
+        "source_field": "EBELN",
+        "source_expression": "Source.EBELN",
+        "referenced_qualified": [
+          [
+            "Source",
+            "EBELN"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PoItem",
+        "source_entity": "EKPO",
+        "source_field": "EBELP",
+        "source_expression": "Source.EBELP",
+        "referenced_qualified": [
+          [
+            "Source",
+            "EBELP"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Material",
+        "source_entity": "EKPO",
+        "source_field": "MATNR",
+        "source_expression": "Source.MATNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MATNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "EKPO",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "EKPO",
+        "source_field": "MEINS",
+        "source_expression": "Source.MEINS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MEINS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNIT",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": true,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "EKPO",
+        "source_field": "NETWR",
+        "source_expression": "Source.NETWR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NETWR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OrderQuantity",
+        "source_entity": "EKPO",
+        "source_field": "MENGE",
+        "source_expression": "Source.MENGE",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MENGE"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": "MEINS",
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_EKKO_B": {
+    "object_name": "ZI_EKKO_B",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "EKKO",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "EKKO"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "EBELN",
+        "source_entity": "EKKO",
+        "source_field": "EBELN",
+        "source_expression": "Source.EBELN",
+        "referenced_qualified": [
+          [
+            "Source",
+            "EBELN"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Supplier",
+        "source_entity": "EKKO",
+        "source_field": "LIFNR",
+        "source_expression": "Source.LIFNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "LIFNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchasingOrganization",
+        "source_entity": "EKKO",
+        "source_field": "EKORG",
+        "source_expression": "Source.EKORG",
+        "referenced_qualified": [
+          [
+            "Source",
+            "EKORG"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "EBELN",
+      "Supplier",
+      "PurchasingOrganization"
+    ],
+    "keys": [
+      "EBELN"
+    ],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_LFA1_B": {
+    "object_name": "ZI_LFA1_B",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "LFA1",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "LFA1"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "LIFNR",
+        "source_entity": "LFA1",
+        "source_field": "LIFNR",
+        "source_expression": "Source.LIFNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "LIFNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SupplierName",
+        "source_entity": "LFA1",
+        "source_field": "NAME1",
+        "source_expression": "Source.NAME1",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NAME1"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "keys": [
+      "LIFNR"
+    ],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_MAKT_T": {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "MAKT",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "MAKT"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "MATNR",
+        "source_entity": "MAKT",
+        "source_field": "MATNR",
+        "source_expression": "Source.MATNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MATNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SPRAS",
+        "source_entity": "MAKT",
+        "source_field": "SPRAS",
+        "source_expression": "Source.SPRAS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SPRAS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "keys": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#NOT_REQUIRED",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_LFA1_D": {
+    "object_name": "ZI_LFA1_D",
+    "cds_layer": "DIMENSION",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_LFA1_B",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_LFA1_B"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "LIFNR",
+        "source_entity": "ZI_LFA1_B",
+        "source_field": "LIFNR",
+        "source_expression": "Source.LIFNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "LIFNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SupplierName",
+        "source_entity": "ZI_LFA1_B",
+        "source_field": "SupplierName",
+        "source_expression": "Source.SupplierName",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SupplierName"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "LIFNR",
+      "SupplierName"
+    ],
+    "keys": [
+      "LIFNR"
+    ],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_PROCUREMENT_COMP": {
+    "object_name": "ZI_PROCUREMENT_COMP",
+    "cds_layer": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_EKPO_B",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_EKPO_B",
+      "ZI_EKKO_B",
+      "ZI_MAKT_T",
+      "ZI_LFA1_D"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_EKKO_B",
+        "alias": "J1_EKKO",
+        "on_condition": "Source.PurchaseOrder = J1_EKKO.EBELN",
+        "qualified_refs": [
+          [
+            "Source",
+            "PurchaseOrder"
+          ],
+          [
+            "J1_EKKO",
+            "EBELN"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J2_MAKT",
+        "on_condition": "Source.Material = J2_MAKT.MATNR and J2_MAKT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "Source",
+            "Material"
+          ],
+          [
+            "J2_MAKT",
+            "MATNR"
+          ],
+          [
+            "J2_MAKT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_LFA1_D",
+        "alias": "J3_LFA1",
+        "on_condition": "J1_EKKO.Supplier = J3_LFA1.LIFNR",
+        "qualified_refs": [
+          [
+            "J1_EKKO",
+            "Supplier"
+          ],
+          [
+            "J3_LFA1",
+            "LIFNR"
+          ]
+        ],
+        "unqualified_refs": []
+      }
+    ],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "PurchaseOrder",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "PurchaseOrder",
+        "source_expression": "Source.PurchaseOrder",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrder"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PoItem",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "PoItem",
+        "source_expression": "Source.PoItem",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PoItem"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Material",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "Material",
+        "source_expression": "Source.Material",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Material"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Supplier",
+        "source_entity": "ZI_EKKO_B",
+        "source_field": "Supplier",
+        "source_expression": "J1_EKKO.Supplier",
+        "referenced_qualified": [
+          [
+            "J1_EKKO",
+            "Supplier"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchasingOrganization",
+        "source_entity": "ZI_EKKO_B",
+        "source_field": "PurchasingOrganization",
+        "source_expression": "J1_EKKO.PurchasingOrganization",
+        "referenced_qualified": [
+          [
+            "J1_EKKO",
+            "PurchasingOrganization"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SupplierName",
+        "source_entity": "ZI_LFA1_D",
+        "source_field": "SupplierName",
+        "source_expression": "J3_LFA1.SupplierName",
+        "referenced_qualified": [
+          [
+            "J3_LFA1",
+            "SupplierName"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "MEINS",
+        "source_expression": "Source.MEINS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MEINS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNIT",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": true,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "PurchaseOrderValue",
+        "source_expression": "Source.PurchaseOrderValue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrderValue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OrderQuantity",
+        "source_entity": "ZI_EKPO_B",
+        "source_field": "OrderQuantity",
+        "source_expression": "Source.OrderQuantity",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OrderQuantity"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": "MEINS",
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Material",
+      "Supplier",
+      "PurchasingOrganization",
+      "SupplierName",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_PROCUREMENT_PERF_CUBE": {
+    "object_name": "ZI_PROCUREMENT_PERF_CUBE",
+    "cds_layer": "CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_PROCUREMENT_COMP",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_PROCUREMENT_COMP"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "PurchaseOrder",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "PurchaseOrder",
+        "source_expression": "Source.PurchaseOrder",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrder"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PoItem",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "PoItem",
+        "source_expression": "Source.PoItem",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PoItem"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Supplier",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "Supplier",
+        "source_expression": "Source.Supplier",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Supplier"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SupplierName",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "SupplierName",
+        "source_expression": "Source.SupplierName",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SupplierName"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Material",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "Material",
+        "source_expression": "Source.Material",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Material"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchasingOrganization",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "PurchasingOrganization",
+        "source_expression": "Source.PurchasingOrganization",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchasingOrganization"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "MEINS",
+        "source_expression": "Source.MEINS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "MEINS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNIT",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": true,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "PurchaseOrderValue",
+        "source_expression": "Source.PurchaseOrderValue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PurchaseOrderValue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OrderQuantity",
+        "source_entity": "ZI_PROCUREMENT_COMP",
+        "source_field": "OrderQuantity",
+        "source_expression": "Source.OrderQuantity",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OrderQuantity"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": "MEINS",
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "PurchaseOrderValue",
+      "OrderQuantity"
+    ],
+    "keys": [
+      "PurchaseOrder",
+      "PoItem"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [
+      "MEINS"
+    ],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZC_PROCUREMENT_PERF_Q": {
+    "object_name": "ZC_PROCUREMENT_PERF_Q",
+    "cds_layer": "CONSUMPTION",
+    "entity_type": "PROJECTION_VIEW",
+    "primary_source": "ZI_PROCUREMENT_PERF_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_PROCUREMENT_PERF_CUBE"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "PurchaseOrder",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "PurchaseOrder",
+        "source_expression": "PurchaseOrder",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PurchaseOrder"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PoItem",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "PoItem",
+        "source_expression": "PoItem",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PoItem"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Supplier",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "Supplier",
+        "source_expression": "Supplier",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "Supplier"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "SupplierName",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "SupplierName",
+        "source_expression": "SupplierName",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "SupplierName"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Material",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "Material",
+        "source_expression": "Material",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "Material"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchasingOrganization",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "PurchasingOrganization",
+        "source_expression": "PurchasingOrganization",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PurchasingOrganization"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "WAERS",
+        "source_expression": "WAERS",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "WAERS"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "MEINS",
+        "source_expression": "MEINS",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "MEINS"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNIT",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "CalcPriceUnit",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "CalcPriceUnit",
+        "source_expression": "CalcPriceUnit",
+        "referenced_qualified": [],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "DD_CDS_CALCULATED_UNIT",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PurchaseOrderValue",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "PurchaseOrderValue",
+        "source_expression": "PurchaseOrderValue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PurchaseOrderValue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OrderQuantity",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "OrderQuantity",
+        "source_expression": "OrderQuantity",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "OrderQuantity"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "AverageUnitPrice",
+        "source_entity": "ZI_PROCUREMENT_PERF_CUBE",
+        "source_field": "AverageUnitPrice",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( PurchaseOrderValue ), total => OrderQuantity )",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PurchaseOrderValue",
+          "OrderQuantity"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "DECFLOAT34",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": "CalcPriceUnit",
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#FORMULA",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "PurchaseOrder",
+      "PoItem",
+      "Supplier",
+      "SupplierName",
+      "Material",
+      "PurchasingOrganization",
+      "WAERS",
+      "MEINS",
+      "CalcPriceUnit",
+      "PurchaseOrderValue",
+      "OrderQuantity",
+      "AverageUnitPrice"
+    ],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [
+      "CalcPriceUnit"
+    ],
+    "authorization_check": "#NOT_ALLOWED",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZDCL_PROCUREMENT_PERF": {
+    "object_name": "ZDCL_PROCUREMENT_PERF",
+    "cds_layer": "DCL",
+    "entity_type": "ACCESS_CONTROL",
+    "primary_source": "ZI_PROCUREMENT_PERF_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_PROCUREMENT_PERF_CUBE"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [],
+    "exposed_fields": [],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "UNKNOWN",
+    "dcl_role_name": "ZDCL_PROCUREMENT_PERF",
+    "dcl_grant_target": "ZI_PROCUREMENT_PERF_CUBE",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "M_BEST_EKO",
+    "dcl_pfcg_fields": [
+      "PurchasingOrganization"
+    ],
+    "dcl_auth_fields": [
+      "EKORG"
+    ],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  }
+}

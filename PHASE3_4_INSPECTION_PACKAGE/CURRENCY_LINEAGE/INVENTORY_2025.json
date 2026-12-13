@@ -1,0 +1,161 @@
+[
+  {
+    "object_name": "ZI_MARD_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "MEINS",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_MBEW_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "WAERS",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "MEINS",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      },
+      {
+        "alias": "StockValue",
+        "currency_reference": "WAERS",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_T001W_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_INVENTORY_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "WAERS",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "MEINS",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      },
+      {
+        "alias": "StockValue",
+        "currency_reference": "WAERS",
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "WAERS",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "MEINS",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      },
+      {
+        "alias": "StockValue",
+        "currency_reference": "WAERS",
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "MEINS"
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": [
+      {
+        "alias": "ValuationRatio",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "CalcPriceUnit"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

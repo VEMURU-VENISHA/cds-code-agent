@@ -1,0 +1,108 @@
+[
+  {
+    "object_name": "ZI_ZACTUAL_TGT_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "ActualRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "TargetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "ActualRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "TargetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "WAERK",
+        "currency_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "ActualRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "TargetRevenue",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      },
+      {
+        "alias": "RevenueVariance",
+        "currency_reference": "WAERK",
+        "currency_role": "TRANSACTION",
+        "is_converted": false,
+        "quantity_reference": null
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_ACTUAL_TGT_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": [
+      {
+        "alias": "TargetAttainmentPercentage",
+        "currency_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted": false,
+        "quantity_reference": "PercentUnit"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_ACTUAL_TGT",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

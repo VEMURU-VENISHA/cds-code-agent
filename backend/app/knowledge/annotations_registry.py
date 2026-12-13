@@ -16,7 +16,7 @@ def resolve_aggregation_annotation_name(
     if entity_type == CDSEntityType.VIEW_ENTITY:
         return "Aggregation.default"
     rel_u = (sap_release or "").upper()
-    if any(tok in rel_u for tok in ("755", "756", "757", "758", "105", "106", "107", "108", "2020", "2021", "2022", "2023")):
+    if any(tok in rel_u for tok in ("755", "756", "757", "758", "816", "105", "106", "107", "108", "109", "2020", "2021", "2022", "2023", "2025")):
         return "Aggregation.default"
     return "DefaultAggregation"
 
@@ -194,24 +194,28 @@ def get_annotation_rules() -> list[KnowledgeRule]:
         KnowledgeRule(
             rule_id="ANN_FIELD_SEMANTICS_CURRENCY_CODE",
             registry="annotations",
-            description="@Semantics.currencyCode: true marks a currency code field (CUKY).",
+            description="@Semantics.currencyCode: true marks a currency key field (CUKY) in Classic DDIC views; in CDS View Entities it is superseded by explicit @Semantics.amount.currencyCode on CURR fields (retaining #CURRENCY optional/warning behavior for legacy migration).",
             applicable_layers=[CDSLayer.BASIC, CDSLayer.COMPOSITE, CDSLayer.CUBE],
-            applicable_entity_types=[CDSEntityType.VIEW_ENTITY, CDSEntityType.DDIC_BASED_VIEW],
+            applicable_entity_types=[CDSEntityType.DDIC_BASED_VIEW, CDSEntityType.VIEW_ENTITY],
             allowed_values=["true"],
             syntax_template="@Semantics.currencyCode: true",
-            validation_logic="Apply to currency code fields referenced by monetary amounts.",
+            validation_logic="Mandatory in DDIC_BASED_VIEW on CUKY; optional/deprecated in strict VIEW_ENTITY where CURR fields MUST declare @Semantics.amount.currencyCode.",
             verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
-            metadata={"classification": "CONDITIONAL", "scope": "FIELD"},
+            metadata={
+                "classification": "CONDITIONAL",
+                "scope": "FIELD",
+                "conflict_resolution": "Resolved by entity type: required in DDIC_BASED_VIEW, non-mandatory/legacy in VIEW_ENTITY per ABAP Keyword Docs.",
+            },
         ),
         KnowledgeRule(
             rule_id="ANN_FIELD_SEMANTICS_UNIT_CODE",
             registry="annotations",
-            description="@Semantics.unitOfMeasure: true marks a unit of measure field (UNIT).",
+            description="@Semantics.unitOfMeasure: true marks a unit of measure field (UNIT) in Classic DDIC views; in View Entities explicit @Semantics.quantity.unitOfMeasure on QUAN fields is mandatory.",
             applicable_layers=[CDSLayer.BASIC, CDSLayer.COMPOSITE, CDSLayer.CUBE],
-            applicable_entity_types=[CDSEntityType.VIEW_ENTITY, CDSEntityType.DDIC_BASED_VIEW],
+            applicable_entity_types=[CDSEntityType.DDIC_BASED_VIEW, CDSEntityType.VIEW_ENTITY],
             allowed_values=["true"],
             syntax_template="@Semantics.unitOfMeasure: true",
-            validation_logic="Apply to unit fields referenced by quantities.",
+            validation_logic="Required on UNIT in DDIC_BASED_VIEW; superseded by explicit @Semantics.quantity.unitOfMeasure on QUAN in strict VIEW_ENTITY.",
             verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
             metadata={"classification": "CONDITIONAL", "scope": "FIELD"},
         ),
@@ -237,7 +241,7 @@ def get_annotation_rules() -> list[KnowledgeRule]:
             verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
             metadata={"classification": "OPTIONAL", "scope": "FIELD"},
         ),
-        # Dimension / Text / Future Consumption governance rules (retained without enabling Consumption gen)
+        # Dimension / Text / Consumption governance rules
         KnowledgeRule(
             rule_id="ANN_DIMENSION_CATEGORY",
             registry="annotations",
@@ -261,13 +265,62 @@ def get_annotation_rules() -> list[KnowledgeRule]:
         KnowledgeRule(
             rule_id="ANN_FUTURE_CONSUMPTION_BOUNDARY",
             registry="annotations",
-            description="Consumption annotations (@Analytics.query, @AnalyticsDetails.query.*, @Consumption.filter, @UI.*) belong in future Consumption Views, NOT inside the Cube.",
+            description="Consumption query annotations (@AnalyticsDetails.query.*, @AnalyticsDetails.exceptionAggregationSteps, @Aggregation.default: #FORMULA) belong ONLY in Consumption views, never in Cube/Basic.",
             applicable_layers=[CDSLayer.CONSUMPTION],
             applicable_entity_types=[CDSEntityType.VIEW_ENTITY, CDSEntityType.PROJECTION_VIEW],
             conflicts=["Cube layer (@Analytics.dataCategory: #CUBE)"],
             validation_logic="Block Consumption-only analytical query annotations inside Cube generation.",
             verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
             metadata={"classification": "GOVERNANCE", "scope": "HEADER"},
+        ),
+        KnowledgeRule(
+            rule_id="ANN_TRANSIENT_QUERY_AUTH_NOT_ALLOWED",
+            registry="annotations",
+            description="Transient analytical queries (define transient view entity ... provider contract analytical_query) MUST declare @AccessControl.authorizationCheck: #NOT_ALLOWED; authorization comes from underlying Cube DCL.",
+            applicable_layers=[CDSLayer.CONSUMPTION],
+            applicable_entity_types=[CDSEntityType.PROJECTION_VIEW, CDSEntityType.VIEW_ENTITY],
+            allowed_values=["#NOT_ALLOWED"],
+            syntax_template="@AccessControl.authorizationCheck: #NOT_ALLOWED",
+            validation_logic="Reject @AccessControl.authorizationCheck: #CHECK inside provider contract analytical_query; forbid direct DCL grant on transient query.",
+            correct_examples=["@AccessControl.authorizationCheck: #NOT_ALLOWED\ndefine transient view entity ZC_SALES_Q\n  provider contract analytical_query"],
+            verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
+            metadata={"classification": "MANDATORY", "scope": "HEADER"},
+        ),
+        KnowledgeRule(
+            rule_id="ANN_TRANSIENT_QUERY_OBJECTMODEL",
+            registry="annotations",
+            description="Transient analytical projection views declare @ObjectModel.modelingPattern: #ANALYTICAL_QUERY and @ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY] without legacy @Analytics.query: true or 'key' elements.",
+            applicable_layers=[CDSLayer.CONSUMPTION],
+            applicable_entity_types=[CDSEntityType.PROJECTION_VIEW],
+            allowed_values=["#ANALYTICAL_QUERY"],
+            conflicts=["@Analytics.query: true", "@AbapCatalog.sqlViewName"],
+            syntax_template="@ObjectModel.modelingPattern: #ANALYTICAL_QUERY\n@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]",
+            validation_logic="Do not mix classic @Analytics.query: true with define transient view entity provider contract analytical_query.",
+            verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
+            metadata={"classification": "MANDATORY", "scope": "HEADER"},
+        ),
+        KnowledgeRule(
+            rule_id="ANN_FIELD_AGGREGATION_FORMULA_PAIR",
+            registry="annotations",
+            description="Analytical query formula elements MUST pair @Aggregation.default: #FORMULA with @AnalyticsDetails.query.formula and a typed fallback literal (cast( 0 as abap.decfloat34 )).",
+            applicable_layers=[CDSLayer.CONSUMPTION],
+            applicable_entity_types=[CDSEntityType.PROJECTION_VIEW, CDSEntityType.DDIC_BASED_VIEW],
+            syntax_template="@Aggregation.default: #FORMULA\n@AnalyticsDetails.query.formula: 'NDIV0( Num / Den )'\ncast( 0 as abap.decfloat34 ) as KpiAlias",
+            validation_logic="Reject @AnalyticsDetails.query.formula without @Aggregation.default: #FORMULA; reject constant-only stubs lacking formula/exception annotations.",
+            verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
+            metadata={"classification": "MANDATORY", "scope": "FIELD"},
+        ),
+        KnowledgeRule(
+            rule_id="ANN_FIELD_EXCEPTION_AGGREGATION_DISTINCT",
+            registry="annotations",
+            description="@AnalyticsDetails.exceptionAggregationSteps supports #COUNT_DISTINCT over projected dimension elements paired with cast( 1 as abap.int4 ).",
+            applicable_layers=[CDSLayer.CONSUMPTION],
+            applicable_entity_types=[CDSEntityType.PROJECTION_VIEW, CDSEntityType.DDIC_BASED_VIEW],
+            allowed_values=["#SUM", "#AVG", "#MIN", "#MAX", "#COUNT", "#COUNT_DISTINCT", "#FIRST", "#LAST"],
+            syntax_template="@AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['Customer'] }]\ncast( 1 as abap.int4 ) as DistinctCustomerCount",
+            validation_logic="Verify exceptionAggregationElements exist in query projection/Cube and behavior is a supported ABAP enumeration.",
+            verification_status=VerificationStatus.DOCUMENTATION_VERIFIED,
+            metadata={"classification": "CONDITIONAL", "scope": "FIELD"},
         ),
         KnowledgeRule(
             rule_id="ANN_PARAM_CONSUMPTION_DEFAULT_VALUE",

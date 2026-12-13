@@ -1,0 +1,255 @@
+{
+  "ZI_VBRP_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 23158,
+    "estimated_tokens": 5789,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 44,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "currency",
+        "data_types",
+        "grain",
+        "naming",
+        "quantity",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_VBRK_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 21099,
+    "estimated_tokens": 5274,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 41,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_KNA1_B": {
+    "consistent": true,
+    "issues": [],
+    "layer": "BASIC",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "BASIC_VIEW",
+    "prompt_chars": 19449,
+    "estimated_tokens": 4862,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 41,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_MAKT_T": {
+    "consistent": true,
+    "issues": [],
+    "layer": "TEXT",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "TEXT_VIEW",
+    "prompt_chars": 16179,
+    "estimated_tokens": 4044,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 16,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_TVKOT_T": {
+    "consistent": true,
+    "issues": [],
+    "layer": "TEXT",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "TEXT_VIEW",
+    "prompt_chars": 16228,
+    "estimated_tokens": 4057,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 16,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_KNA1_D": {
+    "consistent": true,
+    "issues": [],
+    "layer": "DIMENSION",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "DIMENSION_VIEW",
+    "prompt_chars": 17006,
+    "estimated_tokens": 4251,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 20,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "grain",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_SALES_COMP": {
+    "consistent": true,
+    "issues": [],
+    "layer": "COMPOSITE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "COMPOSITE_VIEW",
+    "prompt_chars": 29741,
+    "estimated_tokens": 7435,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 32,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "joins",
+        "naming",
+        "quantity",
+        "sap_release_compatibility"
+      ]
+    }
+  },
+  "ZI_SALES_PERFORMANCE_CUBE": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CUBE",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "CUBE_VIEW",
+    "prompt_chars": 44312,
+    "estimated_tokens": 11078,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 59,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "authorization",
+        "calculated_units",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "parameters",
+        "quantity",
+        "sap_release_compatibility",
+        "typed_literals"
+      ]
+    }
+  },
+  "ZC_SALES_PERFORMANCE_Q": {
+    "consistent": true,
+    "issues": [],
+    "layer": "CONSUMPTION",
+    "entity_type": "CDSENTITYTYPE.PROJECTION_VIEW",
+    "release": "2023",
+    "checked_spec_type": "TRANSIENT_ANALYTICAL_QUERY",
+    "prompt_chars": 48933,
+    "estimated_tokens": 12233,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 59,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "aggregation",
+        "architecture",
+        "calculated_units",
+        "cast_compatibility",
+        "currency",
+        "data_types",
+        "expressions",
+        "functions",
+        "grain",
+        "naming",
+        "parameters",
+        "quantity",
+        "sap_release_compatibility",
+        "typed_literals"
+      ]
+    }
+  },
+  "ZDCL_SALES_PERFORMANCE": {
+    "consistent": true,
+    "issues": [],
+    "layer": "DCL",
+    "entity_type": "CDSENTITYTYPE.VIEW_ENTITY",
+    "release": "2023",
+    "checked_spec_type": "DCL_ACCESS_CONTROL",
+    "prompt_chars": 15440,
+    "estimated_tokens": 3860,
+    "knowledge_metrics": {
+      "relevant_supplied_count": 7,
+      "total_kb_rules": 50,
+      "filtered_out_deployment_errors": 2,
+      "active_registries": [
+        "architecture",
+        "authorization",
+        "data_types",
+        "naming",
+        "sap_release_compatibility"
+      ]
+    }
+  }
+}

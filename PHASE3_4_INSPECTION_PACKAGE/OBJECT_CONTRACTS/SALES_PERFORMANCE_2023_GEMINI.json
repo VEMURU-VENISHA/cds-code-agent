@@ -1,0 +1,945 @@
+{
+  "ZI_VBRP_B": {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_ITEM",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "VBRP"
+    ],
+    "required_source_fields": {
+      "VBRP": [
+        "VBELN",
+        "POSNR",
+        "MATNR"
+      ]
+    },
+    "required_output_aliases": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "ProductID",
+      "WAERK",
+      "VRKME",
+      "TotalBilledQuantity",
+      "TotalNetRevenue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "BillingDocument": "CHAR",
+      "BillingDocumentItem": "NUMC",
+      "ProductID": "CHAR",
+      "WAERK": "CUKY",
+      "VRKME": "UNIT",
+      "TotalBilledQuantity": "QUAN",
+      "TotalNetRevenue": "CURR"
+    },
+    "keys": [
+      "BillingDocument",
+      "BillingDocumentItem"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [
+      "WAERK"
+    ],
+    "unit_references": [
+      "VRKME"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "TotalNetRevenue",
+        "currency_field": "WAERK",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "TotalBilledQuantity": "VRKME"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "TotalBilledQuantity",
+      "TotalNetRevenue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+        "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+        "rule_category": "CANCELLATION",
+        "required_source_fields": [
+          "FKSTO"
+        ],
+        "required_transformation": "where FKSTO <> 'X'",
+        "applicable_cds_layer": "BASIC",
+        "expected_expression_pattern": "FKSTO <> 'X'",
+        "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_VBRK_B": {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_HEADER",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "VBRK"
+    ],
+    "required_source_fields": {
+      "VBRK": [
+        "VBELN",
+        "FKDAT",
+        "VKORG",
+        "KUNAG",
+        "FKSTO"
+      ]
+    },
+    "required_output_aliases": [
+      "VBELN",
+      "BillingDate",
+      "SalesOrganization",
+      "KUNAG",
+      "Fksto"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "VBELN": "CHAR",
+      "BillingDate": "DATS",
+      "SalesOrganization": "CHAR",
+      "KUNAG": "CHAR",
+      "Fksto": "CHAR"
+    },
+    "keys": [
+      "VBELN"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [
+      "FKSTO <> 'X'"
+    ],
+    "business_rules": [
+      {
+        "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+        "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+        "rule_category": "CANCELLATION",
+        "required_source_fields": [
+          "FKSTO"
+        ],
+        "required_transformation": "where FKSTO <> 'X'",
+        "applicable_cds_layer": "BASIC",
+        "expected_expression_pattern": "FKSTO <> 'X'",
+        "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_KNA1_B": {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "object_type": "BASIC_MASTER_DATA",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "KNA1"
+    ],
+    "required_source_fields": {
+      "KNA1": [
+        "KUNNR",
+        "NAME1"
+      ]
+    },
+    "required_output_aliases": [
+      "CustomerID",
+      "CustomerName"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CustomerID": "CHAR",
+      "CustomerName": "CHAR"
+    },
+    "keys": [
+      "CustomerID"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_CANCEL_ZI_VBRK_B_FKSTO",
+        "business_meaning": "Exclude cancelled/deleted documents via FKSTO <> 'X'",
+        "rule_category": "CANCELLATION",
+        "required_source_fields": [
+          "FKSTO"
+        ],
+        "required_transformation": "where FKSTO <> 'X'",
+        "applicable_cds_layer": "BASIC",
+        "expected_expression_pattern": "FKSTO <> 'X'",
+        "functional_test_expectation": "Cancelled indicator rows excluded from revenue and quantity totals.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_KNA1_D": {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "object_type": "DIMENSION",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "ZI_KNA1_B"
+    ],
+    "required_source_fields": {
+      "ZI_KNA1_B": [
+        "CustomerID",
+        "CustomerName"
+      ]
+    },
+    "required_output_aliases": [
+      "CustomerID",
+      "CustomerName"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CustomerID": "CHAR",
+      "CustomerName": "CHAR"
+    },
+    "keys": [
+      "CustomerID"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_MAKT_T": {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "object_type": "TEXT",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "MAKT"
+    ],
+    "required_source_fields": {
+      "MAKT": [
+        "MATNR",
+        "SPRAS",
+        "MAKTX"
+      ]
+    },
+    "required_output_aliases": [
+      "MATNR",
+      "SPRAS",
+      "ProductDescription"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "MATNR": "CHAR",
+      "SPRAS": "LANG",
+      "ProductDescription": "CHAR"
+    },
+    "keys": [
+      "MATNR",
+      "SPRAS"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#NOT_REQUIRED"
+    }
+  },
+  "ZI_TVKOT_T": {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "object_type": "TEXT",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "TVKOT"
+    ],
+    "required_source_fields": {
+      "TVKOT": [
+        "SPRAS",
+        "VKORG",
+        "VTEXT"
+      ]
+    },
+    "required_output_aliases": [
+      "SPRAS",
+      "VKORG",
+      "SalesOrganizationDescription"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "SPRAS": "LANG",
+      "VKORG": "CHAR",
+      "SalesOrganizationDescription": "CHAR"
+    },
+    "keys": [
+      "SPRAS",
+      "VKORG"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#NOT_REQUIRED"
+    }
+  },
+  "ZI_SALES_AND_DISTRIBUTION_COMP": {
+    "object_name": "ZI_SALES_AND_DISTRIBUTION_COMP",
+    "cds_layer": "COMPOSITE",
+    "object_type": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "ZI_VBRP_B"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "ProductID",
+      "BillingDate",
+      "SalesOrganization",
+      "KUNAG",
+      "Fksto",
+      "SalesOrganizationDescription",
+      "ProductDescription",
+      "CustomerID",
+      "CustomerName",
+      "WAERK",
+      "VRKME",
+      "TotalBilledQuantity",
+      "TotalNetRevenue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "BillingDocument": "CHAR",
+      "BillingDocumentItem": "NUMC",
+      "ProductID": "CHAR",
+      "BillingDate": "DATS",
+      "SalesOrganization": "CHAR",
+      "KUNAG": "CHAR",
+      "Fksto": "CHAR",
+      "SalesOrganizationDescription": "CHAR",
+      "ProductDescription": "CHAR",
+      "CustomerID": "CHAR",
+      "CustomerName": "CHAR",
+      "WAERK": "CUKY",
+      "VRKME": "UNIT",
+      "TotalBilledQuantity": "QUAN",
+      "TotalNetRevenue": "CURR"
+    },
+    "keys": [
+      "BillingDocument",
+      "BillingDocumentItem"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [
+      "WAERK"
+    ],
+    "unit_references": [
+      "VRKME"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "TotalNetRevenue",
+        "currency_field": "WAERK",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "TotalBilledQuantity": "VRKME"
+    },
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [
+      {
+        "target_entity": "ZI_VBRK_B",
+        "alias": "J1_VBRK",
+        "join_type": "INNER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      },
+      {
+        "target_entity": "ZI_TVKOT_T",
+        "alias": "J2_TVKOT",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      },
+      {
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J3_MAKT",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      },
+      {
+        "target_entity": "ZI_KNA1_D",
+        "alias": "J4_KNA1",
+        "join_type": "LEFT OUTER",
+        "required_join_fields": [],
+        "grain_strategy": "PRESERVED"
+      }
+    ],
+    "associations": [],
+    "measures": [
+      "TotalBilledQuantity",
+      "TotalNetRevenue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZI_SALES_AND_DISTRIBU_CUBE": {
+    "object_name": "ZI_SALES_AND_DISTRIBU_CUBE",
+    "cds_layer": "CUBE",
+    "object_type": "ANALYTICAL_CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "ZI_SALES_AND_DISTRIBUTION_COMP"
+    ],
+    "required_source_fields": {
+      "ZI_SALES_AND_DISTRIBUTION_COMP": [
+        "CustomerID",
+        "BillingDocument",
+        "BillingDocumentItem",
+        "CustomerName",
+        "ProductID",
+        "ProductDescription",
+        "SalesOrganization",
+        "SalesOrganizationDescription",
+        "BillingDate"
+      ]
+    },
+    "required_output_aliases": [
+      "CustomerID",
+      "BillingDocument",
+      "BillingDocumentItem",
+      "CustomerName",
+      "ProductID",
+      "ProductDescription",
+      "SalesOrganization",
+      "SalesOrganizationDescription",
+      "BillingDate",
+      "CalendarYear",
+      "CalendarMonth",
+      "WAERK",
+      "DisplayCurrency",
+      "VRKME",
+      "TotalNetRevenue",
+      "TotalBilledQuantity",
+      "TotalNetRevenueInDisplayCurrency",
+      "CurrentYearRevenue",
+      "PreviousYearRevenue"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CustomerID": "CHAR",
+      "BillingDocument": "CHAR",
+      "BillingDocumentItem": "NUMC",
+      "CustomerName": "CHAR",
+      "ProductID": "CHAR",
+      "ProductDescription": "CHAR",
+      "SalesOrganization": "CHAR",
+      "SalesOrganizationDescription": "CHAR",
+      "BillingDate": "DATS",
+      "CalendarYear": "NUMC",
+      "CalendarMonth": "NUMC",
+      "WAERK": "CUKY",
+      "DisplayCurrency": "CUKY",
+      "VRKME": "UNIT",
+      "TotalNetRevenue": "CURR",
+      "TotalBilledQuantity": "QUAN",
+      "TotalNetRevenueInDisplayCurrency": "CURR",
+      "CurrentYearRevenue": "CURR",
+      "PreviousYearRevenue": "CURR"
+    },
+    "keys": [
+      "CustomerID",
+      "BillingDocument",
+      "BillingDocumentItem"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [
+      "WAERK",
+      "DisplayCurrency"
+    ],
+    "unit_references": [
+      "VRKME"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "TotalNetRevenue",
+        "currency_field": "WAERK",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "TotalNetRevenueInDisplayCurrency",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "CurrentYearRevenue",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "PreviousYearRevenue",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "TotalBilledQuantity": "VRKME"
+    },
+    "parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "TotalNetRevenue",
+      "TotalBilledQuantity",
+      "TotalNetRevenueInDisplayCurrency",
+      "CurrentYearRevenue",
+      "PreviousYearRevenue"
+    ],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_DISPLAY_CURRENCY_CONVERSION",
+        "business_meaning": "Convert monetary amounts consistently into P_DisplayCurrency via currency_conversion().",
+        "rule_category": "CURRENCY_CONVERSION",
+        "required_source_fields": [
+          "P_DisplayCurrency",
+          "P_ExchangeRateType"
+        ],
+        "required_transformation": "currency_conversion(...) in Cube + DisplayCurrency semantics in Query only on converted measures",
+        "applicable_cds_layer": "CUBE",
+        "expected_expression_pattern": "currency_conversion(",
+        "functional_test_expectation": "Multi-currency billing totals convert accurately using exchange rate type and document date.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      },
+      {
+        "rule_id": "RULE_PERIOD_YOY_RESTRICTION",
+        "business_meaning": "Separate Current Year and Previous Year restricted measures via $parameters.P_CurrentYear and P_PreviousYear.",
+        "rule_category": "PERIOD_RESTRICTION",
+        "required_source_fields": [
+          "P_CurrentYear",
+          "P_PreviousYear"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CUBE",
+        "expected_expression_pattern": "P_CurrentYear",
+        "functional_test_expectation": "YoY Growth compares aggregated CurrentYear vs PreviousYear measures.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#CHECK"
+    }
+  },
+  "ZC_SALES_AND_DISTRIBU_Q": {
+    "object_name": "ZC_SALES_AND_DISTRIBU_Q",
+    "cds_layer": "CONSUMPTION",
+    "object_type": "CONSUMPTION_QUERY",
+    "entity_type": "PROJECTION_VIEW",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "ZI_SALES_AND_DISTRIBU_CUBE"
+    ],
+    "required_source_fields": {
+      "ZI_SALES_AND_DISTRIBU_CUBE": [
+        "CustomerID",
+        "BillingDocument",
+        "BillingDocumentItem",
+        "CustomerName",
+        "ProductID",
+        "ProductDescription",
+        "SalesOrganization",
+        "SalesOrganizationDescription",
+        "BillingDate"
+      ]
+    },
+    "required_output_aliases": [
+      "CustomerID",
+      "BillingDocument",
+      "BillingDocumentItem",
+      "CustomerName",
+      "ProductID",
+      "ProductDescription",
+      "SalesOrganization",
+      "SalesOrganizationDescription",
+      "BillingDate",
+      "CalendarYear",
+      "CalendarMonth",
+      "WAERK",
+      "DisplayCurrency",
+      "VRKME",
+      "TotalNetRevenue",
+      "TotalBilledQuantity",
+      "CurrentYearRevenue",
+      "PreviousYearRevenue",
+      "TotalNetRevenueInDisplayCurrency",
+      "YoYRevenueGrowthPercentage",
+      "AverageInvoiceValue",
+      "AverageSellingPrice",
+      "DistinctBillingDocumentCount",
+      "DistinctCustomerCount",
+      "PercentUnit",
+      "CalcPriceUnit"
+    ],
+    "strict_aliases_only": true,
+    "output_data_types": {
+      "CustomerID": "CHAR",
+      "BillingDocument": "CHAR",
+      "BillingDocumentItem": "NUMC",
+      "CustomerName": "CHAR",
+      "ProductID": "CHAR",
+      "ProductDescription": "CHAR",
+      "SalesOrganization": "CHAR",
+      "SalesOrganizationDescription": "CHAR",
+      "BillingDate": "DATS",
+      "CalendarYear": "NUMC",
+      "CalendarMonth": "NUMC",
+      "WAERK": "CUKY",
+      "DisplayCurrency": "CUKY",
+      "VRKME": "UNIT",
+      "TotalNetRevenue": "CURR",
+      "TotalBilledQuantity": "QUAN",
+      "CurrentYearRevenue": "CURR",
+      "PreviousYearRevenue": "CURR",
+      "TotalNetRevenueInDisplayCurrency": "CURR"
+    },
+    "keys": [
+      "CustomerID",
+      "BillingDocument",
+      "BillingDocumentItem"
+    ],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [
+      "WAERK",
+      "DisplayCurrency"
+    ],
+    "unit_references": [
+      "VRKME"
+    ],
+    "currency_bindings": [
+      {
+        "measure_alias": "TotalNetRevenue",
+        "currency_field": "WAERK",
+        "currency_role": "TRANSACTION",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": false,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "CurrentYearRevenue",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "PreviousYearRevenue",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      },
+      {
+        "measure_alias": "TotalNetRevenueInDisplayCurrency",
+        "currency_field": "DisplayCurrency",
+        "currency_role": "DISPLAY_CONVERTED",
+        "source_currency_field": null,
+        "target_currency_param": null,
+        "is_converted": true,
+        "conversion_date_field": null
+      }
+    ],
+    "quantity_bindings": {
+      "TotalBilledQuantity": "VRKME"
+    },
+    "parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "parameter_forwarding": {
+      "P_DisplayCurrency": "$parameters.P_DisplayCurrency",
+      "P_ExchangeRateType": "$parameters.P_ExchangeRateType",
+      "P_CurrentYear": "$parameters.P_CurrentYear",
+      "P_PreviousYear": "$parameters.P_PreviousYear"
+    },
+    "joins": [],
+    "associations": [],
+    "measures": [
+      "TotalNetRevenue",
+      "TotalBilledQuantity",
+      "CurrentYearRevenue",
+      "PreviousYearRevenue",
+      "TotalNetRevenueInDisplayCurrency",
+      "YoYRevenueGrowthPercentage",
+      "AverageInvoiceValue",
+      "AverageSellingPrice",
+      "DistinctBillingDocumentCount",
+      "DistinctCustomerCount"
+    ],
+    "formula_dependencies": {
+      "YoYRevenueGrowthPercentage": [
+        "CurrentYearRevenue",
+        "PreviousYearRevenue"
+      ],
+      "AverageInvoiceValue": [
+        "TotalNetRevenue",
+        "DistinctBillingDocumentCount"
+      ],
+      "AverageSellingPrice": [
+        "TotalNetRevenue",
+        "TotalBilledQuantity"
+      ],
+      "DistinctBillingDocumentCount": [
+        "Key"
+      ],
+      "DistinctCustomerCount": [
+        "Key"
+      ]
+    },
+    "business_filters": [],
+    "business_rules": [
+      {
+        "rule_id": "RULE_KPI_YOYREVENUEGROWTHPERCENTAGE",
+        "business_meaning": "Year-over-Year revenue growth rate comparing current year to previous year",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "CurrentYearRevenue",
+          "PreviousYearRevenue"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "YoYRevenueGrowthPercentage",
+        "functional_test_expectation": "KPI 'YoYRevenueGrowthPercentage' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      },
+      {
+        "rule_id": "RULE_KPI_AVERAGEINVOICEVALUE",
+        "business_meaning": "Average revenue generated per distinct billing document",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "TotalNetRevenue",
+          "DistinctBillingDocumentCount"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "AverageInvoiceValue",
+        "functional_test_expectation": "KPI 'AverageInvoiceValue' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      },
+      {
+        "rule_id": "RULE_KPI_AVERAGESELLINGPRICE",
+        "business_meaning": "Average realized price per unit sold",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "TotalNetRevenue",
+          "TotalBilledQuantity"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "AverageSellingPrice",
+        "functional_test_expectation": "KPI 'AverageSellingPrice' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      },
+      {
+        "rule_id": "RULE_KPI_DISTINCTBILLINGDOCUMENTCOUNT",
+        "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Key"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "DistinctBillingDocumentCount",
+        "functional_test_expectation": "KPI 'DistinctBillingDocumentCount' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      },
+      {
+        "rule_id": "RULE_KPI_DISTINCTCUSTOMERCOUNT",
+        "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Key"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "DistinctCustomerCount",
+        "functional_test_expectation": "KPI 'DistinctCustomerCount' implemented via verified analytical formula in Query.",
+        "implementation_status": "PLANNED",
+        "evidence": ""
+      }
+    ],
+    "authorization_requirements": {
+      "check": "#NOT_ALLOWED",
+      "inherited_from": "ZI_SALES_AND_DISTRIBU_CUBE"
+    }
+  },
+  "ZDCL_SALES_AND_DISTRIBU": {
+    "object_name": "ZDCL_SALES_AND_DISTRIBU",
+    "cds_layer": "DCL",
+    "object_type": "DCL",
+    "entity_type": "VIEW_ENTITY",
+    "sap_release": "2023",
+    "business_domain": "Sales and Distribution",
+    "source_objects": [
+      "ZI_SALES_AND_DISTRIBU_CUBE"
+    ],
+    "required_source_fields": {},
+    "required_output_aliases": [],
+    "strict_aliases_only": false,
+    "output_data_types": {},
+    "keys": [],
+    "grain": "VBRK(MANDT, VBELN); VBRP(MANDT, VBELN, POSNR); KNA1(MANDT, KUNNR); MAKT(MANDT, MATNR, SPRAS); TVKOT(MANDT, SPRAS, VKORG)",
+    "currency_references": [],
+    "unit_references": [],
+    "currency_bindings": [],
+    "quantity_bindings": {},
+    "parameters": {},
+    "parameter_forwarding": {},
+    "joins": [],
+    "associations": [],
+    "measures": [],
+    "formula_dependencies": {},
+    "business_filters": [],
+    "business_rules": [],
+    "authorization_requirements": {
+      "grant_select_on": "ZI_SALES_AND_DISTRIBU_CUBE",
+      "pfcg_object": "V_VBRK_VKO",
+      "auth_field": "VKORG",
+      "pfcg_field": "SalesOrganization"
+    }
+  }
+}

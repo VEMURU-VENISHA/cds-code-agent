@@ -1,0 +1,62 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "declared_parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "declared_parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  }
+]

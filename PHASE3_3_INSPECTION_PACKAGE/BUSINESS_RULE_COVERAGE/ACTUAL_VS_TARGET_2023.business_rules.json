@@ -1,0 +1,43 @@
+{
+  "business_rules": [
+    {
+      "rule_id": "RULE_KPI_TARGETATTAINMENTPERCENTAGE",
+      "business_meaning": "Actual / Target * 100.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Actual",
+        "Target"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "TargetAttainmentPercentage",
+      "functional_test_expectation": "KPI 'TargetAttainmentPercentage' implemented via verified analytical formula in Query.",
+      "implementation_status": "PLANNED",
+      "evidence": ""
+    }
+  ],
+  "coverage": {
+    "total_rules": 1,
+    "implemented_count": 1,
+    "missing_count": 0,
+    "passed": true,
+    "missing_rules": [],
+    "rules": [
+      {
+        "rule_id": "RULE_KPI_TARGETATTAINMENTPERCENTAGE",
+        "business_meaning": "Actual / Target * 100.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Actual",
+          "Target"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "TargetAttainmentPercentage",
+        "functional_test_expectation": "KPI 'TargetAttainmentPercentage' implemented via verified analytical formula in Query.",
+        "implementation_status": "IMPLEMENTED",
+        "evidence": "KPI 'TargetAttainmentPercentage' verified in parsed Consumption query ['ZC_ACTUAL_TGT_Q']."
+      }
+    ]
+  }
+}

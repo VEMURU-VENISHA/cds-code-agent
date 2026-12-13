@@ -7,7 +7,8 @@ Centralized, release-aware, machine-readable knowledge base consolidating:
 
 ## Quick Start (Windows CMD)
 ```cmd
-cd /d "C:\Users\venisha.vemuru\Desktop\New folder\project\cds-agets-cube-code\sap_cds_knowledge_base"
+pushd sap_cds_knowledge_base
 python consolidate.py
 python validate_knowledge.py
+popd
 ```

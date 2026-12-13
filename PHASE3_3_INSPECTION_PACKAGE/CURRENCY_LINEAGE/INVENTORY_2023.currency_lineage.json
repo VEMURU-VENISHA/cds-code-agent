@@ -1,0 +1,105 @@
+[
+  {
+    "object_name": "ZI_MARD_B",
+    "cds_layer": "BASIC",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZI_MBEW_B",
+    "cds_layer": "BASIC",
+    "currency_fields": [
+      {
+        "alias": "StockValue",
+        "source_entity": "MBEW",
+        "source_field": "SALK3",
+        "source_expression": "Source.SALK3",
+        "referenced_qualified": [
+          [
+            "Source",
+            "SALK3"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_INVENTORY_COMP",
+    "cds_layer": "COMPOSITE",
+    "currency_fields": [
+      {
+        "alias": "StockValue",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "StockValue",
+        "source_expression": "cast( 0 as abap.curr( 15, 2 ) )",
+        "referenced_qualified": [],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "cds_layer": "CUBE",
+    "currency_fields": [
+      {
+        "alias": "StockValue",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "StockValue",
+        "source_expression": "Source.StockValue",
+        "referenced_qualified": [
+          [
+            "Source",
+            "StockValue"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CURR",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "cds_layer": "CONSUMPTION",
+    "currency_fields": []
+  },
+  {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "cds_layer": "DCL",
+    "currency_fields": []
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "phase3_2_recovered_tokens_recorded": 85683,
+  "phase3_2_prompt_avg_chars": 30041.1,
+  "phase3_3_prompt_avg_chars": 19947.0,
+  "phase3_3_prompt_max": {
+    "scenario": "SALES_PERFORMANCE_2023",
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "prompt_chars": 48933,
+    "estimated_tokens": 12233
+  },
+  "phase3_3_trimmed_count": 0,
+  "optimizations_applied": [
+    "Excluded HTTP/CSRF/ETag/ADT deployment errors from CDS generation prompt retrieval",
+    "Layer-filtered mandatory rules and compacted table/error/annotation/function prose under budget pressure",
+    "Eliminated unsafe character truncation (SECTION_TRIMMED_SAFELY) while preserving full contracts and rules",
+    "Enabled per-object SQLite checkpoint recovery with transitive dependency invalidation"
+  ]
+}

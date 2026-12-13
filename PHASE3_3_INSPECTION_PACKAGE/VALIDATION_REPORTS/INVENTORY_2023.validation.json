@@ -1,0 +1,2423 @@
+{
+  "overall_status": "WAITING_FOR_DEPLOYMENT_APPROVAL",
+  "cross_layer_validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "activation_order": [
+      "ZI_MARD_B",
+      "ZI_MBEW_B",
+      "ZI_INVENTORY_COMP",
+      "ZI_INVENTORY_ANALYTICS_CUBE",
+      "ZC_INVENTORY_ANALYTICS_Q",
+      "ZDCL_INVENTORY_ANALYTICS"
+    ],
+    "field_lineage": [
+      {
+        "object_name": "ZI_MARD_B",
+        "layer": "BASIC",
+        "source_object": "MARD",
+        "source_expression": "Source.MATNR",
+        "target_alias": "Material",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MARD_B",
+        "layer": "BASIC",
+        "source_object": "MARD",
+        "source_expression": "Source.WERKS",
+        "target_alias": "Plant",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MARD_B",
+        "layer": "BASIC",
+        "source_object": "MARD",
+        "source_expression": "Source.LGORT",
+        "target_alias": "StorageLocation",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MARD_B",
+        "layer": "BASIC",
+        "source_object": "MARD",
+        "source_expression": "Source.MEINS",
+        "target_alias": "MEINS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MARD_B",
+        "layer": "BASIC",
+        "source_object": "MARD",
+        "source_expression": "Source.LABST",
+        "target_alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "MEINS",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MBEW_B",
+        "layer": "BASIC",
+        "source_object": "MBEW",
+        "source_expression": "Source.MATNR",
+        "target_alias": "MATNR",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MBEW_B",
+        "layer": "BASIC",
+        "source_object": "MBEW",
+        "source_expression": "Source.BWKEY",
+        "target_alias": "ValuationArea",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MBEW_B",
+        "layer": "BASIC",
+        "source_object": "MBEW",
+        "source_expression": "Source.WAERS",
+        "target_alias": "WAERS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_MBEW_B",
+        "layer": "BASIC",
+        "source_object": "MBEW",
+        "source_expression": "Source.SALK3",
+        "target_alias": "StockValue",
+        "currency_reference": "WAERS",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "Source1.Material",
+        "target_alias": "Material",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "Source1.Plant",
+        "target_alias": "Plant",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "Source1.StorageLocation",
+        "target_alias": "StorageLocation",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "cast( '' as abap.char( 40 ) )",
+        "target_alias": "ValuationArea",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "cast( '' as abap.cuky )",
+        "target_alias": "WAERS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "Source1.MEINS",
+        "target_alias": "MEINS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "Source1.CurrentStockQuantity",
+        "target_alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "MEINS",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_COMP",
+        "layer": "COMPOSITE",
+        "source_object": "ZI_MARD_B",
+        "source_expression": "cast( 0 as abap.curr( 15, 2 ) )",
+        "target_alias": "StockValue",
+        "currency_reference": "WAERS",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.Material",
+        "target_alias": "Material",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.Plant",
+        "target_alias": "Plant",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.ValuationArea",
+        "target_alias": "ValuationArea",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.StorageLocation",
+        "target_alias": "StorageLocation",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.WAERS",
+        "target_alias": "WAERS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.MEINS",
+        "target_alias": "MEINS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.CurrentStockQuantity",
+        "target_alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": "MEINS",
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "layer": "CUBE",
+        "source_object": "ZI_INVENTORY_COMP",
+        "source_expression": "Source.StockValue",
+        "target_alias": "StockValue",
+        "currency_reference": "WAERS",
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "Material",
+        "target_alias": "Material",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "Plant",
+        "target_alias": "Plant",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "ValuationArea",
+        "target_alias": "ValuationArea",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "StorageLocation",
+        "target_alias": "StorageLocation",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "WAERS",
+        "target_alias": "WAERS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "MEINS",
+        "target_alias": "MEINS",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "CalcPriceUnit",
+        "target_alias": "CalcPriceUnit",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "CurrentStockQuantity",
+        "target_alias": "CurrentStockQuantity",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "StockValue",
+        "target_alias": "StockValue",
+        "currency_reference": null,
+        "quantity_unit_reference": null,
+        "verified_in_upstream": true
+      },
+      {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "layer": "CONSUMPTION",
+        "source_object": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_expression": "ratio_of( portion => curr_to_decfloat_amount( StockValue ), total => CurrentStockQuantity )",
+        "target_alias": "ValuationRatio",
+        "currency_reference": null,
+        "quantity_unit_reference": "CalcPriceUnit",
+        "verified_in_upstream": true
+      }
+    ],
+    "kpi_lineage": [
+      {
+        "kpi_name": "ValuationRatio",
+        "business_formula": "Aggregated Numerator / Aggregated Denominator.",
+        "target_layer": "CONSUMPTION",
+        "target_objects": [
+          "ZC_INVENTORY_ANALYTICS_Q"
+        ],
+        "covered": true
+      }
+    ]
+  },
+  "validation_20_stage": {
+    "passed": true,
+    "verification_label": "OFFLINE_VALIDATED",
+    "stages_executed": 20,
+    "errors": [],
+    "warnings": [],
+    "issues": [],
+    "per_object": {
+      "ZI_MARD_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_MBEW_B": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_INVENTORY_COMP": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZI_INVENTORY_ANALYTICS_CUBE": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZC_INVENTORY_ANALYTICS_Q": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "ZDCL_INVENTORY_ANALYTICS": {
+        "passed": true,
+        "verification_label": "OFFLINE_VALIDATED",
+        "stages_executed": 20,
+        "blocking_error_count": 0,
+        "warning_count": 0,
+        "issues": [],
+        "stage_summary": [
+          {
+            "stage_number": 1,
+            "stage_name": "Generation context validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 2,
+            "stage_name": "CDS syntax structure validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 3,
+            "stage_name": "Object-type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 4,
+            "stage_name": "Release compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 5,
+            "stage_name": "Annotation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 6,
+            "stage_name": "Source and field validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 7,
+            "stage_name": "Key and grain validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 8,
+            "stage_name": "Join and association validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 9,
+            "stage_name": "Parameter validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 10,
+            "stage_name": "Function validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 11,
+            "stage_name": "Expression type validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 12,
+            "stage_name": "CAST validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 13,
+            "stage_name": "Currency and quantity validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 14,
+            "stage_name": "Aggregation validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 15,
+            "stage_name": "Formula validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 16,
+            "stage_name": "Authorization validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 17,
+            "stage_name": "Dependency validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 18,
+            "stage_name": "Cross-layer validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 19,
+            "stage_name": "Business requirement coverage validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          },
+          {
+            "stage_number": 20,
+            "stage_name": "Analytical query and SAC design compatibility validation",
+            "status": "PASS",
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      }
+    },
+    "parsed_output_schemas": {
+      "ZI_MARD_B": {
+        "object_name": "ZI_MARD_B",
+        "cds_layer": "BASIC",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "MARD",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "MARD"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "Material",
+            "source_entity": "MARD",
+            "source_field": "MATNR",
+            "source_expression": "Source.MATNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MATNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Plant",
+            "source_entity": "MARD",
+            "source_field": "WERKS",
+            "source_expression": "Source.WERKS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WERKS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StorageLocation",
+            "source_entity": "MARD",
+            "source_field": "LGORT",
+            "source_expression": "Source.LGORT",
+            "referenced_qualified": [
+              [
+                "Source",
+                "LGORT"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "MEINS",
+            "source_entity": "MARD",
+            "source_field": "MEINS",
+            "source_expression": "Source.MEINS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MEINS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentStockQuantity",
+            "source_entity": "MARD",
+            "source_field": "LABST",
+            "source_expression": "Source.LABST",
+            "referenced_qualified": [
+              [
+                "Source",
+                "LABST"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "MEINS",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "Material",
+          "Plant",
+          "StorageLocation",
+          "MEINS",
+          "CurrentStockQuantity"
+        ],
+        "keys": [
+          "Material",
+          "Plant",
+          "StorageLocation"
+        ],
+        "currency_references": [],
+        "unit_references": [
+          "MEINS"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_MBEW_B": {
+        "object_name": "ZI_MBEW_B",
+        "cds_layer": "BASIC",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "MBEW",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "MBEW"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "MATNR",
+            "source_entity": "MBEW",
+            "source_field": "MATNR",
+            "source_expression": "Source.MATNR",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MATNR"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ValuationArea",
+            "source_entity": "MBEW",
+            "source_field": "BWKEY",
+            "source_expression": "Source.BWKEY",
+            "referenced_qualified": [
+              [
+                "Source",
+                "BWKEY"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERS",
+            "source_entity": "MBEW",
+            "source_field": "WAERS",
+            "source_expression": "Source.WAERS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StockValue",
+            "source_entity": "MBEW",
+            "source_field": "SALK3",
+            "source_expression": "Source.SALK3",
+            "referenced_qualified": [
+              [
+                "Source",
+                "SALK3"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERS",
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "MATNR",
+          "ValuationArea",
+          "WAERS",
+          "StockValue"
+        ],
+        "keys": [
+          "MATNR",
+          "ValuationArea"
+        ],
+        "currency_references": [
+          "WAERS"
+        ],
+        "unit_references": [],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_INVENTORY_COMP": {
+        "object_name": "ZI_INVENTORY_COMP",
+        "cds_layer": "COMPOSITE",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_MARD_B",
+        "primary_alias": "Source1",
+        "source_dependencies": [
+          "ZI_MARD_B",
+          "ZI_MBEW_B"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "Material",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "Material",
+            "source_expression": "Source1.Material",
+            "referenced_qualified": [
+              [
+                "Source1",
+                "Material"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Plant",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "Plant",
+            "source_expression": "Source1.Plant",
+            "referenced_qualified": [
+              [
+                "Source1",
+                "Plant"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StorageLocation",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "StorageLocation",
+            "source_expression": "Source1.StorageLocation",
+            "referenced_qualified": [
+              [
+                "Source1",
+                "StorageLocation"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ValuationArea",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "ValuationArea",
+            "source_expression": "cast( '' as abap.char( 40 ) )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": true,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERS",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "WAERS",
+            "source_expression": "cast( '' as abap.cuky )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "MEINS",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "MEINS",
+            "source_expression": "Source1.MEINS",
+            "referenced_qualified": [
+              [
+                "Source1",
+                "MEINS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentStockQuantity",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "CurrentStockQuantity",
+            "source_expression": "Source1.CurrentStockQuantity",
+            "referenced_qualified": [
+              [
+                "Source1",
+                "CurrentStockQuantity"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "MEINS",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StockValue",
+            "source_entity": "ZI_MARD_B",
+            "source_field": "StockValue",
+            "source_expression": "cast( 0 as abap.curr( 15, 2 ) )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": "WAERS",
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "Material",
+          "Plant",
+          "StorageLocation",
+          "ValuationArea",
+          "WAERS",
+          "MEINS",
+          "CurrentStockQuantity",
+          "StockValue"
+        ],
+        "keys": [
+          "Material",
+          "Plant",
+          "StorageLocation",
+          "ValuationArea"
+        ],
+        "currency_references": [
+          "WAERS"
+        ],
+        "unit_references": [
+          "MEINS"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 2,
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZI_INVENTORY_ANALYTICS_CUBE": {
+        "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "cds_layer": "CUBE",
+        "entity_type": "VIEW_ENTITY",
+        "primary_source": "ZI_INVENTORY_COMP",
+        "primary_alias": "Source",
+        "source_dependencies": [
+          "ZI_INVENTORY_COMP"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "Material",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "Material",
+            "source_expression": "Source.Material",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Material"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Plant",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "Plant",
+            "source_expression": "Source.Plant",
+            "referenced_qualified": [
+              [
+                "Source",
+                "Plant"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ValuationArea",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "ValuationArea",
+            "source_expression": "Source.ValuationArea",
+            "referenced_qualified": [
+              [
+                "Source",
+                "ValuationArea"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StorageLocation",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "StorageLocation",
+            "source_expression": "Source.StorageLocation",
+            "referenced_qualified": [
+              [
+                "Source",
+                "StorageLocation"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": true,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERS",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "WAERS",
+            "source_expression": "Source.WAERS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "WAERS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": true,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "MEINS",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "MEINS",
+            "source_expression": "Source.MEINS",
+            "referenced_qualified": [
+              [
+                "Source",
+                "MEINS"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": true,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentStockQuantity",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "CurrentStockQuantity",
+            "source_expression": "Source.CurrentStockQuantity",
+            "referenced_qualified": [
+              [
+                "Source",
+                "CurrentStockQuantity"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": "MEINS",
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StockValue",
+            "source_entity": "ZI_INVENTORY_COMP",
+            "source_field": "StockValue",
+            "source_expression": "Source.StockValue",
+            "referenced_qualified": [
+              [
+                "Source",
+                "StockValue"
+              ]
+            ],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": "WAERS",
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#SUM",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "Material",
+          "Plant",
+          "ValuationArea",
+          "StorageLocation",
+          "WAERS",
+          "MEINS",
+          "CurrentStockQuantity",
+          "StockValue"
+        ],
+        "keys": [
+          "Material",
+          "Plant",
+          "ValuationArea",
+          "StorageLocation"
+        ],
+        "currency_references": [
+          "WAERS"
+        ],
+        "unit_references": [
+          "MEINS"
+        ],
+        "authorization_check": "#CHECK",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZC_INVENTORY_ANALYTICS_Q": {
+        "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+        "cds_layer": "CONSUMPTION",
+        "entity_type": "PROJECTION_VIEW",
+        "primary_source": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "primary_alias": "",
+        "source_dependencies": [
+          "ZI_INVENTORY_ANALYTICS_CUBE"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [
+          {
+            "alias": "Material",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "Material",
+            "source_expression": "Material",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "Material"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "Plant",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "Plant",
+            "source_expression": "Plant",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "Plant"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ValuationArea",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "ValuationArea",
+            "source_expression": "ValuationArea",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "ValuationArea"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CHAR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StorageLocation",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "StorageLocation",
+            "source_expression": "StorageLocation",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "StorageLocation"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "WAERS",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "WAERS",
+            "source_expression": "WAERS",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "WAERS"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CUKY",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "MEINS",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "MEINS",
+            "source_expression": "MEINS",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "MEINS"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNIT",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CalcPriceUnit",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "CalcPriceUnit",
+            "source_expression": "CalcPriceUnit",
+            "referenced_qualified": [],
+            "referenced_unqualified": [],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DD_CDS_CALCULATED_UNIT",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "CurrentStockQuantity",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "CurrentStockQuantity",
+            "source_expression": "CurrentStockQuantity",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "CurrentStockQuantity"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "UNKNOWN",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "TRANSACTION",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "StockValue",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "StockValue",
+            "source_expression": "StockValue",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "StockValue"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "CURR",
+            "is_key": false,
+            "is_calculated": false,
+            "currency_reference": null,
+            "quantity_reference": null,
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "",
+            "exception_aggregation_steps": []
+          },
+          {
+            "alias": "ValuationRatio",
+            "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+            "source_field": "ValuationRatio",
+            "source_expression": "ratio_of( portion => curr_to_decfloat_amount( StockValue ), total => CurrentStockQuantity )",
+            "referenced_qualified": [],
+            "referenced_unqualified": [
+              "StockValue",
+              "CurrentStockQuantity"
+            ],
+            "referenced_projection_fields": [],
+            "inferred_data_type": "DECFLOAT34",
+            "is_key": false,
+            "is_calculated": true,
+            "currency_reference": null,
+            "quantity_reference": "CalcPriceUnit",
+            "currency_role": "UNKNOWN",
+            "is_converted_currency": false,
+            "is_currency_code_col": false,
+            "is_unit_code_col": false,
+            "aggregation_default": "#FORMULA",
+            "exception_aggregation_steps": []
+          }
+        ],
+        "exposed_fields": [
+          "Material",
+          "Plant",
+          "ValuationArea",
+          "StorageLocation",
+          "WAERS",
+          "MEINS",
+          "CalcPriceUnit",
+          "CurrentStockQuantity",
+          "StockValue",
+          "ValuationRatio"
+        ],
+        "keys": [],
+        "currency_references": [],
+        "unit_references": [
+          "CalcPriceUnit"
+        ],
+        "authorization_check": "#NOT_ALLOWED",
+        "dcl_role_name": "",
+        "dcl_grant_target": "",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "",
+        "dcl_pfcg_fields": [],
+        "dcl_auth_fields": [],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      },
+      "ZDCL_INVENTORY_ANALYTICS": {
+        "object_name": "ZDCL_INVENTORY_ANALYTICS",
+        "cds_layer": "DCL",
+        "entity_type": "ACCESS_CONTROL",
+        "primary_source": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "primary_alias": "",
+        "source_dependencies": [
+          "ZI_INVENTORY_ANALYTICS_CUBE"
+        ],
+        "parameters": {},
+        "parameter_forwarding_calls": {},
+        "joins": [],
+        "associations": [],
+        "where_clause": "",
+        "where_referenced_identifiers": [],
+        "group_by_fields": [],
+        "fields": [],
+        "exposed_fields": [],
+        "keys": [],
+        "currency_references": [],
+        "unit_references": [],
+        "authorization_check": "UNKNOWN",
+        "dcl_role_name": "ZDCL_INVENTORY_ANALYTICS",
+        "dcl_grant_target": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "dcl_inheriting_from": null,
+        "dcl_incomplete_inheritance": false,
+        "dcl_pfcg_object": "M_MSEG_WWA",
+        "dcl_pfcg_fields": [
+          "Plant"
+        ],
+        "dcl_auth_fields": [
+          "WERKS"
+        ],
+        "union_branches_count": 1,
+        "parse_warnings": [],
+        "sap_verified": false
+      }
+    },
+    "business_rule_coverage": {
+      "total_rules": 1,
+      "implemented_count": 1,
+      "missing_count": 0,
+      "passed": true,
+      "missing_rules": [],
+      "rules": [
+        {
+          "rule_id": "RULE_KPI_VALUATIONRATIO",
+          "business_meaning": "Aggregated Numerator / Aggregated Denominator.",
+          "rule_category": "KPI_DEFINITION",
+          "required_source_fields": [
+            "Numerator",
+            "Denominator"
+          ],
+          "required_transformation": "",
+          "applicable_cds_layer": "CONSUMPTION",
+          "expected_expression_pattern": "ValuationRatio",
+          "functional_test_expectation": "KPI 'ValuationRatio' implemented via verified analytical formula in Query.",
+          "implementation_status": "IMPLEMENTED",
+          "evidence": "KPI 'ValuationRatio' verified in parsed Consumption query ['ZC_INVENTORY_ANALYTICS_Q']."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,474 @@
+[
+  {
+    "object_name": "ZI_MARD_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "MARD"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "Material",
+        "source_entity": "MARD",
+        "source_field": "MATNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Plant",
+        "source_entity": "MARD",
+        "source_field": "WERKS",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "StorageLocation",
+        "source_entity": "MARD",
+        "source_field": "LGORT",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "MARD",
+        "source_field": "MEINS",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "source_entity": "MARD",
+        "source_field": "LABST",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_MBEW_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "MBEW"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "MATNR",
+        "source_entity": "MBEW",
+        "source_field": "MATNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuationArea",
+        "source_entity": "MBEW",
+        "source_field": "BWKEY",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BWTAR",
+        "source_entity": "MBEW",
+        "source_field": "BWTAR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "MBEW",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "MBEW",
+        "source_field": "MEINS",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "source_entity": "MBEW",
+        "source_field": "LBKUM",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "StockValue",
+        "source_entity": "MBEW",
+        "source_field": "SALK3",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_T001W_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "T001W"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "Werks",
+        "source_entity": "T001W",
+        "source_field": "WERKS",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Bwkey",
+        "source_entity": "T001W",
+        "source_field": "BWKEY",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Name1",
+        "source_entity": "T001W",
+        "source_field": "NAME1",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_INVENTORY_COMP",
+    "cds_layer": "COMPOSITE",
+    "sources": [
+      "ZI_MARD_B",
+      "ZI_T001W_B",
+      "ZI_MBEW_B"
+    ],
+    "joins": [
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_T001W_B",
+        "alias": "Lkp1",
+        "on_condition": "Source1.Plant = Lkp1.Werks",
+        "qualified_refs": [
+          [
+            "Source1",
+            "Plant"
+          ],
+          [
+            "Lkp1",
+            "Werks"
+          ]
+        ],
+        "unqualified_refs": []
+      }
+    ],
+    "union_branches": 2,
+    "fields": [
+      {
+        "alias": "Material",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "Material",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Plant",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "Plant",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "StorageLocation",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "StorageLocation",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuationArea",
+        "source_entity": "ZI_T001W_B",
+        "source_field": "Bwkey",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BWTAR",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "BWTAR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "MEINS",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "CurrentStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "ValuatedStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "StockValue",
+        "source_entity": "ZI_MARD_B",
+        "source_field": "StockValue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "cds_layer": "CUBE",
+    "sources": [
+      "ZI_INVENTORY_COMP"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "Material",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "Material",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Plant",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "Plant",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuationArea",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "ValuationArea",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "StorageLocation",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "StorageLocation",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BWTAR",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "BWTAR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "MEINS",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "CurrentStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "StockValue",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "StockValue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "source_entity": "ZI_INVENTORY_COMP",
+        "source_field": "ValuatedStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": "#SUM"
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "cds_layer": "CONSUMPTION",
+    "sources": [
+      "ZI_INVENTORY_ANALYTICS_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "Material",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "Material",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Plant",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "Plant",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuationArea",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "ValuationArea",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "StorageLocation",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "StorageLocation",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BWTAR",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "BWTAR",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "MEINS",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "MEINS",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CalcPriceUnit",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "CalcPriceUnit",
+        "inferred_type": "DD_CDS_CALCULATED_UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "CurrentStockQuantity",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "CurrentStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "StockValue",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "StockValue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuatedStockQuantity",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "ValuatedStockQuantity",
+        "inferred_type": "QUAN",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ValuationRatio",
+        "source_entity": "ZI_INVENTORY_ANALYTICS_CUBE",
+        "source_field": "ValuationRatio",
+        "inferred_type": "DECFLOAT34",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "cds_layer": "DCL",
+    "sources": [
+      "ZI_INVENTORY_ANALYTICS_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": []
+  }
+]

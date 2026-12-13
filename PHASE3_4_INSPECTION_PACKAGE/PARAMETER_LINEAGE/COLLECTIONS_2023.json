@@ -1,0 +1,31 @@
+[
+  {
+    "object_name": "ZI_BSID_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "declared_parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "declared_parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZDCL_COLLECTIONS",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  }
+]

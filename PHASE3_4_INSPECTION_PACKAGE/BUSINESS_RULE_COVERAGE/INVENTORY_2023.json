@@ -1,0 +1,24 @@
+{
+  "total_rules": 1,
+  "implemented_count": 1,
+  "missing_count": 0,
+  "passed": true,
+  "missing_rules": [],
+  "rules": [
+    {
+      "rule_id": "RULE_KPI_VALUATIONRATIO",
+      "business_meaning": "Aggregated Numerator / Aggregated Denominator.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Numerator",
+        "Denominator"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "ValuationRatio",
+      "functional_test_expectation": "KPI 'ValuationRatio' implemented via verified analytical formula in Query.",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": "KPI 'ValuationRatio' verified in parsed Consumption query ['ZC_INVENTORY_ANALYTICS_Q']."
+    }
+  ]
+}

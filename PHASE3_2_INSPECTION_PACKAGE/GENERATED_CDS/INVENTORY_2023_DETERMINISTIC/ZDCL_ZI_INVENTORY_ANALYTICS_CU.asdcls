@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_INVENTORY_ANALYTICS_CUBE'
+@MappingRole: true
+define role ZDCL_ZI_INVENTORY_ANALYTICS_CU {
+  grant select on ZI_INVENTORY_ANALYTICS_CUBE
+    where inheriting conditions from entity;
+}

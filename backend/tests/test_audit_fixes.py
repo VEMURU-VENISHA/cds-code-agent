@@ -58,6 +58,11 @@ def test_ddic_resolver_chains_data_element_to_domain_and_respects_request_limit(
         sap_password="SECRET",
     )
     conn = SAPADTConnector(settings)
+    conn.get_ddic_field_types = MagicMock(
+        side_effect=lambda k: (conn.client.get_ddic_element_info(k) if str(k).upper() == "ZI_TEST" else {}, None)
+    )
+    conn.client.get_ddic_table_or_structure = MagicMock(return_value={})
+    conn.get_ddl_source = MagicMock(side_effect=RuntimeError("offline mock"))
     conn.client.get_ddic_element_info = MagicMock(
         return_value={"Customer": {"ddic_data_element": "KUNAG", "domain": "UNKNOWN", "abap_data_type": "UNKNOWN"}}
     )

@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "no_t001w_blocked": true,
+  "no_t001w_blocking_errors": [
+    "GRAIN_DCL_AUTH_MISMATCH: DCL authorizes by 'Plant' (WERKS), but MBEW valuation stream lacks Plant without verified T001W Plant-to-ValuationArea mapping; stock value rows would be blank/dropped by authorization."
+  ],
+  "p100_dcl_authorized_stock_qty": 30.0,
+  "p100_dcl_authorized_stock_value": 1500.0,
+  "p100_same_grain_valuated_qty": 30.0,
+  "p100_valuation_ratio_per_unit": 50.0,
+  "unmapped_blank_plant_value_retained": 0.0
+}

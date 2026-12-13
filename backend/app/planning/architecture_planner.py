@@ -88,19 +88,30 @@ class ArchitecturePlanner:
                 stem = stem[len(prefix) :]
                 break
 
+        dom_aliases = {
+            "ACTUALTARGET": "ACTUAL_TGT",
+            "COLLECTIONS": "COLLECTIONS",
+            "SALES_PERFORMANCE": "SALES_PERF",
+        }
+        dom_norm = dom_aliases.get(dom, dom)
         use_business_naming = (
             "performance" in req_low
             or "analytical" in req_low
             or len(f"ZI_{stem}_CUBE") > 30
             or clean_src.startswith("P_")
+            or dom_norm in ("COLLECTIONS", "ACTUAL_TGT", "PROCUREMENT", "INVENTORY")
         )
-        if use_business_naming and dom and dom not in ("GENERAL", "UNKNOWN"):
-            if "performance" in req_low or dom == "PROCUREMENT":
-                base = "ZI_SALES_PERFORMANCE_CUBE" if dom in ("SALES", "BILLING") else f"ZI_{dom}_PERF_CUBE"
+        if use_business_naming and dom_norm and dom_norm not in ("GENERAL", "UNKNOWN"):
+            if dom_norm in ("SALES", "BILLING") and "performance" in req_low:
+                base = "ZI_SALES_PERFORMANCE_CUBE"
+            elif dom_norm == "PROCUREMENT":
+                base = "ZI_PROCUREMENT_PERF_CUBE"
+            elif dom_norm in ("COLLECTIONS", "ACTUAL_TGT"):
+                base = f"ZI_{dom_norm}_CUBE"
             else:
-                base = f"ZI_{dom}_ANALYTICS_CUBE"
+                base = f"ZI_{dom_norm}_ANALYTICS_CUBE"
             if len(base) > 30:
-                base = f"ZI_{dom[:18]}_CUBE"
+                base = f"ZI_{dom_norm[:18]}_CUBE"
         else:
             trimmed_stem = stem.rstrip("_")[: 30 - len("ZI__CUBE")].rstrip("_") or clean_src[:20]
             base = f"ZI_{trimmed_stem}_CUBE"

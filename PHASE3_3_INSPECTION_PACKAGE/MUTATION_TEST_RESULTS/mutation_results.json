@@ -1,0 +1,13 @@
+{
+  "phase3_mutation_suite": {
+    "total_mutations": 10,
+    "mutations_caught": 10,
+    "catch_rate": 100.0
+  },
+  "template_verifier": {
+    "total_templates": 47,
+    "total_template_release_pairs": 94,
+    "offline_validated_pairs": 94
+  },
+  "phase3_3_mutation_test_suite": "backend/tests/test_phase3_3_contracts_lineage.py (6 test functions, 12 contract/lineage/currency/DCL/join mutations)"
+}

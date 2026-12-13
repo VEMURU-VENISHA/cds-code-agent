@@ -1,0 +1,248 @@
+[
+  {
+    "object_name": "ZI_ZACTUAL_TGT_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "ZACTUAL_TGT"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "VKORG",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "KUNNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "ACTUAL_AMT",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZACTUAL_TGT",
+        "source_field": "TARGET_AMT",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_COMP",
+    "cds_layer": "COMPOSITE",
+    "sources": [
+      "ZI_ZACTUAL_TGT_B"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "ActualRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ZACTUAL_TGT_B",
+        "source_field": "TargetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_ACTUAL_TGT_CUBE",
+    "cds_layer": "CUBE",
+    "sources": [
+      "ZI_ACTUAL_TGT_COMP"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "ActualRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "TargetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "RevenueVariance",
+        "source_entity": "ZI_ACTUAL_TGT_COMP",
+        "source_field": "RevenueVariance",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_ACTUAL_TGT_Q",
+    "cds_layer": "CONSUMPTION",
+    "sources": [
+      "ZI_ACTUAL_TGT_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "SalesOrganization",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "SalesOrganization",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERK",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "WAERK",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "PercentUnit",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "PercentUnit",
+        "inferred_type": "UNIT",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "ActualRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "ActualRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "TargetRevenue",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "TargetRevenue",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "RevenueVariance",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "RevenueVariance",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "TargetAttainmentPercentage",
+        "source_entity": "ZI_ACTUAL_TGT_CUBE",
+        "source_field": "TargetAttainmentPercentage",
+        "inferred_type": "DECFLOAT34",
+        "is_key": false,
+        "aggregation": "#FORMULA"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_ACTUAL_TGT",
+    "cds_layer": "DCL",
+    "sources": [
+      "ZI_ACTUAL_TGT_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": []
+  }
+]

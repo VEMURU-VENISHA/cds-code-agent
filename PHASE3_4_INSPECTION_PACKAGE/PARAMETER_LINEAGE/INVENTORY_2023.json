@@ -1,0 +1,37 @@
+[
+  {
+    "object_name": "ZI_MARD_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_MBEW_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_T001W_B",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_INVENTORY_COMP",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZI_INVENTORY_ANALYTICS_CUBE",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZC_INVENTORY_ANALYTICS_Q",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  },
+  {
+    "object_name": "ZDCL_INVENTORY_ANALYTICS",
+    "declared_parameters": {},
+    "parameter_bindings": {}
+  }
+]

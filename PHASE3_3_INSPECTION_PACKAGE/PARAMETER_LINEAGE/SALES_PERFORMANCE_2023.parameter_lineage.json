@@ -1,0 +1,79 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "declared_parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "declared_parameters": {
+      "P_DisplayCurrency": "vdm_v_display_currency",
+      "P_ExchangeRateType": "kurst",
+      "P_CurrentYear": "abap.numc(4)",
+      "P_PreviousYear": "abap.numc(4)"
+    },
+    "forwarding_calls": {
+      "ZI_SALES_PERFORMANCE_CUBE": {
+        "P_DisplayCurrency": "$parameters.P_DisplayCurrency",
+        "P_ExchangeRateType": "$parameters.P_ExchangeRateType",
+        "P_CurrentYear": "$parameters.P_CurrentYear",
+        "P_PreviousYear": "$parameters.P_PreviousYear"
+      }
+    }
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "cds_layer": "DCL",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  }
+]

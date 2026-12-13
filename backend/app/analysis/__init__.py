@@ -6,6 +6,7 @@ from app.analysis.source_suitability import (
     SourceSuitabilityAnalyzer,
     SourceSuitabilityReport,
 )
+from app.analysis.table_selector import TableSelectionAnalyzer
 
 __all__ = [
     "CandidateBasicViewFinder",
@@ -14,4 +15,6 @@ __all__ = [
     "RequirementAnalyzer",
     "SourceSuitabilityAnalyzer",
     "SourceSuitabilityReport",
+    "TableSelectionAnalyzer",
 ]
+

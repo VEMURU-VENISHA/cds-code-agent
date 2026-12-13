@@ -47,6 +47,11 @@ if errorlevel 1 (
     echo [ERROR] Failed to install backend dependencies.
     exit /b 1
 )
+python -c "from google import genai; from google.genai import types" >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] google-genai SDK import failed after installation. Check for conflicting google packages.
+    exit /b 1
+)
 
 if not exist ".env" (
     echo [INFO] Copying .env.example to .env...

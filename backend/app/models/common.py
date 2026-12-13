@@ -105,6 +105,10 @@ class CDSLayer(str, Enum):
     TEXT = "TEXT"
     DIMENSION = "DIMENSION"
     COMPOSITE = "COMPOSITE"
+    HELPER = "HELPER"
+    UNION = "UNION"
+    SNAPSHOT = "SNAPSHOT"
+    PRE_AGGREGATION = "PRE_AGGREGATION"
     CUBE = "CUBE"
     CONSUMPTION = "CONSUMPTION"
     DCL = "DCL"
@@ -116,5 +120,67 @@ class CDSEntityType(str, Enum):
     VIEW_ENTITY = "VIEW_ENTITY"
     DDIC_BASED_VIEW = "DDIC_BASED_VIEW"
     PROJECTION_VIEW = "PROJECTION_VIEW"
+    ACCESS_CONTROL = "ACCESS_CONTROL"
     CUSTOM_ENTITY = "CUSTOM_ENTITY"
     UNKNOWN = "UNKNOWN"
+
+
+class SAPRelease(str, Enum):
+    """Supported SAP S/4HANA target releases."""
+
+    S4HANA_2023 = "2023"
+    S4HANA_2025 = "2025"
+
+
+class CompatibilityStatus(str, Enum):
+    """Release compatibility status for knowledge rules and templates."""
+
+    SUPPORTED = "SUPPORTED"
+    UNSUPPORTED = "UNSUPPORTED"
+    CONDITIONAL = "CONDITIONAL"
+    DEPRECATED = "DEPRECATED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING_EVIDENCE = "CONFLICTING_EVIDENCE"
+
+
+class TableDecision(str, Enum):
+    """Table selection decision in TableSelectionAnalyzer."""
+
+    CREATE_BASIC = "CREATE_BASIC"
+    REUSE_CDS = "REUSE_CDS"
+    SUPPORTING_SOURCE = "SUPPORTING_SOURCE"
+    CONDITIONAL = "CONDITIONAL"
+    EXCLUDE = "EXCLUDE"
+    UNRESOLVED = "UNRESOLVED"
+
+
+class TableRoleClassification(str, Enum):
+    """Functional role of an SAP source table."""
+
+    PRIMARY_TRANSACTIONAL = "PRIMARY_TRANSACTIONAL"
+    HEADER = "HEADER"
+    ITEM = "ITEM"
+    MASTER_DATA = "MASTER_DATA"
+    TEXT = "TEXT"
+    DIMENSION = "DIMENSION"
+    CONFIGURATION = "CONFIGURATION"
+    CALENDAR = "CALENDAR"
+    CURRENCY_INFRASTRUCTURE = "CURRENCY_INFRASTRUCTURE"
+    TARGET_PLANNING = "TARGET_PLANNING"
+    RELATIONSHIP_BRIDGE = "RELATIONSHIP_BRIDGE"
+    UNNECESSARY = "UNNECESSARY"
+
+
+class MeasureCategory(str, Enum):
+    """Detailed analytical measure and KPI classification."""
+
+    ADDITIVE = "ADDITIVE"
+    SEMI_ADDITIVE = "SEMI_ADDITIVE"
+    NON_ADDITIVE = "NON_ADDITIVE"
+    DISTINCT_COUNT = "DISTINCT_COUNT"
+    RATIO = "RATIO"
+    PERCENTAGE = "PERCENTAGE"
+    RESTRICTED = "RESTRICTED"
+    TIME_DEPENDENT = "TIME_DEPENDENT"
+    SNAPSHOT = "SNAPSHOT"
+

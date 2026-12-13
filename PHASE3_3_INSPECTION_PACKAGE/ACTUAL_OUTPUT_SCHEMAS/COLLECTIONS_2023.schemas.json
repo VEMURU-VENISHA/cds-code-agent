@@ -1,0 +1,1038 @@
+{
+  "ZI_BSID_B": {
+    "object_name": "ZI_BSID_B",
+    "cds_layer": "BASIC",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "BSID",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "BSID"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "BSID",
+        "source_field": "BUKRS",
+        "source_expression": "Source.BUKRS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BUKRS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "BSID",
+        "source_field": "KUNNR",
+        "source_expression": "Source.KUNNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "KUNNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "BSID",
+        "source_field": "BELNR",
+        "source_expression": "Source.BELNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BELNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PostingDate",
+        "source_entity": "BSID",
+        "source_field": "BUDAT",
+        "source_expression": "Source.BUDAT",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BUDAT"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "BSID",
+        "source_field": "NETDT",
+        "source_expression": "Source.NETDT",
+        "referenced_qualified": [
+          [
+            "Source",
+            "NETDT"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "BSID",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "BSID",
+        "source_field": "DMBTR",
+        "source_expression": "Source.DMBTR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DMBTR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "CompanyCode",
+      "Customer",
+      "BELNR",
+      "PostingDate",
+      "DueDate",
+      "WAERS",
+      "OpenAmount"
+    ],
+    "keys": [
+      "CompanyCode",
+      "Customer",
+      "BELNR"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_COLLECTIONS_COMP": {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "cds_layer": "COMPOSITE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_BSID_B",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_BSID_B"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "CompanyCode",
+        "source_expression": "Source.CompanyCode",
+        "referenced_qualified": [
+          [
+            "Source",
+            "CompanyCode"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "Customer",
+        "source_expression": "Source.Customer",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Customer"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "BELNR",
+        "source_expression": "Source.BELNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BELNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PostingDate",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "PostingDate",
+        "source_expression": "Source.PostingDate",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PostingDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "DueDate",
+        "source_expression": "Source.DueDate",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DueDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "OpenAmount",
+        "source_expression": "Source.OpenAmount",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OpenAmount"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "CompanyCode",
+      "Customer",
+      "BELNR",
+      "PostingDate",
+      "DueDate",
+      "WAERS",
+      "OpenAmount"
+    ],
+    "keys": [
+      "CompanyCode",
+      "Customer",
+      "BELNR"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZI_COLLECTIONS_CUBE": {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "entity_type": "VIEW_ENTITY",
+    "primary_source": "ZI_COLLECTIONS_COMP",
+    "primary_alias": "Source",
+    "source_dependencies": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "CompanyCode",
+        "source_expression": "Source.CompanyCode",
+        "referenced_qualified": [
+          [
+            "Source",
+            "CompanyCode"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "Customer",
+        "source_expression": "Source.Customer",
+        "referenced_qualified": [
+          [
+            "Source",
+            "Customer"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "BELNR",
+        "source_expression": "Source.BELNR",
+        "referenced_qualified": [
+          [
+            "Source",
+            "BELNR"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": true,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PostingDate",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "PostingDate",
+        "source_expression": "Source.PostingDate",
+        "referenced_qualified": [
+          [
+            "Source",
+            "PostingDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "DueDate",
+        "source_expression": "Source.DueDate",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DueDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "WAERS",
+        "source_expression": "Source.WAERS",
+        "referenced_qualified": [
+          [
+            "Source",
+            "WAERS"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": true,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "OpenAmount",
+        "source_expression": "Source.OpenAmount",
+        "referenced_qualified": [
+          [
+            "Source",
+            "OpenAmount"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": "WAERS",
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#SUM",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "AgingBucket",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "AgingBucket",
+        "source_expression": "case when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 0 then 'Current' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 30 then '1-30 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 60 then '31-60 Days' when dats_days_between( Source.DueDate, $parameters.P_KeyDate ) <= 90 then '61-90 Days' else '90+ Days' end",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DueDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "INT4",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#NONE",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DaysOverdue",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "DaysOverdue",
+        "source_expression": "dats_days_between( Source.DueDate, $parameters.P_KeyDate )",
+        "referenced_qualified": [
+          [
+            "Source",
+            "DueDate"
+          ]
+        ],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "INT4",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#NONE",
+        "exception_aggregation_steps": []
+      }
+    ],
+    "exposed_fields": [
+      "CompanyCode",
+      "Customer",
+      "BELNR",
+      "PostingDate",
+      "DueDate",
+      "WAERS",
+      "OpenAmount",
+      "AgingBucket",
+      "DaysOverdue"
+    ],
+    "keys": [
+      "CompanyCode",
+      "Customer",
+      "BELNR"
+    ],
+    "currency_references": [
+      "WAERS"
+    ],
+    "unit_references": [],
+    "authorization_check": "#CHECK",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZC_COLLECTIONS_Q": {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "cds_layer": "CONSUMPTION",
+    "entity_type": "PROJECTION_VIEW",
+    "primary_source": "ZI_COLLECTIONS_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "parameter_forwarding_calls": {
+      "ZI_COLLECTIONS_CUBE": {
+        "P_KeyDate": "$parameters.P_KeyDate"
+      }
+    },
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "CompanyCode",
+        "source_expression": "CompanyCode",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "CompanyCode"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "Customer",
+        "source_expression": "Customer",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "Customer"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "BELNR",
+        "source_expression": "BELNR",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "BELNR"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "PostingDate",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "PostingDate",
+        "source_expression": "PostingDate",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "PostingDate"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "DueDate",
+        "source_expression": "DueDate",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "DueDate"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "WAERS",
+        "source_expression": "WAERS",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "WAERS"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "CUKY",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "OpenAmount",
+        "source_expression": "OpenAmount",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "OpenAmount"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "UNKNOWN",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "TRANSACTION",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "AgingBucket",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "AgingBucket",
+        "source_expression": "AgingBucket",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "AgingBucket"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "INT4",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DaysOverdue",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "DaysOverdue",
+        "source_expression": "DaysOverdue",
+        "referenced_qualified": [],
+        "referenced_unqualified": [
+          "DaysOverdue"
+        ],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "INT4",
+        "is_key": false,
+        "is_calculated": false,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "",
+        "exception_aggregation_steps": []
+      },
+      {
+        "alias": "DistinctCustomerCount",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "DistinctCustomerCount",
+        "source_expression": "cast( 1 as abap.int4 )",
+        "referenced_qualified": [],
+        "referenced_unqualified": [],
+        "referenced_projection_fields": [],
+        "inferred_data_type": "INT4",
+        "is_key": false,
+        "is_calculated": true,
+        "currency_reference": null,
+        "quantity_reference": null,
+        "currency_role": "UNKNOWN",
+        "is_converted_currency": false,
+        "is_currency_code_col": false,
+        "is_unit_code_col": false,
+        "aggregation_default": "#FORMULA",
+        "exception_aggregation_steps": [
+          {
+            "exceptionAggregationSteps": "[{ exceptionAggregationBehavior: #COUNT_DISTINCT"
+          },
+          {
+            "exceptionAggregationElements": "['Customer'"
+          }
+        ]
+      }
+    ],
+    "exposed_fields": [
+      "CompanyCode",
+      "Customer",
+      "BELNR",
+      "PostingDate",
+      "DueDate",
+      "WAERS",
+      "OpenAmount",
+      "AgingBucket",
+      "DaysOverdue",
+      "DistinctCustomerCount"
+    ],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "#NOT_ALLOWED",
+    "dcl_role_name": "",
+    "dcl_grant_target": "",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "",
+    "dcl_pfcg_fields": [],
+    "dcl_auth_fields": [],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  },
+  "ZDCL_COLLECTIONS": {
+    "object_name": "ZDCL_COLLECTIONS",
+    "cds_layer": "DCL",
+    "entity_type": "ACCESS_CONTROL",
+    "primary_source": "ZI_COLLECTIONS_CUBE",
+    "primary_alias": "",
+    "source_dependencies": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "parameters": {},
+    "parameter_forwarding_calls": {},
+    "joins": [],
+    "associations": [],
+    "where_clause": "",
+    "where_referenced_identifiers": [],
+    "group_by_fields": [],
+    "fields": [],
+    "exposed_fields": [],
+    "keys": [],
+    "currency_references": [],
+    "unit_references": [],
+    "authorization_check": "UNKNOWN",
+    "dcl_role_name": "ZDCL_COLLECTIONS",
+    "dcl_grant_target": "ZI_COLLECTIONS_CUBE",
+    "dcl_inheriting_from": null,
+    "dcl_incomplete_inheritance": false,
+    "dcl_pfcg_object": "F_BKPF_BUK",
+    "dcl_pfcg_fields": [
+      "CompanyCode"
+    ],
+    "dcl_auth_fields": [
+      "BUKRS"
+    ],
+    "union_branches_count": 1,
+    "parse_warnings": [],
+    "sap_verified": false
+  }
+}

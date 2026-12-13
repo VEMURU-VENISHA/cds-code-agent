@@ -95,6 +95,11 @@ def test_ddic_elementinfo_parsing_and_field_level_provenance() -> None:
       </children>
     </elementInfo>
     """
+    conn.get_ddic_field_types = MagicMock(
+        side_effect=lambda k: (conn.client.get_ddic_element_info(k) if str(k).upper() == "I_BILLINGBASIC" else {}, None)
+    )
+    conn.client.get_ddic_table_or_structure = MagicMock(return_value={})
+    conn.get_ddl_source = MagicMock(side_effect=RuntimeError("offline mock"))
     conn.client.get_ddic_element_info = MagicMock(
         return_value=conn.client._parse_elementinfo_xml(ET.fromstring(elem_xml))
     )

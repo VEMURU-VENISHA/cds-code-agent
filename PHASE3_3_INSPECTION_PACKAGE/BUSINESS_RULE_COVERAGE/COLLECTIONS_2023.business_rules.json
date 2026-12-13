@@ -1,0 +1,71 @@
+{
+  "business_rules": [
+    {
+      "rule_id": "RULE_AGING_BUCKET_BOUNDARIES",
+      "business_meaning": "Compute AgingBucket using approved day-overdue CASE boundaries alongside DaysOverdue.",
+      "rule_category": "AGING_BUCKET",
+      "required_source_fields": [
+        "DueDate",
+        "P_KeyDate"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CUBE",
+      "expected_expression_pattern": "case when dats_days_between(",
+      "functional_test_expectation": "AgingBucket maps overdue days into approved intervals ('Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days').",
+      "implementation_status": "PLANNED",
+      "evidence": ""
+    },
+    {
+      "rule_id": "RULE_KPI_DISTINCTCUSTOMERCOUNT",
+      "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+      "rule_category": "KPI_DEFINITION",
+      "required_source_fields": [
+        "Key"
+      ],
+      "required_transformation": "",
+      "applicable_cds_layer": "CONSUMPTION",
+      "expected_expression_pattern": "DistinctCustomerCount",
+      "functional_test_expectation": "KPI 'DistinctCustomerCount' implemented via verified analytical formula in Query.",
+      "implementation_status": "PLANNED",
+      "evidence": ""
+    }
+  ],
+  "coverage": {
+    "total_rules": 2,
+    "implemented_count": 2,
+    "missing_count": 0,
+    "passed": true,
+    "missing_rules": [],
+    "rules": [
+      {
+        "rule_id": "RULE_AGING_BUCKET_BOUNDARIES",
+        "business_meaning": "Compute AgingBucket using approved day-overdue CASE boundaries alongside DaysOverdue.",
+        "rule_category": "AGING_BUCKET",
+        "required_source_fields": [
+          "DueDate",
+          "P_KeyDate"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CUBE",
+        "expected_expression_pattern": "case when dats_days_between(",
+        "functional_test_expectation": "AgingBucket maps overdue days into approved intervals ('Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days').",
+        "implementation_status": "IMPLEMENTED",
+        "evidence": "CASE-based AgingBucket boundaries verified in ['ZI_COLLECTIONS_CUBE']."
+      },
+      {
+        "rule_id": "RULE_KPI_DISTINCTCUSTOMERCOUNT",
+        "business_meaning": "Count of distinct dimension keys via Consumption exception aggregation.",
+        "rule_category": "KPI_DEFINITION",
+        "required_source_fields": [
+          "Key"
+        ],
+        "required_transformation": "",
+        "applicable_cds_layer": "CONSUMPTION",
+        "expected_expression_pattern": "DistinctCustomerCount",
+        "functional_test_expectation": "KPI 'DistinctCustomerCount' implemented via verified analytical formula in Query.",
+        "implementation_status": "IMPLEMENTED",
+        "evidence": "KPI 'DistinctCustomerCount' verified in parsed Consumption query ['ZC_COLLECTIONS_Q']."
+      }
+    ]
+  }
+}

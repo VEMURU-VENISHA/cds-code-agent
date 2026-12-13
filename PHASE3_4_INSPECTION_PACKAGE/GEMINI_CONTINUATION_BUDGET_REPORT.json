@@ -1,0 +1,95 @@
+{
+  "workflow_id": "wf-f325d58f3c",
+  "model": "gemini-3.8-flash",
+  "before_continuation": {
+    "status": "PAUSED_GEMINI_QUOTA",
+    "prior_requests": 12,
+    "prior_tokens": 92998,
+    "prior_artifacts": [
+      "ZI_VBRP_B",
+      "ZI_VBRK_B",
+      "ZI_KNA1_B",
+      "ZI_MAKT_T",
+      "ZI_TVKOT_T",
+      "ZI_KNA1_D",
+      "ZI_SALES_AND_DISTRIBUTION_COMP",
+      "ZI_SALES_AND_DISTRIBU_CUBE"
+    ],
+    "preserved_upstream_artifacts": [
+      "ZI_VBRP_B",
+      "ZI_KNA1_B",
+      "ZI_MAKT_T",
+      "ZI_TVKOT_T",
+      "ZI_KNA1_D"
+    ],
+    "revalidated_and_regenerated_basic_artifacts": [
+      "ZI_VBRK_B"
+    ]
+  },
+  "continuation_config": {
+    "approved_by": "PHASE3_4_CONTINUATION",
+    "additional_requests_budget": 6,
+    "updated_plan_hash": "e3aab5b80e8d079dca00758f7a74c3b1a83db226a4a9c39aeccd06c296fd2be1",
+    "refreshed_downstream_objects": [
+      "ZI_SALES_AND_DISTRIBUTION_COMP",
+      "ZI_SALES_AND_DISTRIBU_CUBE",
+      "ZC_SALES_AND_DISTRIBU_Q",
+      "ZDCL_SALES_AND_DISTRIBU"
+    ]
+  },
+  "after_continuation": {
+    "overall_status": "PAUSED_GEMINI_QUOTA",
+    "current_stage": "llm_generation",
+    "artifact_count": 7,
+    "generated_artifacts": [
+      "ZI_VBRP_B",
+      "ZI_KNA1_B",
+      "ZI_MAKT_T",
+      "ZI_TVKOT_T",
+      "ZI_KNA1_D",
+      "ZI_VBRK_B",
+      "ZI_SALES_AND_DISTRIBUTION_COMP"
+    ],
+    "pending_objects": [
+      "ZI_SALES_AND_DISTRIBU_CUBE",
+      "ZC_SALES_AND_DISTRIBU_Q",
+      "ZDCL_SALES_AND_DISTRIBU"
+    ],
+    "total_requests_cumulative": 16,
+    "continuation_requests_consumed": 4,
+    "prior_tokens": 92998,
+    "cumulative_tokens": 113111,
+    "continuation_tokens": 20113,
+    "validation_passed": false,
+    "business_rule_coverage_passed": false,
+    "telemetry": {
+      "total_requests": 4,
+      "executed_api_calls": 4,
+      "cumulative_requests": 16,
+      "prior_requests_preserved": 12,
+      "additional_requests_granted": 6,
+      "effective_max_requests": 18,
+      "prompt_token_count": 17321,
+      "candidates_token_count": 2792,
+      "thinking_token_count": 0,
+      "cached_token_count": 0,
+      "total_token_count": 20113,
+      "cumulative_token_count": 113111,
+      "total_duration_ms": 67261,
+      "rate_limit_errors": 1,
+      "max_requests_per_workflow": 18,
+      "max_tokens_per_workflow": 250000,
+      "returned_model_versions": [
+        "gemini-3.8-flash"
+      ]
+    },
+    "continuation_state": {
+      "approved_by": "PHASE3_4_CONTINUATION",
+      "additional_requests": 6,
+      "prior_requests": 12,
+      "prior_tokens": 92998,
+      "approved_at": "2026-12-13T12:32:59.434582+00:00",
+      "consumed_on_continuation": 4
+    }
+  }
+}

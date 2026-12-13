@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control for ZI_PROCUREMENT_PERF_CUBE'
+@MappingRole: true
+define role ZDCL_PROCUREMENT_PERF {
+  grant select on ZI_PROCUREMENT_PERF_CUBE
+    where (PurchasingOrganization) = aspect pfcg_auth( M_BEST_EKO, EKORG, actvt = '03' );
+}

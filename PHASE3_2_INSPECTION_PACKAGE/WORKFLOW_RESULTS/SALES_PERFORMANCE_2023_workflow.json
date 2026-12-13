@@ -1,0 +1,86 @@
+{
+  "scenario_id": "SALES_PERFORMANCE",
+  "sap_release": "2023",
+  "workflow_id": "wf-88da8ada06",
+  "execution_mode": "DETERMINISTIC_BASELINE",
+  "gemini_status": "PENDING_QUOTA_RESET",
+  "pause1_status": "WAITING_FOR_REQUIREMENT_APPROVAL",
+  "pause1_stage": "waiting_for_requirement_approval",
+  "selected_tables": [
+    "VBRP",
+    "VBRK",
+    "KNA1",
+    "MAKT",
+    "TVKOT"
+  ],
+  "rejected_tables": [
+    "TVTW",
+    "TVTWT",
+    "TSPA",
+    "TSPAT",
+    "T001",
+    "T005T",
+    "TCURR",
+    "TCURX",
+    "BKPF"
+  ],
+  "gap_unresolved": [],
+  "arch_objects": [
+    {
+      "object_name": "ZI_VBRP_B",
+      "cds_layer": "BASIC",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_VBRK_B",
+      "cds_layer": "BASIC",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_KNA1_B",
+      "cds_layer": "BASIC",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_KNA1_D",
+      "cds_layer": "DIMENSION",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_MAKT_T",
+      "cds_layer": "TEXT",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_TVKOT_T",
+      "cds_layer": "TEXT",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_SALES_COMP",
+      "cds_layer": "COMPOSITE",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+      "cds_layer": "CUBE",
+      "entity_type": "VIEW_ENTITY"
+    },
+    {
+      "object_name": "ZC_SALES_PERFORMANCE_Q",
+      "cds_layer": "CONSUMPTION",
+      "entity_type": "PROJECTION_VIEW"
+    },
+    {
+      "object_name": "ZDCL_ZI_SALES_PERFORMANCE_CUBE",
+      "cds_layer": "DCL",
+      "entity_type": "VIEW_ENTITY"
+    }
+  ],
+  "pause2_status": "WAITING_FOR_DEPLOYMENT_APPROVAL",
+  "pause2_stage": "waiting_for_deployment_approval",
+  "artifact_count": 10,
+  "static_validation_passed": true,
+  "cross_layer_passed": true,
+  "sap_verification_status": "PENDING_LIVE_SAP_S3D_CONNECTION"
+}

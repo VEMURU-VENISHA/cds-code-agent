@@ -124,7 +124,7 @@ class FunctionalTestRunner:
                         "test_id": tid,
                         "name": tname,
                         "status": CheckStatus.NOT_RUN.value,
-                        "detail": "Available for manual/analytical query verification in S3D Eclipse ADT / RSRT.",
+                        "detail": "Available for SAP ADT / ABAP Analytical Engine verification after activation.",
                     }
                 )
 
@@ -132,5 +132,65 @@ class FunctionalTestRunner:
             "cube_name": cube_name.upper(),
             "sap_connected": sap_ready,
             "cases": cases,
-            "limitation": "Analytical aggregation and DCL row-level enforcement cannot be fully verified by raw SQL preview alone.",
+            "limitation": "Analytical aggregation and DCL row-level enforcement require live SAP activation & analytical engine runtime.",
         }
+
+    def run_kpi_functional_suite(
+        self,
+        *,
+        cube_name: str,
+        consumption_name: str,
+        requirement: dict[str, Any],
+        plan: CubeGenerationPlan | None = None,
+        parameters: dict[str, str] | None = None,
+        query_activated: bool = False,
+    ) -> dict[str, Any]:
+        """Generate business-specific functional tests from approved KPI definitions & architecture."""
+        base = self.run_functional_suite(cube_name=cube_name, plan=plan, parameters=parameters)
+        cases: list[dict[str, Any]] = list(base["cases"])
+        sap_ready = base["sap_connected"]
+
+        for kd in requirement.get("kpi_definitions") or []:
+            kname = kd.get("kpi_name", "KPI")
+            cat = kd.get("measure_category", "RATIO")
+            cases.append({
+                "test_id": f"FT_KPI_{kname.upper()[:20]}",
+                "name": f"Analytical KPI verification: {kname} ({cat})",
+                "status": CheckStatus.NOT_RUN.value if (sap_ready and query_activated) else CheckStatus.BLOCKED.value,
+                "detail": (
+                    f"Analytical query '{consumption_name}': {kd.get('business_formula', '')}. "
+                    f"Zero-denominator policy: {kd.get('zero_denominator_behavior', 'Guard divisor != 0')}."
+                ),
+                "execution_engine": "SAP_ABAP_ANALYTICAL_ENGINE",
+            })
+
+        # Add scenario-specific analytical checks (currency/quantity/aging/snapshot/null/distinct)
+        if requirement.get("currency_conversion_required"):
+            cases.append({
+                "test_id": "FT_CURRENCY_CONVERSION_LIVE",
+                "name": "Currency conversion rate & P_DisplayCurrency verification",
+                "status": CheckStatus.NOT_RUN.value if (sap_ready and query_activated) else CheckStatus.BLOCKED.value,
+                "detail": "Compare converted display currency amounts against TCURR rates on exchange_rate_date.",
+                "execution_engine": "SAP_ABAP_ANALYTICAL_ENGINE",
+            })
+        if any("aging" in c.lower() for c in (requirement.get("calculated_measures") or [])):
+            cases.append({
+                "test_id": "FT_AGING_BUCKETS",
+                "name": "Key-date aging bucket boundary verification",
+                "status": CheckStatus.NOT_RUN.value if (sap_ready and query_activated) else CheckStatus.BLOCKED.value,
+                "detail": "Verify 0-30, 31-60, 61-90, >90 bucket sums equal total open amount for P_KeyDate.",
+                "execution_engine": "SAP_ABAP_ANALYTICAL_ENGINE",
+            })
+
+        return {
+            "cube_name": cube_name.upper(),
+            "consumption_name": consumption_name.upper(),
+            "sap_connected": sap_ready,
+            "query_activated": query_activated,
+            "cases": cases,
+            "raw_preview_vs_analytical_engine": (
+                "ADT raw SQL preview checks row availability only; analytical aggregation, exception aggregation, "
+                "and query formulas evaluate at runtime in the ABAP Analytical Engine after SAP activation."
+            ),
+        }
+

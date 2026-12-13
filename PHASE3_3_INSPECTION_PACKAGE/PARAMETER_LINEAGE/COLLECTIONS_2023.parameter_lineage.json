@@ -1,0 +1,40 @@
+[
+  {
+    "object_name": "ZI_BSID_B",
+    "cds_layer": "BASIC",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "cds_layer": "COMPOSITE",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "declared_parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "forwarding_calls": {}
+  },
+  {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "cds_layer": "CONSUMPTION",
+    "declared_parameters": {
+      "P_KeyDate": "abap.dats"
+    },
+    "forwarding_calls": {
+      "ZI_COLLECTIONS_CUBE": {
+        "P_KeyDate": "$parameters.P_KeyDate"
+      }
+    }
+  },
+  {
+    "object_name": "ZDCL_COLLECTIONS",
+    "cds_layer": "DCL",
+    "declared_parameters": {},
+    "forwarding_calls": {}
+  }
+]

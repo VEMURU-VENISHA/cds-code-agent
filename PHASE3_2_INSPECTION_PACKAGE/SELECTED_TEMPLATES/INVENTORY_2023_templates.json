@@ -1,0 +1,78 @@
+{
+  "ZI_MARD_B": {
+    "cds_layer": "BASIC",
+    "template_ids": [
+      "BASIC_ITEM"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['BASIC_ITEM'] for layer=BASIC, release=2023",
+      "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+      "mandatory_rules_retained": 33,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_MBEW_B": {
+    "cds_layer": "BASIC",
+    "template_ids": [
+      "BASIC_ITEM"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['BASIC_ITEM'] for layer=BASIC, release=2023",
+      "object_type": "Resolved compatibility matrix for BASIC/VIEW_ENTITY",
+      "mandatory_rules_retained": 33,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_INVENTORY_COMP": {
+    "cds_layer": "COMPOSITE",
+    "template_ids": [
+      "COMPOSITE_SNAPSHOT",
+      "COMPOSITE_PARAMETERIZED"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['COMPOSITE_SNAPSHOT', 'COMPOSITE_PARAMETERIZED'] for layer=COMPOSITE, release=2023",
+      "object_type": "Resolved compatibility matrix for COMPOSITE/VIEW_ENTITY",
+      "mandatory_rules_retained": 35,
+      "conflicts_detected": 1
+    }
+  },
+  "ZI_INVENTORY_ANALYTICS_CUBE": {
+    "cds_layer": "CUBE",
+    "template_ids": [
+      "CUBE_STANDARD",
+      "CUBE_PARAMETERIZED",
+      "CUBE_SNAPSHOT"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['CUBE_STANDARD', 'CUBE_PARAMETERIZED', 'CUBE_SNAPSHOT'] for layer=CUBE, release=2023",
+      "object_type": "Resolved compatibility matrix for CUBE/VIEW_ENTITY",
+      "mandatory_rules_retained": 43,
+      "conflicts_detected": 1
+    }
+  },
+  "ZC_INVENTORY_ANALYTICS_Q": {
+    "cds_layer": "CONSUMPTION",
+    "template_ids": [
+      "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY",
+      "CONSUMPTION_PARAMETERIZED_QUERY"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY', 'CONSUMPTION_PARAMETERIZED_QUERY'] for layer=CONSUMPTION, release=2023",
+      "object_type": "Resolved compatibility matrix for CONSUMPTION/PROJECTION_VIEW",
+      "mandatory_rules_retained": 32,
+      "conflicts_detected": 1
+    }
+  },
+  "ZDCL_ZI_INVENTORY_ANALYTICS_CU": {
+    "cds_layer": "DCL",
+    "template_ids": [
+      "DCL_PFCG_AUTHORIZATION"
+    ],
+    "selection_reasons": {
+      "templates": "Selected ['DCL_PFCG_AUTHORIZATION'] for layer=DCL, release=2023",
+      "object_type": "Resolved compatibility matrix for DCL/VIEW_ENTITY",
+      "mandatory_rules_retained": 24,
+      "conflicts_detected": 1
+    }
+  }
+}

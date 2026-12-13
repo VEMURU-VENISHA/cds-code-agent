@@ -1,0 +1,344 @@
+[
+  {
+    "object_name": "ZI_BSID_B",
+    "cds_layer": "BASIC",
+    "sources": [
+      "BSID"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "BSID",
+        "source_field": "BUKRS",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "FiscalYear",
+        "source_entity": "BSID",
+        "source_field": "GJAHR",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BUZEI",
+        "source_entity": "BSID",
+        "source_field": "BUZEI",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "BSID",
+        "source_field": "KUNNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "BSID",
+        "source_field": "BELNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "BSID",
+        "source_field": "NETDT",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "BSID",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "BSID",
+        "source_field": "DMBTR",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_COMP",
+    "cds_layer": "COMPOSITE",
+    "sources": [
+      "ZI_BSID_B"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "CompanyCode",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "FiscalYear",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "FiscalYear",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BUZEI",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "BUZEI",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "BELNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "DueDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_BSID_B",
+        "source_field": "OpenAmount",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      }
+    ]
+  },
+  {
+    "object_name": "ZI_COLLECTIONS_CUBE",
+    "cds_layer": "CUBE",
+    "sources": [
+      "ZI_COLLECTIONS_COMP"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "CompanyCode",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "FiscalYear",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "FiscalYear",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "BELNR",
+        "inferred_type": "CHAR",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "BUZEI",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "BUZEI",
+        "inferred_type": "NUMC",
+        "is_key": true,
+        "aggregation": ""
+      },
+      {
+        "alias": "AgingBucket",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "AgingBucket",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "DueDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "OpenAmount",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": "#SUM"
+      },
+      {
+        "alias": "DaysOverdue",
+        "source_entity": "ZI_COLLECTIONS_COMP",
+        "source_field": "DaysOverdue",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": "#NONE"
+      }
+    ]
+  },
+  {
+    "object_name": "ZC_COLLECTIONS_Q",
+    "cds_layer": "CONSUMPTION",
+    "sources": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": [
+      {
+        "alias": "CompanyCode",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "CompanyCode",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "FiscalYear",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "FiscalYear",
+        "inferred_type": "NUMC",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "Customer",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "Customer",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BELNR",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "BELNR",
+        "inferred_type": "CHAR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "BUZEI",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "BUZEI",
+        "inferred_type": "NUMC",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "AgingBucket",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "AgingBucket",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DueDate",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "DueDate",
+        "inferred_type": "DATS",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "WAERS",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "WAERS",
+        "inferred_type": "CUKY",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "OpenAmount",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "OpenAmount",
+        "inferred_type": "CURR",
+        "is_key": false,
+        "aggregation": ""
+      },
+      {
+        "alias": "DaysOverdue",
+        "source_entity": "ZI_COLLECTIONS_CUBE",
+        "source_field": "DaysOverdue",
+        "inferred_type": "INT4",
+        "is_key": false,
+        "aggregation": "#NONE"
+      }
+    ]
+  },
+  {
+    "object_name": "ZDCL_COLLECTIONS",
+    "cds_layer": "DCL",
+    "sources": [
+      "ZI_COLLECTIONS_CUBE"
+    ],
+    "joins": [],
+    "union_branches": 0,
+    "fields": []
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "object_name": "ZI_VBRP_B",
+    "cds_layer": "BASIC",
+    "primary_source": "VBRP",
+    "exposed_fields": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "Product",
+      "WAERK",
+      "VRKME",
+      "BilledQuantity",
+      "NetRevenue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_VBRK_B",
+    "cds_layer": "BASIC",
+    "primary_source": "VBRK",
+    "exposed_fields": [
+      "VBELN",
+      "BillingDate",
+      "SalesOrganization",
+      "Customer",
+      "Fksto"
+    ],
+    "joins": [],
+    "where_refs": [
+      [
+        "Source",
+        "FKSTO"
+      ]
+    ]
+  },
+  {
+    "object_name": "ZI_KNA1_B",
+    "cds_layer": "BASIC",
+    "primary_source": "KNA1",
+    "exposed_fields": [
+      "KUNNR",
+      "CustomerName"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_MAKT_T",
+    "cds_layer": "TEXT",
+    "primary_source": "MAKT",
+    "exposed_fields": [
+      "MATNR",
+      "SPRAS",
+      "ProductDescription"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_TVKOT_T",
+    "cds_layer": "TEXT",
+    "primary_source": "TVKOT",
+    "exposed_fields": [
+      "SPRAS",
+      "VKORG",
+      "SalesOrganizationDescription"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_KNA1_D",
+    "cds_layer": "DIMENSION",
+    "primary_source": "ZI_KNA1_B",
+    "exposed_fields": [
+      "KUNNR",
+      "CustomerName"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_SALES_COMP",
+    "cds_layer": "COMPOSITE",
+    "primary_source": "ZI_VBRP_B",
+    "exposed_fields": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "Product",
+      "BillingDate",
+      "SalesOrganization",
+      "Customer",
+      "Fksto",
+      "SalesOrganizationDescription",
+      "ProductDescription",
+      "CustomerName",
+      "WAERK",
+      "VRKME",
+      "BilledQuantity",
+      "NetRevenue"
+    ],
+    "joins": [
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_VBRK_B",
+        "alias": "J1_VBRK",
+        "on_condition": "Source.BillingDocument = J1_VBRK.VBELN",
+        "qualified_refs": [
+          [
+            "Source",
+            "BillingDocument"
+          ],
+          [
+            "J1_VBRK",
+            "VBELN"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_TVKOT_T",
+        "alias": "J2_TVKOT",
+        "on_condition": "J1_VBRK.SalesOrganization = J2_TVKOT.VKORG and J2_TVKOT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "J1_VBRK",
+            "SalesOrganization"
+          ],
+          [
+            "J2_TVKOT",
+            "VKORG"
+          ],
+          [
+            "J2_TVKOT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_MAKT_T",
+        "alias": "J3_MAKT",
+        "on_condition": "Source.Product = J3_MAKT.MATNR and J3_MAKT.SPRAS = $session.system_language",
+        "qualified_refs": [
+          [
+            "Source",
+            "Product"
+          ],
+          [
+            "J3_MAKT",
+            "MATNR"
+          ],
+          [
+            "J3_MAKT",
+            "SPRAS"
+          ]
+        ],
+        "unqualified_refs": []
+      },
+      {
+        "join_type": "LEFT OUTER JOIN",
+        "target_entity": "ZI_KNA1_D",
+        "alias": "J4_KNA1",
+        "on_condition": "J1_VBRK.Customer = J4_KNA1.KUNNR",
+        "qualified_refs": [
+          [
+            "J1_VBRK",
+            "Customer"
+          ],
+          [
+            "J4_KNA1",
+            "KUNNR"
+          ]
+        ],
+        "unqualified_refs": []
+      }
+    ],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZI_SALES_PERFORMANCE_CUBE",
+    "cds_layer": "CUBE",
+    "primary_source": "ZI_SALES_COMP",
+    "exposed_fields": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "Customer",
+      "CustomerName",
+      "Product",
+      "ProductDescription",
+      "SalesOrganization",
+      "SalesOrganizationDescription",
+      "BillingDate",
+      "CalendarYear",
+      "CalendarMonth",
+      "WAERK",
+      "DisplayCurrency",
+      "VRKME",
+      "NetRevenue",
+      "BilledQuantity",
+      "NetRevenueInDisplayCurrency",
+      "CurrentYearNetRevenue",
+      "PreviousYearNetRevenue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZC_SALES_PERFORMANCE_Q",
+    "cds_layer": "CONSUMPTION",
+    "primary_source": "ZI_SALES_PERFORMANCE_CUBE",
+    "exposed_fields": [
+      "BillingDocument",
+      "BillingDocumentItem",
+      "Customer",
+      "CustomerName",
+      "Product",
+      "ProductDescription",
+      "SalesOrganization",
+      "SalesOrganizationDescription",
+      "BillingDate",
+      "CalendarYear",
+      "CalendarMonth",
+      "WAERK",
+      "DisplayCurrency",
+      "VRKME",
+      "CalcPriceUnit",
+      "PercentUnit",
+      "NetRevenue",
+      "BilledQuantity",
+      "NetRevenueInDisplayCurrency",
+      "CurrentYearNetRevenue",
+      "PreviousYearNetRevenue",
+      "DistinctBillingDocumentCount",
+      "DistinctCustomerCount",
+      "AverageSellingPrice",
+      "YoYGrowthPercentage",
+      "AverageInvoiceValue"
+    ],
+    "joins": [],
+    "where_refs": []
+  },
+  {
+    "object_name": "ZDCL_SALES_PERFORMANCE",
+    "cds_layer": "DCL",
+    "primary_source": "ZI_SALES_PERFORMANCE_CUBE",
+    "exposed_fields": [],
+    "joins": [],
+    "where_refs": []
+  }
+]

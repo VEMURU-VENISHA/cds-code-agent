@@ -1,0 +1,323 @@
+{
+  "total_formula_definitions": 39,
+  "expression_context_matrix": {
+    "NDIV0": {
+      "ANALYTICAL_FORMULA_ANNOTATION": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Valid inside @AnalyticsDetails.query.formula paired with @Aggregation.default: #FORMULA."
+      },
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "NDIV0 is an Analytical Engine formula function, NOT an ABAP SQL scalar function."
+      },
+      "ANALYTICAL_PROJECTION_EXPRESSION": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Use @Aggregation.default: #FORMULA + @AnalyticsDetails.query.formula or CASE WHEN <> 0."
+      },
+      "documentation_url": "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/d0b1a44a62e0470b9b91b8fa108a3b43.html"
+    },
+    "ANNOTATION_FORMULA_WITH_AGG_DEFAULT": {
+      "TRANSIENT_ANALYTICAL_QUERY": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Requires BOTH @Aggregation.default: #FORMULA AND @AnalyticsDetails.query.formula with cast( 0 as abap.decfloat34 )."
+      },
+      "ANALYTICAL_PROJECTION_VIEW": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Requires BOTH @Aggregation.default: #FORMULA AND @AnalyticsDetails.query.formula."
+      },
+      "CLASSIC_ANALYTICAL_QUERY": {
+        "2023": "CONDITIONAL",
+        "2025": "DEPRECATED",
+        "note": "Legacy classic query uses @DefaultAggregation: #FORMULA + @AnalyticsDetails.query.formula."
+      },
+      "CUBE_VIEW": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Analytical query formulas belong in Consumption queries, not Cubes."
+      },
+      "documentation_url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_analytical_projection_view.htm"
+    },
+    "EXCEPTION_AGGREGATION_COUNT_DISTINCT": {
+      "TRANSIENT_ANALYTICAL_QUERY": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Supported via @AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['...'] }] with cast( 1 as abap.int4 )."
+      },
+      "ANALYTICAL_PROJECTION_VIEW": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Supported on projected dimension element from Cube."
+      },
+      "CLASSIC_ANALYTICAL_QUERY": {
+        "2023": "CONDITIONAL",
+        "2025": "DEPRECATED",
+        "note": "Deprecated classic query pattern on 2025."
+      },
+      "CUBE_VIEW": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Exception aggregation belongs in Consumption query layer."
+      },
+      "documentation_url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/f49bb4a5a4d247f1b5cf82e2b6b94c51.html"
+    },
+    "GET_NUMERIC_VALUE": {
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "CONDITIONAL",
+        "2025": "CONDITIONAL",
+        "note": "Valid ONLY for CURR/QUAN inputs (fails on CHAR/DEC/INT)."
+      },
+      "ANALYTICAL_FORMULA_ANNOTATION": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Not an Analytical Engine formula string function."
+      }
+    },
+    "CURR_TO_DECFLOAT_AMOUNT": {
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "CONDITIONAL",
+        "2025": "SUPPORTED",
+        "note": "Input must be CURR bound to CUKY via @Semantics.amount.currencyCode."
+      },
+      "ANALYTICAL_FORMULA_ANNOTATION": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "SQL scalar conversion function; perform in Cube/Composite before query."
+      }
+    },
+    "CASE_EXPRESSION": {
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Requires compatible typed branches (e.g. else cast( 0 as abap.dec(15,2) ), never untyped 0)."
+      },
+      "TRANSIENT_ANALYTICAL_QUERY": {
+        "2023": "CONDITIONAL",
+        "2025": "CONDITIONAL",
+        "note": "Restricted/conditional measures in queries prefer typed literals or @AnalyticsDetails.query.formula."
+      }
+    },
+    "TYPED_LITERALS": {
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Syntax: abap.decfloat34'0.90' or cast( 0 as abap.dec(15,2) )."
+      },
+      "TRANSIENT_ANALYTICAL_QUERY": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Typed literals (abap.decfloat34 / abap.int4) mandatory in analytical formulas."
+      }
+    },
+    "CALCULATED_UNIT": {
+      "CUBE_VIEW": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Do not invent synthetic CALCULATEDCURRENCYUNIT/PERCENTAGEUNIT."
+      },
+      "TRANSIENT_ANALYTICAL_QUERY": {
+        "2023": "UNSUPPORTED",
+        "2025": "UNSUPPORTED",
+        "note": "Ratios/percentages stay dimensionless without @Semantics.amount.currencyCode."
+      }
+    },
+    "SAFE_DIVIDE": {
+      "ABAP_CDS_SELECT_LIST": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Use CASE WHEN denom <> 0 THEN division( num, denom, scale ) ELSE cast( 0 as abap.dec(15,4) ) END."
+      },
+      "ANALYTICAL_FORMULA_ANNOTATION": {
+        "2023": "SUPPORTED",
+        "2025": "SUPPORTED",
+        "note": "Use @Aggregation.default: #FORMULA + @AnalyticsDetails.query.formula: 'NDIV0( num / denom )'."
+      }
+    }
+  },
+  "compiler_verification_samples": [
+    {
+      "case": "GrossMarginPct_Transient_2025",
+      "result": {
+        "compiled": true,
+        "formula_id": "FORMULA_GROSS_MARGIN_PCT",
+        "alias": "GrossMarginPct",
+        "layer": "CONSUMPTION",
+        "release": "2025",
+        "errors": [],
+        "annotations": [
+          "@EndUserText.label: 'GrossMarginPct'",
+          "@Aggregation.default: #FORMULA",
+          "@AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue - CostAmount ) / ( NetRevenue ) ) * 100'"
+        ],
+        "expression": "cast( 0 as abap.decfloat34 ) as GrossMarginPct",
+        "context": "ANALYTICAL_FORMULA_ANNOTATION"
+      }
+    },
+    {
+      "case": "AverageSellingPrice_Transient_2023",
+      "result": {
+        "compiled": true,
+        "formula_id": "FORMULA_AVG_SELLING_PRICE",
+        "alias": "AverageSellingPrice",
+        "layer": "CONSUMPTION",
+        "release": "2023",
+        "errors": [],
+        "annotations": [
+          "@EndUserText.label: 'AverageSellingPrice'",
+          "@Semantics.amount.currencyCode: 'TransactionCurrency'",
+          "@Aggregation.default: #FORMULA",
+          "@AnalyticsDetails.query.formula: 'NDIV0( ( NetRevenue ) / ( BilledQuantity ) )'"
+        ],
+        "expression": "cast( 0 as abap.decfloat34 ) as AverageSellingPrice",
+        "context": "ANALYTICAL_FORMULA_ANNOTATION"
+      }
+    },
+    {
+      "case": "DistinctCustomerCount_Transient_2025",
+      "result": {
+        "compiled": true,
+        "formula_id": "FORMULA_DISTINCT_COUNT",
+        "alias": "DistinctCustomerCount",
+        "layer": "CONSUMPTION",
+        "release": "2025",
+        "errors": [],
+        "annotations": [
+          "@EndUserText.label: 'DistinctCustomerCount'",
+          "@AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['Customer'] }]"
+        ],
+        "expression": "cast( 1 as abap.int4 ) as DistinctCustomerCount",
+        "context": "EXCEPTION_AGGREGATION"
+      }
+    },
+    {
+      "case": "Blocked_PercentageWithCurrency",
+      "result": {
+        "compiled": false,
+        "formula_id": "FORMULA_PERCENTAGE",
+        "alias": "GrossMarginPct",
+        "layer": "CONSUMPTION",
+        "release": "2025",
+        "errors": [
+          "Percentage formula 'FORMULA_PERCENTAGE' ('GrossMarginPct') must be DIMENSIONLESS, not AMOUNT with currency 'TransactionCurrency'."
+        ],
+        "annotations": [],
+        "expression": ""
+      }
+    },
+    {
+      "case": "Blocked_ClassicQuery2025",
+      "result": {
+        "compiled": false,
+        "formula_id": "FORMULA_RATIO",
+        "alias": "AvgPrice",
+        "layer": "CONSUMPTION",
+        "release": "2025",
+        "errors": [
+          "CLASSIC_ANALYTICAL_QUERY is deprecated in S/4HANA 2025; use TRANSIENT_ANALYTICAL_QUERY."
+        ],
+        "annotations": [],
+        "expression": ""
+      }
+    },
+    {
+      "case": "Blocked_NDIV0InCube",
+      "result": {
+        "compiled": false,
+        "formula_id": "FORMULA_RATIO",
+        "alias": "BadRatio",
+        "layer": "CUBE",
+        "release": "2025",
+        "errors": [
+          "Post-aggregation formula 'FORMULA_RATIO' cannot execute in CUBE; place in CONSUMPTION analytical query."
+        ],
+        "annotations": [],
+        "expression": ""
+      }
+    }
+  ],
+  "offline_math_suite": {
+    "OFFLINE_MATH_ONLY": true,
+    "SAP_ANALYTICAL_ENGINE_VERIFIED": false,
+    "passed": true,
+    "checks": [
+      {
+        "name": "NetRevenue_2025_excl_cancelled_incl_returns_null",
+        "expected": 1300.0,
+        "actual": 1300.0,
+        "passed": true
+      },
+      {
+        "name": "BilledQuantity_2025",
+        "expected": 17.0,
+        "actual": 17.0,
+        "passed": true
+      },
+      {
+        "name": "DistinctInvoiceCount_2025",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "DistinctCustomerCount_2025",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "AverageInvoiceValue_2025",
+        "expected": 433.3333,
+        "actual": 433.3333,
+        "passed": true
+      },
+      {
+        "name": "YoYGrowthPct_2025",
+        "expected": 30.0,
+        "actual": 30.0,
+        "passed": true
+      },
+      {
+        "name": "YoYGrowthZeroDenominatorSafe",
+        "expected": 0.0,
+        "actual": 0.0,
+        "passed": true
+      },
+      {
+        "name": "MarginPct_2025",
+        "expected": 40.0,
+        "actual": 40.0,
+        "passed": true
+      },
+      {
+        "name": "TargetVariance_2025",
+        "expected": 300.0,
+        "actual": 300.0,
+        "passed": true
+      },
+      {
+        "name": "WeightedAverageAmount_2025",
+        "expected": 575.0,
+        "actual": 575.0,
+        "passed": true
+      },
+      {
+        "name": "AgingBuckets_2025",
+        "expected": {
+          "NOT_DUE": 0.0,
+          "1_30": 1500.0,
+          "GT_30": -200.0
+        },
+        "actual": {
+          "NOT_DUE": 0.0,
+          "1_30": 1500.0,
+          "GT_30": -200.0
+        },
+        "passed": true
+      }
+    ]
+  }
+}

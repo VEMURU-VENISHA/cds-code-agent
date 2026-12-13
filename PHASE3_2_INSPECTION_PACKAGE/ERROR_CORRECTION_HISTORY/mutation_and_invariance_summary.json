@@ -1,0 +1,155 @@
+{
+  "OFFLINE_TEST_ONLY": true,
+  "SAP_VERIFIED": false,
+  "total_mutations": 16,
+  "mutations_caught": 16,
+  "catch_rate": 100.0,
+  "results": [
+    {
+      "mutation_id": "MUT_TRAILING_COMMA",
+      "description": "Trailing comma before '}'",
+      "caught": true,
+      "rules_triggered": [
+        "SYN_TRAILING_COMMA_BRACE"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_NDIV0_SQL",
+      "description": "NDIV0 in SQL select list",
+      "caught": true,
+      "rules_triggered": [
+        "FN_NDIV0_IN_SELECT"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_SUM_ON_KEY",
+      "description": "#SUM on key field",
+      "caught": true,
+      "rules_triggered": [
+        "AGG_INVALID_SUM"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_DISPLAYCURRENCY_TYPO",
+      "description": "Invalid displaycurrency parameter type",
+      "caught": true,
+      "rules_triggered": [
+        "PARAM_INVALID_DISPLAYCURRENCY"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_UNTYPED_CASE_ZERO",
+      "description": "Untyped 0 literal in CASE ELSE",
+      "caught": true,
+      "rules_triggered": [
+        "EXPR_UNTYPED_ZERO_LITERAL"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_CAST_CUKY",
+      "description": "CAST to abap.cuky",
+      "caught": true,
+      "rules_triggered": [
+        "CAST_TO_CUKY_FORBIDDEN"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_MISSING_CURR_REF",
+      "description": "Missing currency reference",
+      "caught": true,
+      "rules_triggered": [
+        "SEM_MISSING_CURR_REF"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_SYNTHETIC_UNIT",
+      "description": "Undefined synthetic unit PERCENTAGEUNIT",
+      "caught": true,
+      "rules_triggered": [
+        "SEM_SYNTHETIC_UNIT"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_QUERY_FLAG_IN_CUBE",
+      "description": "@Analytics.query inside Cube",
+      "caught": true,
+      "rules_triggered": [
+        "ANN_QUERY_IN_CUBE"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_DATASPHERE",
+      "description": "Out-of-scope @Datasphere",
+      "caught": true,
+      "rules_triggered": [
+        "REL_DATASPHERE_FORBIDDEN"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_AUTH_DOWNGRADE",
+      "description": "Silent #CHECK downgrade",
+      "caught": true,
+      "rules_triggered": [
+        "AUTH_DOWNGRADE_FORBIDDEN"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_DUPLICATE_ALIAS",
+      "description": "Duplicate projected alias",
+      "caught": true,
+      "rules_triggered": [
+        "FLD_DUPLICATE_ALIAS"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_UNAPPROVED_SOURCE",
+      "description": "Unapproved source table",
+      "caught": true,
+      "rules_triggered": [
+        "SRC_UNAPPROVED_TABLE"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_INVALID_CARDINALITY",
+      "description": "Invalid association cardinality",
+      "caught": true,
+      "rules_triggered": [
+        "ASSOC_INVALID_CARDINALITY"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_PLACEHOLDER_KPI",
+      "description": "Placeholder 1 as MarginPct without formula",
+      "caught": true,
+      "rules_triggered": [
+        "FML_PLACEHOLDER_STUB"
+      ],
+      "error_count": 1
+    },
+    {
+      "mutation_id": "MUT_TRANSIENT_USES_CLASSIC_FORMULA_ANN",
+      "description": "Classic @AnalyticsDetails.query.formula / NDIV0 / dummy cast(0) mixed into modern transient analytical projection",
+      "caught": true,
+      "rules_triggered": [
+        "ANN_TRANSIENT_CLASSIC_FORMULA_FORBIDDEN",
+        "FN_NDIV0_IN_PROJECTION",
+        "FML_PLACEHOLDER_STUB"
+      ],
+      "error_count": 3
+    }
+  ]
+}

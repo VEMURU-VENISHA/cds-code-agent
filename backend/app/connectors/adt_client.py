@@ -703,10 +703,20 @@ class SAPADTClient:
             body = cleaned[lbrace + 1 : rbrace]
 
         for stmt in body.split(";"):
-            raw_lines = [ln.strip() for ln in stmt.splitlines() if ln.strip() and not ln.strip().startswith("@")]
+            stmt_lines = [ln.strip() for ln in stmt.splitlines() if ln.strip()]
+            ann_lines = [ln for ln in stmt_lines if ln.startswith("@")]
+            raw_lines = [ln for ln in stmt_lines if not ln.startswith("@")]
             decl = re.sub(r"\s+", " ", " ".join(raw_lines)).strip()
             if not decl:
                 continue
+            ann_block = " ".join(ann_lines)
+
+            # Extract field-level DDIC annotations when present
+            desc_m = re.search(r"@EndUserText\.label\s*:\s*'([^']*)'", ann_block, re.IGNORECASE)
+            curr_m = re.search(r"@Semantics\.amount\.currencyCode\s*:\s*'([^']+)'", ann_block, re.IGNORECASE)
+            unit_m = re.search(r"@Semantics\.quantity\.unitOfMeasure\s*:\s*'([^']+)'", ann_block, re.IGNORECASE)
+            fk_ann_m = re.search(r"@AbapCatalog\.foreignKey(?:\.checkTable)?\s*:\s*'([^']+)'", ann_block, re.IGNORECASE)
+
             # Handle `.include <StructureName>` directives cleanly without breaking real fields
             inc_m = re.match(r"(?is)^\.?include\s+([A-Za-z0-9_/]+)", decl)
             if inc_m:
@@ -729,8 +739,18 @@ class SAPADTClient:
             if not fname or fname.startswith(".") or not re.fullmatch(r"[A-Za-z0-9_/]+", fname):
                 continue
 
+            # Parse optional `with foreign key [..] <TABLE> where ...` clause on RHS
+            fk_table: Optional[str] = fk_ann_m.group(1).strip().upper() if fk_ann_m else None
+            fk_field: Optional[str] = None
+            fk_clause_m = re.search(r"(?is)\bwith\s+foreign\s+key\s+(?:\[[^\]]*\]\s*)?([A-Za-z0-9_/]+)", rhs)
+            if fk_clause_m:
+                fk_table = fk_clause_m.group(1).strip().upper()
+                where_m = re.search(r"(?is)\bwhere\s+([A-Za-z0-9_/]+)\s*=", rhs)
+                if where_m:
+                    fk_field = where_m.group(1).strip().upper()
+
             not_null = bool(re.search(r"(?is)\bnot\s+null\b", rhs))
-            rhs_clean = re.sub(r"(?is)\bnot\s+null\b.*$", "", rhs).strip()
+            rhs_clean = re.sub(r"(?is)\b(?:not\s+null|with\s+foreign\s+key|with\s+value\s+help)\b.*$", "", rhs).strip()
             tok = rhs_clean.split()[0].strip() if rhs_clean else ""
             if not tok:
                 continue
@@ -748,9 +768,28 @@ class SAPADTClient:
                 # Data-element-based field: NEVER fabricate ABAP type until underlying data element/domain resolves
                 delem = tok.upper()
 
+            curr_ref_table: Optional[str] = None
+            curr_ref_field: Optional[str] = None
+            if curr_m:
+                cval = curr_m.group(1).strip()
+                if "." in cval:
+                    curr_ref_table, curr_ref_field = [p.strip().upper() for p in cval.split(".", 1)]
+                else:
+                    curr_ref_field = cval.upper()
+
+            unit_ref_table: Optional[str] = None
+            unit_ref_field: Optional[str] = None
+            if unit_m:
+                uval = unit_m.group(1).strip()
+                if "." in uval:
+                    unit_ref_table, unit_ref_field = [p.strip().upper() for p in uval.split(".", 1)]
+                else:
+                    unit_ref_field = uval.upper()
+
             fields_info[fname] = {
                 "field_exists": True,
                 "adt_object_type": "TABL/FIELD",
+                "description": desc_m.group(1).strip() if desc_m else "",
                 "ddic_data_element": delem,
                 "domain": "UNKNOWN",
                 "abap_data_type": abap_t,
@@ -759,6 +798,13 @@ class SAPADTClient:
                 "decimal_places": dec,
                 "is_key": is_key,
                 "not_null": not_null,
+                "check_table": fk_table,
+                "foreign_key_table": fk_table,
+                "foreign_key_field": fk_field,
+                "currency_ref_table": curr_ref_table,
+                "currency_reference": curr_ref_field,
+                "quantity_ref_table": unit_ref_table,
+                "quantity_unit_reference": unit_ref_field,
                 "endpoint": endpoint,
                 "raw_evidence_ref": f"{endpoint}#{fname}:{tok}",
             }
