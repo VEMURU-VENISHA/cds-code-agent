@@ -31,6 +31,35 @@ class BoundedDDICResolver:
         self.max_depth = max_depth if max_depth is not None else connector.settings.ddic_max_depth
         self.max_requests = max_requests if max_requests is not None else connector.settings.ddic_max_requests
 
+    def enrich_fields_via_data_elements(
+        self, view: CDSViewMetadata, target_fields: Optional[set[str]] = None
+    ) -> int:
+        """Pass-2 targeted enrichment: resolve technical types for UNKNOWN fields via cached data elements."""
+        resolved_count = 0
+        budget = self.max_requests
+        for f in view.fields:
+            if target_fields is not None and f.projected_alias.upper() not in target_fields and f.technical_name.upper() not in target_fields:
+                continue
+            if f.abap_data_type != "UNKNOWN":
+                continue
+            dtel = getattr(f, "ddic_data_element", "UNKNOWN")
+            if not dtel or dtel == "UNKNOWN":
+                continue
+            if budget <= 0:
+                break
+            budget -= 1
+            info = self.connector.resolve_data_element(dtel)
+            if info.get("abap_data_type") and info["abap_data_type"] != "UNKNOWN":
+                f.abap_data_type = info["abap_data_type"]
+                f.domain = info.get("domain", f.domain)
+                if info.get("length") is not None:
+                    f.length = info["length"]
+                if info.get("decimals") is not None:
+                    f.decimal_places = info["decimals"]
+                f.type_verification = TypeVerificationState.SAP_VERIFIED
+                resolved_count += 1
+        return resolved_count
+
     @staticmethod
     def compute_reconciled_counts(view: CDSViewMetadata, symbol_table: Any = None) -> dict[str, Any]:
         """Compute exact mutually-exclusive final type counts reconciling to total_fields plus per-property counts."""

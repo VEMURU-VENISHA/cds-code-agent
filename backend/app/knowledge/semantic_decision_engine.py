@@ -255,9 +255,18 @@ class SemanticDecisionEngine:
                 ).model_dump()
             )
 
+        seen_kpis: set[str] = set()
         for kpi in getattr(req, "kpis", []) or []:
             kl = kpi.lower()
-            if any(tok in kl for tok in ("margin", "pct", "percentage", "ratio", "yoy", "mom", "average", "avg")):
+            canon_key = (
+                "yoy_growth_pct"
+                if ("yoy" in kl and ("growth" in kl or "pct" in kl or "percent" in kl))
+                else kl.strip()
+            )
+            if canon_key in seen_kpis:
+                continue
+            seen_kpis.add(canon_key)
+            if any(tok in kl for tok in ("margin", "pct", "percentage", "percent", "ratio", "yoy", "mom", "average", "avg")):
                 op = "Amount / Amount (%)" if any(t in kl for t in ("margin", "pct", "percentage")) else "Amount / Quantity"
                 base = self.decide_operation(op, release=release)
                 decisions.append(

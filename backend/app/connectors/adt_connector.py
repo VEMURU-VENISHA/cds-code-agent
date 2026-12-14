@@ -29,6 +29,7 @@ class SAPADTConnector:
         self.session_manager = ADTSessionManager(settings)
         self.client = SAPADTClient(self.session_manager, self.registry)
         self._last_verified: Optional[datetime] = None
+        self._dtel_cache: dict[str, dict[str, Any]] = {}
 
     def _guard_write(self, operation: str, explicit_approval: bool) -> None:
         if self.settings.sap_live_read_only:
@@ -535,3 +536,266 @@ class SAPADTConnector:
 
     def get_data_preview(self, entity_name: str, row_count: int = 50) -> dict[str, Any]:
         return self.client.post_data_preview(entity_name=entity_name, row_count=row_count)
+
+    @staticmethod
+    def _parse_abap_table_source(source_text: str) -> tuple[str, list[dict[str, Any]], list[str]]:
+        """Parse ABAP table/structure definition source into (description, fields, includes)."""
+        import re
+
+        desc = ""
+        m_desc = re.search(r"@EndUserText\.label\s*:\s*'([^']*)'", source_text)
+        if m_desc:
+            desc = m_desc.group(1)
+
+        m_body = re.search(r"define\s+(?:table|structure)\s+[A-Za-z0-9_]+\s*\{(.*)\}", source_text, re.DOTALL | re.IGNORECASE)
+        if not m_body:
+            return desc, [], []
+
+        body = re.sub(r"//[^\n]*", "", m_body.group(1))
+        body = re.sub(r"/\*.*?\*/", "", body, flags=re.DOTALL)
+
+        fields: list[dict[str, Any]] = []
+        includes: list[str] = []
+        pos = 0
+        for raw_stmt in body.split(";"):
+            stmt = raw_stmt.strip()
+            if not stmt:
+                continue
+            # Strip leading @annotations while capturing @Semantics references
+            curr_ref = None
+            qty_ref = None
+            lines = [ln.strip() for ln in stmt.splitlines() if ln.strip()]
+            decl_lines: list[str] = []
+            for ln in lines:
+                if ln.startswith("@"):
+                    mc = re.search(r"@Semantics\.amount\.currencyCode\s*:\s*'([^']+)'", ln)
+                    if mc:
+                        curr_ref = mc.group(1)
+                    mq = re.search(r"@Semantics\.quantity\.unitOfMeasure\s*:\s*'([^']+)'", ln)
+                    if mq:
+                        qty_ref = mq.group(1)
+                else:
+                    decl_lines.append(ln)
+            decl = " ".join(decl_lines).strip()
+            if not decl:
+                continue
+
+            m_inc = re.match(r"^include\s+([A-Za-z0-9_/]+)", decl, re.IGNORECASE)
+            if m_inc:
+                includes.append(m_inc.group(1).upper())
+                continue
+
+            m_fld = re.match(
+                r"^(key\s+)?([A-Za-z0-9_/]+)\s*:\s*([A-Za-z0-9_.()]+(?:\s*\(\s*\d+(?:\s*,\s*\d+)?\s*\))?)",
+                decl,
+                re.IGNORECASE,
+            )
+            if not m_fld:
+                continue
+
+            pos += 1
+            is_key = bool(m_fld.group(1))
+            fname = m_fld.group(2).upper()
+            raw_type = m_fld.group(3).strip()
+            is_builtin = raw_type.lower().startswith("abap.")
+            abap_type = raw_type.split(".", 1)[1].split("(")[0].upper() if is_builtin else "UNKNOWN"
+            data_element = "UNKNOWN" if is_builtin else raw_type.upper()
+
+            fk_match = re.search(r"with\s+foreign\s+key\s+(?:\[([^\]]+)\]\s+)?([A-Za-z0-9_/]+)", decl, re.IGNORECASE)
+            fk_info = {"cardinality": fk_match.group(1) or "", "target_table": fk_match.group(2).upper()} if fk_match else None
+
+            fields.append({
+                "name": fname,
+                "position": pos,
+                "is_key": is_key,
+                "abap_data_type": abap_type,
+                "data_element": data_element,
+                "domain": "UNKNOWN",
+                "nullable": "not null" not in decl.lower(),
+                "currency_reference": curr_ref,
+                "quantity_reference": qty_ref,
+                "foreign_key": fk_info,
+                "provenance": "SOURCE_PARSED",
+            })
+
+        return desc, fields, includes
+
+    def resolve_data_element(self, data_element: str) -> dict[str, Any]:
+        """Retrieve and cache read-only DDIC data element technical metadata from SAP ADT."""
+        dtel = data_element.strip().upper()
+        if not dtel or dtel == "UNKNOWN":
+            return {"data_element": "UNKNOWN", "abap_data_type": "UNKNOWN", "domain": "UNKNOWN"}
+        if dtel in self._dtel_cache:
+            return self._dtel_cache[dtel]
+
+        uri = f"/sap/bc/adt/ddic/dataelements/{dtel.lower()}"
+        info: dict[str, Any] = {
+            "data_element": dtel,
+            "abap_data_type": "UNKNOWN",
+            "domain": "UNKNOWN",
+            "length": None,
+            "decimals": None,
+            "provenance": "UNKNOWN",
+        }
+        try:
+            res = self.session_manager.request(
+                "GET", uri, headers={"Accept": "application/xml, application/vnd.sap.adt.dataelements.v2+xml, */*"}
+            )
+            if getattr(res, "status_code", 200) < 400:
+                xml_text = getattr(res, "text", "") or ""
+                if xml_text.strip().startswith("<"):
+                    root = ET.fromstring(xml_text)
+                    for elem in root.iter():
+                        tag = elem.tag.split("}")[-1].lower()
+                        val = (elem.text or elem.attrib.get("name") or "").strip()
+                        if tag in ("datatype", "type") and val:
+                            info["abap_data_type"] = val.upper()
+                        elif tag == "domain" and val:
+                            info["domain"] = val.upper()
+                        elif tag == "typekind" and val:
+                            info["type_kind"] = val.lower()
+                        elif tag == "typename" and val:
+                            info["type_name"] = val.upper()
+                        elif tag in ("length", "datatypelength") and val.isdigit():
+                            info["length"] = int(val)
+                        elif tag in ("decimals", "datatypedecimals") and val.isdigit():
+                            info["decimals"] = int(val)
+                        elif tag in ("shortfieldlabel", "mediumfieldlabel", "longfieldlabel", "headingfieldlabel") and val:
+                            info.setdefault("labels", {})[tag] = val
+                    if info.get("domain", "UNKNOWN") == "UNKNOWN" and info.get("type_name") and info.get("type_kind", "domain") == "domain":
+                        info["domain"] = info["type_name"]
+                    if info["abap_data_type"] != "UNKNOWN":
+                        info["provenance"] = "SAP_VERIFIED"
+        except (ADTClientError, ADTSessionError):
+            pass
+
+        self._dtel_cache[dtel] = info
+        return info
+
+    def get_ddic_table_or_structure(
+        self, name: str, _visited: Optional[set[str]] = None, _depth: int = 0
+    ) -> dict[str, Any]:
+        """Retrieve read-only DDIC table or structure metadata from SAP ADT with bounded include expansion."""
+        obj_name = name.strip().upper()
+        if not obj_name:
+            raise ValueError("DDIC table or structure name must not be empty.")
+        visited = set(_visited or set())
+        if obj_name in visited or _depth > 4:
+            return {
+                "table_name": obj_name,
+                "object_type": "UNKNOWN",
+                "uri": "",
+                "status": "SKIPPED_CYCLE_OR_DEPTH",
+                "package": "UNKNOWN",
+                "description": "",
+                "fields": [],
+                "includes": [],
+                "direct_field_count": 0,
+                "provenance": "UNKNOWN",
+            }
+        visited.add(obj_name)
+
+        uri_candidates = [
+            ("TABL/DT", f"/sap/bc/adt/ddic/tables/{obj_name.lower()}"),
+            ("TABL/DS", f"/sap/bc/adt/ddic/structures/{obj_name.lower()}"),
+        ]
+        last_err: Optional[Exception] = None
+        for obj_type, uri in uri_candidates:
+            try:
+                res = self.session_manager.request(
+                    "GET",
+                    uri,
+                    headers={"Accept": "application/xml, application/vnd.sap.adt.ddic.tables.v2+xml, */*"},
+                )
+                status_code = getattr(res, "status_code", 200)
+                if status_code >= 400:
+                    raise ADTClientError(
+                        f"HTTP {status_code} retrieving {uri}",
+                        status_code=status_code,
+                    )
+                xml_text = getattr(res, "text", "") or ""
+                fields: list[dict[str, Any]] = []
+                package = "UNKNOWN"
+                description = ""
+                status = "UNKNOWN"
+                source_href: Optional[str] = None
+                includes: list[str] = []
+                if xml_text.strip().startswith("<"):
+                    root = ET.fromstring(xml_text)
+                    for elem in root.iter():
+                        tag = elem.tag.split("}")[-1].lower()
+                        if tag in ("packageref", "package") and elem.attrib.get("name"):
+                            package = elem.attrib["name"]
+                        elif tag in ("table", "structure", "bluesource"):
+                            description = elem.attrib.get("description", description)
+                            status = elem.attrib.get("version", status)
+                        elif tag == "link" and "relations/source" in (elem.attrib.get("rel") or ""):
+                            source_href = elem.attrib.get("href")
+                        elif tag in ("field", "component"):
+                            fname = elem.attrib.get("name") or elem.attrib.get("fieldName") or ""
+                            if fname:
+                                fields.append({
+                                    "name": fname,
+                                    "is_key": elem.attrib.get("key", "").lower() == "true",
+                                    "abap_data_type": elem.attrib.get("dataType", "UNKNOWN"),
+                                    "data_element": elem.attrib.get("rollName") or elem.attrib.get("dataElement") or "UNKNOWN",
+                                    "domain": elem.attrib.get("domain", "UNKNOWN"),
+                                    "length": elem.attrib.get("length"),
+                                    "decimals": elem.attrib.get("decimals"),
+                                    "currency_reference": elem.attrib.get("currencyField"),
+                                    "quantity_reference": elem.attrib.get("quantityField"),
+                                    "provenance": "SAP_VERIFIED",
+                                })
+                if not fields and source_href:
+                    from urllib.parse import urljoin
+
+                    base_dir = uri.rsplit("/", 1)[0] + "/"
+                    source_uri = urljoin(base_dir, source_href)
+                    if source_uri.startswith("/sap/bc/adt/"):
+                        src_res = self.session_manager.request(
+                            "GET", source_uri, headers={"Accept": "text/plain, */*"}
+                        )
+                        if getattr(src_res, "status_code", 200) < 400:
+                            src_text = getattr(src_res, "text", "") or ""
+                            parsed_desc, parsed_fields, includes = self._parse_abap_table_source(src_text)
+                            if parsed_desc and not description:
+                                description = parsed_desc
+                            fields = parsed_fields
+
+                direct_count = len(fields)
+                seen_names = {f["name"].upper() for f in fields if f.get("name")}
+                for inc_name in includes:
+                    try:
+                        inc_res = self.get_ddic_table_or_structure(
+                            inc_name, _visited=visited, _depth=_depth + 1
+                        )
+                        for inc_f in inc_res.get("fields", []):
+                            fname = str(inc_f.get("name", "")).upper()
+                            if fname and fname not in seen_names:
+                                seen_names.add(fname)
+                                merged = dict(inc_f)
+                                merged["included_from"] = merged.get("included_from") or inc_name
+                                fields.append(merged)
+                    except (ADTClientError, ADTSessionError):
+                        pass
+
+                return {
+                    "table_name": obj_name,
+                    "object_type": obj_type,
+                    "uri": uri,
+                    "status": status,
+                    "package": package,
+                    "description": description,
+                    "fields": fields,
+                    "direct_field_count": direct_count,
+                    "includes": includes,
+                    "source_text": locals().get("src_text", ""),
+                    "provenance": "SOURCE_PARSED" if (fields and fields[0].get("provenance") == "SOURCE_PARSED") else ("SAP_VERIFIED" if fields else "UNKNOWN"),
+                }
+            except (ADTClientError, ADTSessionError) as exc:
+                last_err = exc
+                continue
+
+        if last_err is not None:
+            raise last_err
+        raise ADTClientError(f"DDIC object '{obj_name}' could not be retrieved.")

@@ -796,3 +796,50 @@ class RequirementAnalyzer:
             clarification_questions=clarifications,
             analysis_engine="DETERMINISTIC_FALLBACK",
         )
+
+    def select_tables_and_fields_with_gemini(
+        self,
+        business_requirement: str,
+        req: StructuredRequirement,
+        tables: list,
+    ) -> Optional[dict]:
+        """Use QuotaAwareGeminiClient to dynamically select tables and exact physical fields from SAP metadata."""
+        if not self.settings.gemini_api_key:
+            return None
+        table_summaries = [
+            {
+                "table_name": t.table_name,
+                "description": getattr(t, "description", ""),
+                "fields": [
+                    {
+                        "field_name": f.field_name,
+                        "abap_data_type": f.abap_data_type,
+                        "is_key": f.is_key,
+                        "description": f.description,
+                    }
+                    for f in t.fields[:80]
+                ],
+            }
+            for t in tables
+        ]
+        prompt = (
+            "Select the primary fact table, supporting tables, and exact physical SAP fields "
+            "for the business requirement. Return ONLY valid JSON with keys: "
+            "reporting_grain, primary_fact_table, selected_tables (list of {table_name, role, reason}), "
+            "field_mappings (list of {business_field, table_name, physical_field, role, reason}), "
+            "excluded_tables, unresolved_requirements.\n"
+            f"Business Requirement: {business_requirement}\n"
+            f"Structured Requirement: {req.model_dump_json()}\n"
+            f"Available SAP Tables: {json.dumps(table_summaries)}"
+        )
+        client = QuotaAwareGeminiClient(self.settings)
+        resp, _ = client.generate_content(
+            prompt_text=prompt,
+            generation_stage="TABLE_FIELD_SELECTION",
+        )
+        raw_text = getattr(resp, "text", "") or ""
+        try:
+            res = json.loads(raw_text)
+            return res if isinstance(res, dict) else None
+        except Exception:
+            return None

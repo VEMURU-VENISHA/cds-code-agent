@@ -197,6 +197,134 @@ def test_gap_analyzer_strips_aggregation_prefixes_and_resolves_concepts() -> Non
 
     billed_qty_candidates = GapAnalyzer._candidate_normalized_names("BilledQuantity")
     assert "billingquantity" in billed_qty_candidates
+    assert "vtext" in GapAnalyzer._candidate_normalized_names("SalesOrganizationName")
+    assert "vtweg" in GapAnalyzer._candidate_normalized_names("DistributionChannel")
+    assert "spart" in GapAnalyzer._candidate_normalized_names("Division")
+    assert "kunag" in GapAnalyzer._candidate_normalized_names("SoldToParty")
+    assert "kunrg" in GapAnalyzer._candidate_normalized_names("PayerParty")
+    assert "kunrg" not in GapAnalyzer._candidate_normalized_names("SoldToParty")
+    assert "maktx" in GapAnalyzer._candidate_normalized_names("MaterialName")
+    assert "netwr" in GapAnalyzer._candidate_normalized_names("ItemNetAmount")
+
+
+def test_gap_analyzer_analyze_resolves_sales_and_billing_concepts() -> None:
+    ddl = """
+@VDM.viewType: #BASIC
+@AccessControl.authorizationCheck: #CHECK
+define view entity I_BillingItemTest
+  as select from vbrp
+{
+  key BillingDocument as BillingDocument,
+  key BillingDocumentItem as BillingDocumentItem,
+      KUNAG as KUNAG,
+      KUNRG as KUNRG,
+      VTWEG as VTWEG,
+      SPART as SPART,
+      VTEXT as VTEXT,
+      @Semantics.currencyCode: true
+      TransactionCurrency as TransactionCurrency,
+      @Semantics.amount.currencyCode: 'TransactionCurrency'
+      NetAmount as NetAmount,
+      @Semantics.unitOfMeasure: true
+      BillingQuantityUnit as BillingQuantityUnit,
+      @Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'
+      BillingQuantity as BillingQuantity
+}
+"""
+    view = DDLParser.parse(ddl)
+    view.ddls_name = "I_BILLINGITEMTEST"
+    for f in view.fields:
+        if f.projected_alias == "NetAmount":
+            f.abap_data_type = "CURR"
+        elif f.projected_alias == "TransactionCurrency":
+            f.abap_data_type = "CUKY"
+        elif f.projected_alias == "BillingQuantity":
+            f.abap_data_type = "QUAN"
+        elif f.projected_alias == "BillingQuantityUnit":
+            f.abap_data_type = "UNIT"
+        else:
+            f.abap_data_type = "CHAR"
+
+    req = StructuredRequirement(
+        business_domain="SALES",
+        business_objective="Billing performance analysis",
+        dimensions=["SoldToParty", "PayerParty", "DistributionChannel", "Division", "SalesOrganizationName"],
+        measures=["TotalNetRevenue", "BilledQuantity"],
+        kpis=[],
+    )
+    sym = FieldClassifier.build_symbol_table(view)
+    gap = GapAnalyzer.analyze(view, sym, req)
+    assert gap.unresolved_mandatory_fields == []
+    mapped = {m.required_business_field: m.actual_source_field for m in gap.mappings}
+    assert mapped["SoldToParty"] == "KUNAG"
+    assert mapped["PayerParty"] == "KUNRG"
+    assert mapped["DistributionChannel"] == "VTWEG"
+    assert mapped["Division"] == "SPART"
+    assert mapped["SalesOrganizationName"] == "VTEXT"
+    assert mapped["TotalNetRevenue"] == "NetAmount"
+    assert mapped["BilledQuantity"] == "BillingQuantity"
+
+    req_missing = StructuredRequirement(
+        business_domain="SALES",
+        business_objective="Billing performance analysis",
+        dimensions=["NonExistentMandatoryDim"],
+        measures=["TotalNetRevenue"],
+        kpis=[],
+    )
+    gap_missing = GapAnalyzer.analyze(view, sym, req_missing)
+    assert "NonExistentMandatoryDim" in gap_missing.unresolved_mandatory_fields
+
+
+def test_gap_analyzer_analyze_resolves_procurement_concepts() -> None:
+    ddl = """
+@VDM.viewType: #BASIC
+@AccessControl.authorizationCheck: #CHECK
+define view entity I_POItemTest
+  as select from ekpo
+{
+  key PurchaseOrder as PurchaseOrder,
+  key PurchaseOrderItem as PurchaseOrderItem,
+      Supplier as Supplier,
+      Material as Material,
+      @Semantics.currencyCode: true
+      DocumentCurrency as DocumentCurrency,
+      @Semantics.amount.currencyCode: 'DocumentCurrency'
+      NetAmount as NetAmount,
+      @Semantics.unitOfMeasure: true
+      OrderQuantityUnit as OrderQuantityUnit,
+      @Semantics.quantity.unitOfMeasure: 'OrderQuantityUnit'
+      OrderQuantity as OrderQuantity
+}
+"""
+    view = DDLParser.parse(ddl)
+    view.ddls_name = "I_POITEMTEST"
+    for f in view.fields:
+        if f.projected_alias == "NetAmount":
+            f.abap_data_type = "CURR"
+        elif f.projected_alias == "DocumentCurrency":
+            f.abap_data_type = "CUKY"
+        elif f.projected_alias == "OrderQuantity":
+            f.abap_data_type = "QUAN"
+        elif f.projected_alias == "OrderQuantityUnit":
+            f.abap_data_type = "UNIT"
+        else:
+            f.abap_data_type = "CHAR"
+
+    req = StructuredRequirement(
+        business_domain="PROCUREMENT",
+        business_objective="Procurement spend analysis",
+        dimensions=["Supplier", "Product"],
+        measures=["PurchaseOrderValue", "OrderedQuantity"],
+        kpis=[],
+    )
+    sym = FieldClassifier.build_symbol_table(view)
+    gap = GapAnalyzer.analyze(view, sym, req)
+    assert gap.unresolved_mandatory_fields == []
+    mapped = {m.required_business_field: m.actual_source_field for m in gap.mappings}
+    assert mapped["Supplier"] == "Supplier"
+    assert mapped["Product"] == "Material"
+    assert mapped["PurchaseOrderValue"] == "NetAmount"
+    assert mapped["OrderedQuantity"] == "OrderQuantity"
     static_val = StaticDDLValidator(kb).validate(artifact.ddl_code, plan)
     assert static_val.status != CheckStatus.FAIL, static_val.errors
     assert not static_val.errors
@@ -271,3 +399,131 @@ def test_gap_analyzer_strips_aggregation_prefixes_and_resolves_concepts() -> Non
 
     billed_qty_candidates = GapAnalyzer._candidate_normalized_names("BilledQuantity")
     assert "billingquantity" in billed_qty_candidates
+    assert "vtext" in GapAnalyzer._candidate_normalized_names("SalesOrganizationName")
+    assert "vtweg" in GapAnalyzer._candidate_normalized_names("DistributionChannel")
+    assert "spart" in GapAnalyzer._candidate_normalized_names("Division")
+    assert "kunag" in GapAnalyzer._candidate_normalized_names("SoldToParty")
+    assert "kunrg" in GapAnalyzer._candidate_normalized_names("PayerParty")
+    assert "kunrg" not in GapAnalyzer._candidate_normalized_names("SoldToParty")
+    assert "maktx" in GapAnalyzer._candidate_normalized_names("MaterialName")
+    assert "netwr" in GapAnalyzer._candidate_normalized_names("ItemNetAmount")
+
+
+def test_gap_analyzer_analyze_resolves_sales_and_billing_concepts() -> None:
+    ddl = """
+@VDM.viewType: #BASIC
+@AccessControl.authorizationCheck: #CHECK
+define view entity I_BillingItemTest
+  as select from vbrp
+{
+  key BillingDocument as BillingDocument,
+  key BillingDocumentItem as BillingDocumentItem,
+      KUNAG as KUNAG,
+      KUNRG as KUNRG,
+      VTWEG as VTWEG,
+      SPART as SPART,
+      VTEXT as VTEXT,
+      @Semantics.currencyCode: true
+      TransactionCurrency as TransactionCurrency,
+      @Semantics.amount.currencyCode: 'TransactionCurrency'
+      NetAmount as NetAmount,
+      @Semantics.unitOfMeasure: true
+      BillingQuantityUnit as BillingQuantityUnit,
+      @Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'
+      BillingQuantity as BillingQuantity
+}
+"""
+    view = DDLParser.parse(ddl)
+    view.ddls_name = "I_BILLINGITEMTEST"
+    for f in view.fields:
+        if f.projected_alias == "NetAmount":
+            f.abap_data_type = "CURR"
+        elif f.projected_alias == "TransactionCurrency":
+            f.abap_data_type = "CUKY"
+        elif f.projected_alias == "BillingQuantity":
+            f.abap_data_type = "QUAN"
+        elif f.projected_alias == "BillingQuantityUnit":
+            f.abap_data_type = "UNIT"
+        else:
+            f.abap_data_type = "CHAR"
+
+    req = StructuredRequirement(
+        business_domain="SALES",
+        business_objective="Billing performance analysis",
+        dimensions=["SoldToParty", "PayerParty", "DistributionChannel", "Division", "SalesOrganizationName"],
+        measures=["TotalNetRevenue", "BilledQuantity"],
+        kpis=[],
+    )
+    sym = FieldClassifier.build_symbol_table(view)
+    gap = GapAnalyzer.analyze(view, sym, req)
+    assert gap.unresolved_mandatory_fields == []
+    mapped = {m.required_business_field: m.actual_source_field for m in gap.mappings}
+    assert mapped["SoldToParty"] == "KUNAG"
+    assert mapped["PayerParty"] == "KUNRG"
+    assert mapped["DistributionChannel"] == "VTWEG"
+    assert mapped["Division"] == "SPART"
+    assert mapped["SalesOrganizationName"] == "VTEXT"
+    assert mapped["TotalNetRevenue"] == "NetAmount"
+    assert mapped["BilledQuantity"] == "BillingQuantity"
+
+    req_missing = StructuredRequirement(
+        business_domain="SALES",
+        business_objective="Billing performance analysis",
+        dimensions=["NonExistentMandatoryDim"],
+        measures=["TotalNetRevenue"],
+        kpis=[],
+    )
+    gap_missing = GapAnalyzer.analyze(view, sym, req_missing)
+    assert "NonExistentMandatoryDim" in gap_missing.unresolved_mandatory_fields
+
+
+def test_gap_analyzer_analyze_resolves_procurement_concepts() -> None:
+    ddl = """
+@VDM.viewType: #BASIC
+@AccessControl.authorizationCheck: #CHECK
+define view entity I_POItemTest
+  as select from ekpo
+{
+  key PurchaseOrder as PurchaseOrder,
+  key PurchaseOrderItem as PurchaseOrderItem,
+      Supplier as Supplier,
+      Material as Material,
+      @Semantics.currencyCode: true
+      DocumentCurrency as DocumentCurrency,
+      @Semantics.amount.currencyCode: 'DocumentCurrency'
+      NetAmount as NetAmount,
+      @Semantics.unitOfMeasure: true
+      OrderQuantityUnit as OrderQuantityUnit,
+      @Semantics.quantity.unitOfMeasure: 'OrderQuantityUnit'
+      OrderQuantity as OrderQuantity
+}
+"""
+    view = DDLParser.parse(ddl)
+    view.ddls_name = "I_POITEMTEST"
+    for f in view.fields:
+        if f.projected_alias == "NetAmount":
+            f.abap_data_type = "CURR"
+        elif f.projected_alias == "DocumentCurrency":
+            f.abap_data_type = "CUKY"
+        elif f.projected_alias == "OrderQuantity":
+            f.abap_data_type = "QUAN"
+        elif f.projected_alias == "OrderQuantityUnit":
+            f.abap_data_type = "UNIT"
+        else:
+            f.abap_data_type = "CHAR"
+
+    req = StructuredRequirement(
+        business_domain="PROCUREMENT",
+        business_objective="Procurement spend analysis",
+        dimensions=["Supplier", "Product"],
+        measures=["PurchaseOrderValue", "OrderedQuantity"],
+        kpis=[],
+    )
+    sym = FieldClassifier.build_symbol_table(view)
+    gap = GapAnalyzer.analyze(view, sym, req)
+    assert gap.unresolved_mandatory_fields == []
+    mapped = {m.required_business_field: m.actual_source_field for m in gap.mappings}
+    assert mapped["Supplier"] == "Supplier"
+    assert mapped["Product"] == "Material"
+    assert mapped["PurchaseOrderValue"] == "NetAmount"
+    assert mapped["OrderedQuantity"] == "OrderQuantity"

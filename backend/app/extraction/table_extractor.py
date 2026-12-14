@@ -247,6 +247,24 @@ class BatchTableMetadataExtractor:
             combined: dict[str, Any] = {}
             include_structs: list[str] = []
             for fname, finfo in (raw_table or {}).items():
+                if fname == "source_text" and isinstance(finfo, str) and finfo.strip():
+                    try:
+                        from app.knowledge.table_knowledge_repository import TableKnowledgeRepository
+
+                        src_path, src_checksum = TableKnowledgeRepository(
+                            system_id=self.settings.sap_system_id,
+                            client=self.settings.sap_client or "100",
+                            sap_release=sap_release,
+                        ).save_source(tname, finfo)
+                        evidence.append(f"Saved ABAP source {src_path.name} (sha256={src_checksum[:12]})")
+                    except Exception:
+                        pass
+                    continue
+                if fname == "fields" and isinstance(finfo, list):
+                    for f_item in finfo:
+                        if isinstance(f_item, dict) and f_item.get("name"):
+                            combined[str(f_item["name"]).upper()] = dict(f_item)
+                    continue
                 if str(fname).startswith("__include__:"):
                     inc_name = str(fname).split(":", 1)[1].strip().upper()
                     if inc_name and inc_name not in include_structs:
@@ -273,12 +291,14 @@ class BatchTableMetadataExtractor:
                 except Exception:
                     pass
 
+            has_authoritative_fields = bool(combined)
             for fname, finfo in (elem_info or {}).items():
                 if str(fname).startswith("__") or not isinstance(finfo, dict):
                     continue
                 fn_up = str(fname).upper()
                 if fn_up not in combined:
-                    combined[fn_up] = dict(finfo)
+                    if not has_authoritative_fields:
+                        combined[fn_up] = dict(finfo)
                 else:
                     merged = dict(combined[fn_up])
                     for k, v in finfo.items():
@@ -306,12 +326,45 @@ class BatchTableMetadataExtractor:
                 if fn_up in ("MANDT", "CLIENT"):
                     client_dependent = True
                 abap_type = str(info.get("abap_data_type") or "UNKNOWN").upper()
-                dtel = str(info.get("ddic_data_element") or "UNKNOWN").upper()
+                dtel = str(info.get("data_element") or info.get("ddic_data_element") or "UNKNOWN").upper()
                 domain = str(info.get("domain") or "UNKNOWN").upper()
                 length = info.get("length")
                 dec = info.get("decimal_places") or info.get("decimals")
                 field_desc = str(info.get("description") or info.get("label") or "")
                 is_key = bool(info.get("is_key", False))
+                if (
+                    abap_type == "UNKNOWN"
+                    and dtel != "UNKNOWN"
+                    and dtel_lookups < 500
+                    and hasattr(self.connector, "resolve_data_element")
+                ):
+                    from app.knowledge.table_knowledge_repository import TableKnowledgeRepository
+
+                    repo = TableKnowledgeRepository(
+                        system_id=self.settings.sap_system_id,
+                        client=self.settings.sap_client or "100",
+                        sap_release=sap_release,
+                    )
+                    dtel_info = repo.load_data_element(dtel)
+                    if dtel_info is None:
+                        dtel_lookups += 1
+                        dtel_info = self.connector.resolve_data_element(dtel)
+                        if dtel_info.get("abap_data_type") and dtel_info["abap_data_type"] != "UNKNOWN":
+                            repo.save_data_element(dtel, dtel_info)
+                    if dtel_info.get("abap_data_type") and dtel_info["abap_data_type"] != "UNKNOWN":
+                        abap_type = str(dtel_info["abap_data_type"]).upper()
+                        domain = str(dtel_info.get("domain") or domain).upper()
+                        if dtel_info.get("length") is not None:
+                            length = dtel_info["length"]
+                        if dtel_info.get("decimals") is not None:
+                            dec = dtel_info["decimals"]
+                        if not field_desc and isinstance(dtel_info.get("labels"), dict):
+                            field_desc = str(
+                                dtel_info["labels"].get("mediumfieldlabel")
+                                or dtel_info["labels"].get("longfieldlabel")
+                                or dtel_info["labels"].get("shortfieldlabel")
+                                or ""
+                            )
                 check_tbl = info.get("check_table")
                 fk_tbl = info.get("foreign_key_table") or check_tbl
                 fk_fld = info.get("foreign_key_field")
@@ -356,6 +409,19 @@ class BatchTableMetadataExtractor:
                     if abap_type != "UNKNOWN"
                     else TypeVerificationState.UNKNOWN
                 )
+                curr_ref_tbl = info.get("currency_ref_table")
+                curr_ref_fld = info.get("currency_reference")
+                if isinstance(curr_ref_fld, str) and "." in curr_ref_fld:
+                    p0, p1 = curr_ref_fld.split(".", 1)
+                    curr_ref_tbl = curr_ref_tbl or p0.strip().upper()
+                    curr_ref_fld = p1.strip().upper()
+                qty_ref_tbl = info.get("quantity_ref_table")
+                qty_ref_fld = info.get("quantity_unit_reference") or info.get("quantity_reference")
+                if isinstance(qty_ref_fld, str) and "." in qty_ref_fld:
+                    p0, p1 = qty_ref_fld.split(".", 1)
+                    qty_ref_tbl = qty_ref_tbl or p0.strip().upper()
+                    qty_ref_fld = p1.strip().upper()
+
                 fields_map[fn_up] = TableFieldMetadata(
                     field_name=fn_up,
                     description=field_desc,
@@ -369,10 +435,10 @@ class BatchTableMetadataExtractor:
                     abap_data_type=abap_type,
                     length=int(length) if isinstance(length, (int, float)) else None,
                     decimal_precision=int(dec) if isinstance(dec, (int, float)) else None,
-                    currency_ref_table=info.get("currency_ref_table"),
-                    currency_ref_field=info.get("currency_reference"),
-                    quantity_ref_table=info.get("quantity_ref_table"),
-                    quantity_ref_field=info.get("quantity_unit_reference"),
+                    currency_ref_table=curr_ref_tbl,
+                    currency_ref_field=curr_ref_fld,
+                    quantity_ref_table=qty_ref_tbl,
+                    quantity_ref_field=qty_ref_fld,
                     is_language=flags["is_language"],
                     is_date=flags["is_date"],
                     is_status=flags["is_status"],
@@ -479,6 +545,24 @@ class BatchTableMetadataExtractor:
                     tname = future_map[fut]
                     try:
                         rec = fut.result()
+                        if rec.fields:
+                            from app.knowledge.table_knowledge_repository import TableKnowledgeRepository
+
+                            repo = TableKnowledgeRepository(
+                                system_id=self.settings.sap_system_id,
+                                client=self.settings.sap_client or "100",
+                                sap_release=sap_release,
+                            )
+                            repo.save_table(rec)
+                            repo.update_progress({
+                                "submitted_tables": submitted,
+                                "completed_count": len(records_by_name) + 1,
+                                "total_fields": sum(len(r.fields) for r in records_by_name.values()) + len(rec.fields),
+                                "resolved_fields": sum(
+                                    sum(1 for f in r.fields if f.abap_data_type != "UNKNOWN")
+                                    for r in records_by_name.values()
+                                ) + sum(1 for f in rec.fields if f.abap_data_type != "UNKNOWN"),
+                            })
                     except Exception as exc:
                         rec = TableMetadataRecord(
                             table_name=tname,

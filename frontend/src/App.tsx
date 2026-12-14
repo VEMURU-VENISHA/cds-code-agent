@@ -122,6 +122,26 @@ export default function App() {
     }
   };
 
+  const handleWorkflowAction = async (action: "pause" | "resume" | "cancel") => {
+    if (!workflow?.workflow_id || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const resp = await fetch(`/api/workflow/${workflow.workflow_id}/${action}`, {
+        method: "POST",
+      });
+      if (!resp.ok) {
+        throw new Error(`Workflow ${action} failed (${resp.status}): ${await resp.text()}`);
+      }
+      const data: WorkflowSessionResponse = await resp.json();
+      syncWorkflow(data);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const syncWorkflow = (data: WorkflowSessionResponse) => {
     setWorkflow(data);
     localStorage.setItem(WORKFLOW_STORAGE_KEY, data.workflow_id);
@@ -919,6 +939,58 @@ export default function App() {
         </div>
       )}
         </>
+      )}
+
+      {workflow && (
+        <div className="card" style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={busy || activeScreen <= 1}
+            onClick={() => setActiveScreen((s) => Math.max(1, s - 1))}
+          >
+            Previous Step
+          </button>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={busy || activeScreen >= 18}
+            onClick={() => {
+              if (workflow.overall_status === "BLOCKED" || workflow.overall_status === "FAILED") {
+                void handleWorkflowAction("resume");
+                return;
+              }
+              setActiveScreen((s) => Math.min(18, s + 1));
+              void handleWorkflowAction("resume");
+            }}
+          >
+            Next Step
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={busy}
+            onClick={() => void handleWorkflowAction("resume")}
+          >
+            Retry Stage / Resume
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={busy}
+            onClick={() => void handleWorkflowAction("pause")}
+          >
+            Pause Workflow
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={busy}
+            onClick={() => void handleWorkflowAction("cancel")}
+          >
+            Cancel Workflow
+          </button>
+        </div>
       )}
     </div>
   );

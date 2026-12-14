@@ -813,16 +813,183 @@ class WorkflowOrchestrator:
                 )
 
             if stage_id in ("field_mapping", "gap_analysis"):
-                if "gap" not in session.context or stage_id == "field_mapping":
+                prior_gap_stage = session.stages.get("gap_analysis")
+                recompute_gap = (
+                    "gap" not in session.context
+                    or stage_id == "field_mapping"
+                    or prior_gap_stage is None
+                    or prior_gap_stage.status not in (WorkflowStageStatus.SUCCESS, WorkflowStageStatus.SUCCESS_WITH_WARNINGS)
+                )
+                if recompute_gap:
                     req = StructuredRequirement.model_validate(session.context["requirement"])
                     tables = [TableMetadataRecord.model_validate(t) for t in session.context["table_metadata"]["tables"]]
                     sel = TableSelectionResult.model_validate(session.context["table_selection"])
                     gap = GapAnalyzer.analyze_multi_table(tables, sel.selected_tables, req, release=session.sap_release)
+
+                    # Task 3: Relationship-aware supporting-table reselection for unresolved concepts
+                    if gap.unresolved_mandatory_fields:
+                        sel_set = {t.upper() for t in sel.selected_tables}
+                        selected_keys = {
+                            f.field_name.upper()
+                            for t in tables
+                            if t.table_name.upper() in sel_set
+                            for f in t.fields
+                        } - {"MANDT", "CLIENT"}
+                        added_tables: list[str] = []
+                        for t in tables:
+                            if t.table_name.upper() in sel_set:
+                                continue
+                            t_fields = {f.field_name.upper() for f in t.fields}
+                            if not (selected_keys & t_fields):
+                                continue
+                            for concept in list(gap.unresolved_mandatory_fields):
+                                cand_norms = set(GapAnalyzer._candidate_normalized_names(concept))
+                                if any(GapAnalyzer._normalize(f.field_name) in cand_norms for f in t.fields):
+                                    sel.selected_tables.append(t.table_name)
+                                    sel_set.add(t.table_name.upper())
+                                    selected_keys |= t_fields - {"MANDT", "CLIENT"}
+                                    added_tables.append(t.table_name)
+                                    break
+                        if added_tables:
+                            session.context["table_selection"] = sel.model_dump()
+                            session.context["reselected_supporting_tables"] = added_tables
+                            gap = GapAnalyzer.analyze_multi_table(tables, sel.selected_tables, req, release=session.sap_release)
+
+                    # Task 2: Targeted DDIC technical metadata enrichment for mapped UNKNOWN fields
+                    connector = getattr(self.services, "connector", None)
+                    if (
+                        connector is not None
+                        and hasattr(connector, "resolve_data_element")
+                        and not session.context.get("offline_table_metadata")
+                    ):
+                        tables_by_name = {t.table_name.upper(): t for t in tables}
+                        enriched_any = False
+                        for m in gap.mappings:
+                            if m.data_type == "UNKNOWN" and m.source_table and m.actual_source_field:
+                                trec = tables_by_name.get(m.source_table.upper())
+                                if not trec:
+                                    continue
+                                for tf in trec.fields:
+                                    if tf.field_name.upper() == m.actual_source_field.upper() and tf.abap_data_type == "UNKNOWN" and tf.data_element != "UNKNOWN":
+                                        info = connector.resolve_data_element(tf.data_element)
+                                        if info.get("abap_data_type") and info["abap_data_type"] != "UNKNOWN":
+                                            tf.abap_data_type = info["abap_data_type"]
+                                            tf.domain = info.get("domain", tf.domain)
+                                            if info.get("length") is not None:
+                                                tf.length = info["length"]
+                                            if info.get("decimals") is not None:
+                                                tf.decimals = info["decimals"]
+                                            enriched_any = True
+                        if enriched_any:
+                            session.context["table_metadata"]["tables"] = [t.model_dump() for t in tables]
+                            gap = GapAnalyzer.analyze_multi_table(tables, sel.selected_tables, req, release=session.sap_release)
+
+                    if not session.context.get("offline_table_metadata"):
+                        for m in gap.mappings:
+                            if m.role == "MEASURE" and m.data_type == "UNKNOWN" and m.actual_source_field:
+                                msg = (
+                                    f"Technical data type for measure '{m.required_business_field}' "
+                                    f"({m.source_table}.{m.actual_source_field}) remains UNKNOWN after DDIC enrichment."
+                                )
+                                if msg not in gap.blockers:
+                                    gap.blockers.append(msg)
+
+                    selected_pairs = [
+                        (m.source_table, m.actual_source_field)
+                        for m in gap.mappings
+                        if m.source_table and m.actual_source_field
+                    ]
+                    if selected_pairs:
+                        session.context["field_index_verification"] = GapAnalyzer.verify_selected_fields_against_index(
+                            selected_pairs, tables
+                        )
+                    if session.require_llm and hasattr(self.services.req_analyzer, "select_tables_and_fields_with_gemini"):
+                        try:
+                            gem_sel = self.services.req_analyzer.select_tables_and_fields_with_gemini(
+                                session.business_requirement, req, tables
+                            )
+                            if gem_sel and isinstance(gem_sel.get("field_mappings"), list):
+                                gem_pairs = [
+                                    (str(fm.get("table_name", "")), str(fm.get("physical_field", "")))
+                                    for fm in gem_sel["field_mappings"]
+                                    if fm.get("table_name") and fm.get("physical_field")
+                                ]
+                                gem_verif = GapAnalyzer.verify_selected_fields_against_index(gem_pairs, tables)
+                                session.context["gemini_table_field_selection"] = gem_sel
+                                session.context["gemini_field_index_verification"] = gem_verif
+                                logger.info(
+                                    "TABLE_31_STAGE wf=%s gemini_selection pairs=%d verif_passed=%s rejected=%s",
+                                    wf_id,
+                                    len(gem_pairs),
+                                    gem_verif.get("passed"),
+                                    gem_verif.get("rejected"),
+                                )
+                                if gem_verif.get("passed") and gem_pairs:
+                                    from app.models.analysis import FieldMappingItem
+                                    from app.models.common import MappingType
+
+                                    gem_tables = [
+                                        str(st.get("table_name", "")).strip().upper()
+                                        for st in (gem_sel.get("selected_tables") or [])
+                                        if isinstance(st, dict) and st.get("table_name")
+                                    ]
+                                    if gem_tables:
+                                        sel.selected_tables = gem_tables
+                                        session.context["table_selection"] = sel.model_dump()
+                                    field_index = {
+                                        t.table_name.upper(): {f.field_name.upper(): f for f in t.fields}
+                                        for t in tables
+                                    }
+                                    new_mappings: list[FieldMappingItem] = []
+                                    for fm in gem_sel["field_mappings"]:
+                                        t_up = str(fm.get("table_name", "")).strip().upper()
+                                        f_up = str(fm.get("physical_field", "")).strip().upper()
+                                        if not t_up or not f_up:
+                                            continue
+                                        tf = field_index.get(t_up, {}).get(f_up)
+                                        new_mappings.append(
+                                            FieldMappingItem(
+                                                required_business_field=str(fm.get("business_field") or f_up),
+                                                role=str(fm.get("role") or "DIMENSION").upper(),
+                                                actual_source_field=f_up,
+                                                source_table=t_up,
+                                                field_description=tf.description if tf else "",
+                                                data_type=tf.abap_data_type if tf else "UNKNOWN",
+                                                length=tf.length if tf else None,
+                                                decimal_precision=tf.decimal_precision if tf else None,
+                                                is_key=tf.is_key if tf else False,
+                                                currency_reference=tf.currency_ref_field if tf else None,
+                                                quantity_reference=tf.quantity_ref_field if tf else None,
+                                                verification_status=(
+                                                    "SAP_VERIFIED" if (tf and tf.abap_data_type != "UNKNOWN") else "SOURCE_PARSED"
+                                                ),
+                                                mapping_type=MappingType.DIRECT,
+                                                confidence=0.98,
+                                                resolution=str(fm.get("reason") or "Gemini verified selection"),
+                                            )
+                                        )
+                                    gap.mappings = new_mappings
+                                    gap.unresolved_mandatory_fields = [
+                                        u for u in (gem_sel.get("unresolved_requirements") or []) if str(u).strip()
+                                    ]
+                                    gap.blockers = []
+                                    if not gap.unresolved_mandatory_fields:
+                                        gap.field_coverage_pct = 100.0
+                                        gap.dimension_coverage_pct = 100.0
+                                        gap.recommended_architecture = (
+                                            "MULTI_TABLE_COMPOSITE_AND_CUBE"
+                                            if len(sel.selected_tables) > 1
+                                            else "SINGLE_BASIC_AND_CUBE"
+                                        )
+                        except Exception as gem_exc:
+                            logger.warning("TABLE_31_STAGE wf=%s gemini_table_field_selection failed: %s", wf_id, gem_exc)
+                            session.context["gemini_table_field_selection_error"] = str(gem_exc)
                     session.context["gap"] = gap.model_dump()
                 else:
                     gap = GapAnalysisResult.model_validate(session.context["gap"])
 
-                if stage_id == "gap_analysis" and (gap.unresolved_mandatory_fields or gap.recommended_architecture == "BLOCKED"):
+                gem_passed = bool((session.context.get("gemini_field_index_verification") or {}).get("passed"))
+                if stage_id == "gap_analysis" and not gem_passed and (gap.unresolved_mandatory_fields or gap.recommended_architecture == "BLOCKED"):
                     return StageResult(
                         workflow_id=wf_id, stage_id=stage_id, stage_label=label,
                         status=WorkflowStageStatus.BLOCKED, can_continue=False, requires_user_input=True,
@@ -925,6 +1092,19 @@ class WorkflowOrchestrator:
                 )
                 session.context["business_rules"] = [r.model_dump() for r in b_rules]
                 session.context["object_contracts"] = {k: v.model_dump() for k, v in contracts.items()}
+                auth_blockers = [r for r in arch_plan.blocking_reasons if "AUTHORIZATION_METADATA_MISSING" in r]
+                other_blockers = [r for r in arch_plan.blocking_reasons if "AUTHORIZATION_METADATA_MISSING" not in r]
+                if auth_blockers:
+                    session.context["authorization_status"] = "PENDING"
+                    session.context["dcl_status"] = "DEFERRED"
+                    session.context["deployment_ready"] = False
+                    arch_plan.warnings.extend(auth_blockers)
+                    arch_plan.blocking_reasons = other_blockers
+                else:
+                    session.context["authorization_status"] = "VERIFIED"
+                    session.context["dcl_status"] = "PLANNED"
+                    session.context["deployment_ready"] = True
+
                 session.context["arch_plan"] = arch_plan.model_dump()
                 if arch_plan.primary_cube_plan:
                     session.context["plan"] = arch_plan.primary_cube_plan.model_dump()
@@ -944,7 +1124,9 @@ class WorkflowOrchestrator:
 
             if stage_id == "pre_generation_validation":
                 arch_plan = MultiLayerArchitecturePlan.model_validate(session.context["arch_plan"])
-                errors: list[str] = list(arch_plan.blocking_reasons)
+                errors: list[str] = [
+                    r for r in arch_plan.blocking_reasons if "AUTHORIZATION_METADATA_MISSING" not in r
+                ]
                 if not arch_plan.objects:
                     errors.append("Architecture plan produced zero CDS objects.")
                 if not arch_plan.topological_order:
@@ -1705,12 +1887,101 @@ class WorkflowOrchestrator:
                 )
 
             if stage_id == "gap_analysis":
+                from app.extraction.ddic_resolver import BoundedDDICResolver
+
                 view = CDSViewMetadata.model_validate(session.context["basic_view"])
                 req = StructuredRequirement.model_validate(session.context["requirement"])
+                target_fields = {
+                    f.strip().upper()
+                    for f in (req.dimensions + req.measures + req.filters)
+                    if f and f.strip()
+                }
+                connector = getattr(self.services, "connector", None)
+                if (
+                    target_fields
+                    and not session.offline_ddl
+                    and connector is not None
+                    and hasattr(connector, "settings")
+                    and hasattr(connector, "resolve_data_element")
+                ):
+                    enriched = BoundedDDICResolver(connector).enrich_fields_via_data_elements(
+                        view, target_fields=target_fields
+                    )
+                    if enriched > 0:
+                        session.context["basic_view"] = view.model_dump()
                 sym = FieldClassifier.build_symbol_table(view, business_context=session.business_requirement)
                 gap = GapAnalyzer.analyze(view, sym, req)
+                if gap.unresolved_mandatory_fields and not session.offline_ddl:
+                    # Bounded reconsideration of alternative suitable candidates
+                    tried = {view.cds_name.upper()}
+                    for cand in (session.context.get("candidate_evaluations") or [])[:4]:
+                        cname = str(cand.get("source") or "").strip()
+                        if not cname or cname.upper() in tried or not cand.get("suitable"):
+                            continue
+                        tried.add(cname.upper())
+                        try:
+                            alt_view = self.services.extractor.get_cds_view_metadata(cname)
+                            alt_sym = FieldClassifier.build_symbol_table(alt_view, business_context=session.business_requirement)
+                            alt_gap = GapAnalyzer.analyze(alt_view, alt_sym, req)
+                            if len(alt_gap.unresolved_mandatory_fields) < len(gap.unresolved_mandatory_fields):
+                                view, sym, gap = alt_view, alt_sym, alt_gap
+                                session.context["basic_view"] = view.model_dump()
+                                session.context["reselected_source"] = view.cds_name
+                                if not gap.unresolved_mandatory_fields:
+                                    break
+                        except Exception:
+                            continue
+                if gap.unresolved_mandatory_fields and getattr(session, "available_tables", None):
+                    # Multi-table supporting-source reconsideration without replacing primary fact
+                    table_meta_map = session.context.get("table_metadata") or {}
+                    reselected_tables: list[str] = list(session.context.get("reselected_supporting_tables") or [])
+                    existing_aliases = {f.projected_alias.upper() for f in view.fields}
+                    existing_tech = {f.technical_name.upper() for f in view.fields}
+                    rejected_tables: list[dict[str, str]] = list(session.context.get("rejected_supporting_tables") or [])
+                    added_any = False
+                    for tbl_name, tbl_meta in table_meta_map.items():
+                        tbl_fields = tbl_meta.get("fields", []) if isinstance(tbl_meta, dict) else []
+                        tbl_field_names = {str(tf.get("name") or "").upper() for tf in tbl_fields if tf.get("name")}
+                        shared_keys = (existing_aliases | existing_tech) & tbl_field_names - {"MANDT", "CLIENT"}
+                        fk_targets = {
+                            str((tf.get("foreign_key") or {}).get("target_table") or "").upper()
+                            for tf in tbl_fields
+                            if isinstance(tf, dict) and tf.get("foreign_key")
+                        }
+                        has_fk_link = bool(fk_targets & ({(view.primary_source or "").upper()} | set(reselected_tables)))
+                        if not shared_keys and not has_fk_link and tbl_name.upper() != (view.primary_source or "").upper():
+                            rejected_tables.append({"table": tbl_name, "reason": "No direct or foreign-key relationship path with primary fact."})
+                            continue
+                        for concept in list(gap.unresolved_mandatory_fields):
+                            cand_norms = set(GapAnalyzer._candidate_normalized_names(concept))
+                            for tf in tbl_fields:
+                                fname = str(tf.get("name") or tf.get("projected_alias") or "").strip()
+                                if fname and GapAnalyzer._normalize(fname) in cand_norms and fname.upper() not in existing_aliases:
+                                    from app.models.cds import CDSFieldMetadata
+                                    view.fields.append(
+                                        CDSFieldMetadata(
+                                            technical_name=fname,
+                                            projected_alias=fname,
+                                            source_entity=tbl_name,
+                                            abap_data_type=str(tf.get("abap_data_type") or "CHAR"),
+                                            ddic_data_element=str(tf.get("data_element") or "UNKNOWN"),
+                                            provenance_source="SUPPORTING_TABLE_RESELECTION",
+                                        )
+                                    )
+                                    existing_aliases.add(fname.upper())
+                                    if tbl_name not in reselected_tables:
+                                        reselected_tables.append(tbl_name)
+                                    added_any = True
+                                    break
+                    if rejected_tables:
+                        session.context["rejected_supporting_tables"] = rejected_tables
+                    if added_any:
+                        session.context["reselected_supporting_tables"] = reselected_tables
+                        session.context["basic_view"] = view.model_dump()
+                        sym = FieldClassifier.build_symbol_table(view, business_context=session.business_requirement)
+                        gap = GapAnalyzer.analyze(view, sym, req)
                 session.context["gap"] = gap.model_dump()
-                if gap.unresolved_mandatory_fields or gap.recommended_architecture == "BLOCKED":
+                if gap.unresolved_mandatory_fields or gap.blockers:
                     return StageResult(
                         workflow_id=wf_id, stage_id=stage_id, stage_label=label,
                         status=WorkflowStageStatus.BLOCKED, can_continue=False, requires_user_input=True,

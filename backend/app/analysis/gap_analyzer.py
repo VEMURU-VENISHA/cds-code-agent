@@ -39,11 +39,47 @@ class GapAnalyzer:
         "customer": ("customer", "soldtoparty", "billtoparty"),
         "product": ("product", "material"),
         "supplier": ("supplier", "vendor"),
+        "salesorganizationname": ("salesorganizationname", "vtext", "salesorgname"),
+        "salesorganizationdescription": ("salesorganizationdescription", "vtext", "salesorgname"),
+        "distributionchannel": ("distributionchannel", "vtweg"),
+        "division": ("division", "spart"),
+        "organizationdivision": ("organizationdivision", "spart"),
+        "soldtoparty": ("soldtoparty", "kunag"),
+        "soldtopartyname": ("soldtopartyname", "name1", "customername"),
+        "payerparty": ("payerparty", "kunrg"),
+        "materialname": ("materialname", "maktx", "productname"),
+        "itemnetamount": ("itemnetamount", "netwr"),
     }
 
     @staticmethod
     def _normalize(name: str) -> str:
         return re.sub(r"[^a-z0-9]", "", name.lower())
+
+    @staticmethod
+    def verify_selected_fields_against_index(
+        selected_pairs: list[tuple[str, str]],
+        tables: list[Any],
+    ) -> dict[str, Any]:
+        """Exact-name verification of selected (table_name, field_name) pairs against retrieved metadata."""
+        field_index = {
+            str(getattr(t, "table_name", "")).upper(): {
+                str(getattr(f, "field_name", "")).upper(): f
+                for f in getattr(t, "fields", [])
+            }
+            for t in tables
+        }
+        verified: list[dict[str, str]] = []
+        rejected: list[dict[str, str]] = []
+        for tbl, fld in selected_pairs:
+            t_up = str(tbl).strip().upper()
+            f_up = str(fld).strip().upper()
+            if t_up not in field_index:
+                rejected.append({"table": t_up, "field": f_up, "reason": "TABLE_NOT_IN_RETRIEVED_METADATA"})
+            elif f_up not in field_index[t_up]:
+                rejected.append({"table": t_up, "field": f_up, "reason": "FIELD_NOT_IN_TABLE_METADATA"})
+            else:
+                verified.append({"table": t_up, "field": f_up})
+        return {"verified": verified, "rejected": rejected, "passed": len(rejected) == 0}
 
     @classmethod
     def _candidate_normalized_names(cls, name: str) -> list[str]:
@@ -139,14 +175,16 @@ class GapAnalyzer:
 
         def find_best_match(concept: str) -> tuple[str | None, MappingType, float]:
             norm = cls._normalize(concept)
-            if norm in norm_to_entry:
-                entry = norm_to_entry[norm]
-                mtype = (
-                    MappingType.DIRECT
-                    if entry.field_name.lower() == concept.lower()
-                    else MappingType.ALIAS_MAPPING
-                )
-                return entry.field_name, mtype, 1.0
+            for cand_norm in cls._candidate_normalized_names(concept):
+                if cand_norm in norm_to_entry:
+                    entry = norm_to_entry[cand_norm]
+                    mtype = (
+                        MappingType.DIRECT
+                        if entry.field_name.lower() == concept.lower()
+                        else MappingType.ALIAS_MAPPING
+                    )
+                    conf = 1.0 if cand_norm == norm else 0.92
+                    return entry.field_name, mtype, conf
 
             # Fuzzy token overlap on verified field names (only if unambiguous)
             concept_tokens = set(re.findall(r"[a-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", concept).lower()))
@@ -461,6 +499,15 @@ class GapAnalyzer:
             "salesorganization": ("vkorg", "salesorganization"),
             "salesorganizationdescription": ("vtext", "salesorgdescription"),
             "salesorganizationname": ("vtext", "salesorgdescription", "salesorganizationdescription"),
+            "distributionchannel": ("vtweg", "distributionchannel"),
+            "division": ("spart", "division"),
+            "organizationdivision": ("spart", "division"),
+            "soldtoparty": ("kunag", "soldtoparty"),
+            "soldtopartyname": ("name1", "customername"),
+            "payerparty": ("kunrg", "payerparty"),
+            "materialname": ("maktx", "productdescription"),
+            "materialdescription": ("maktx", "productdescription", "materialdescription"),
+            "itemnetamount": ("netwr", "netamount"),
             "purchasingorganization": ("ekorg", "purchasingorganization"),
             "billingdocument": ("vbeln",),
             "billingdocumentitem": ("posnr",),
@@ -497,7 +544,9 @@ class GapAnalyzer:
                 dn = cls._normalize(f.description)
                 de = cls._normalize(f.data_element)
                 d_tokens = set(re.findall(r"[a-z0-9]+", (f.description or "").lower()))
-                is_numeric_meas = f.abap_data_type in numeric_types and not f.is_key
+                is_numeric_meas = (
+                    f.abap_data_type in numeric_types or f.abap_data_type == "UNKNOWN"
+                ) and not f.is_key
                 if fn == cn:
                     exact_hits.append((prio, rec, f))
                 elif dn == cn and (expected_role != "MEASURE" or is_numeric_meas):
