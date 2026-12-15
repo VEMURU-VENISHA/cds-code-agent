@@ -140,8 +140,8 @@ def build_cds_generation_prompt(
     gen_ctx: dict[str, Any],
     *,
     prompt_category: str = "",
-    soft_char_budget: int = 24000,
-    hard_char_budget: int = 56000,
+    soft_char_budget: int = 48000,
+    hard_char_budget: int = 120000,
 ) -> str:
     """Build complete Section A-O prompt without unsafe mid-JSON truncation."""
     obj = gen_ctx.get("object_spec") or {}
@@ -318,20 +318,6 @@ def build_cds_generation_prompt(
                 for e in eff_errors
                 if isinstance(e, dict)
             ]
-            eff_fn = [
-                {
-                    "function": f.get("function_name") or f.get("name"),
-                    "signature": f.get("signature"),
-                    "result_type": f.get("result_type"),
-                }
-                for f in eff_fn
-                if isinstance(f, dict)
-            ]
-            eff_unsup_fn = [
-                {"function": f.get("function_name") or f.get("name") or f.get("id"), "status": f.get("status"), "reason": f.get("reason") or f.get("alternative")}
-                for f in eff_unsup_fn
-                if isinstance(f, dict)
-            ]
             eff_ann = [
                 {
                     "annotation": a.get("annotation_name") or a.get("name"),
@@ -347,36 +333,98 @@ def build_cds_generation_prompt(
                 for r in eff_mand
                 if isinstance(r, dict)
             ]
-            eff_sem = [
-                {"rule_id": s.get("rule_id") or s.get("id"), "rule": s.get("rule_summary") or s.get("description") or s.get("syntax_template")}
-                for s in eff_sem
-                if isinstance(s, dict)
-            ]
-            eff_cast = [
-                {"src": c.get("source_type"), "tgt": c.get("target_type"), "syntax": c.get("syntax") or c.get("status")}
-                for c in eff_cast
-                if isinstance(c, dict)
-            ]
-            eff_bcast = [
-                {"src": c.get("source_type"), "tgt": c.get("target_type"), "reason": c.get("reason") or c.get("status")}
-                for c in eff_bcast
-                if isinstance(c, dict)
-            ]
             eff_tmpls = [
                 {
                     "template_id": t.get("template_id"),
+                    "template_name": t.get("template_name"),
                     "layer": t.get("applicable_cds_layer"),
-                    "cds_definition_type": t.get("cds_definition_type"),
-                    "mandatory_annotations": t.get("mandatory_annotations"),
-                    "forbidden_annotations": t.get("forbidden_annotations"),
-                    "parameter_pattern": t.get("parameter_pattern"),
-                    "formula_pattern": t.get("formula_pattern"),
+                    "cds_definition_type": t.get("applicable_cds_definition_type") or t.get("cds_definition_type"),
+                    "supported_sap_releases": t.get("supported_sap_releases") or [],
+                    "required_inputs": t.get("required_inputs") or [],
+                    "optional_inputs": t.get("optional_inputs") or [],
+                    "required_source_types": t.get("required_source_types") or [],
+                    "required_fields": t.get("required_fields") or [],
+                    "supported_data_types": t.get("supported_data_types") or [],
+                    "mandatory_annotations": t.get("mandatory_annotations") or [],
+                    "conditional_annotations": t.get("conditional_annotations") or [],
+                    "optional_annotations": t.get("optional_annotations") or [],
+                    "forbidden_annotations": t.get("forbidden_annotations") or [],
+                    "parameter_definitions": t.get("parameter_definitions") or t.get("parameter_pattern") or [],
+                    "parameter_forwarding_rules": t.get("parameter_forwarding_rules") or [],
+                    "supported_functions": t.get("supported_functions") or [],
+                    "formula_patterns": t.get("formula_patterns") or t.get("formula_pattern") or [],
+                    "cast_rules": t.get("cast_rules") or [],
+                    "currency_handling": t.get("currency_handling"),
+                    "quantity_handling": t.get("quantity_handling"),
+                    "aggregation_behavior": t.get("aggregation_behavior"),
+                    "exception_aggregation_behavior": t.get("exception_aggregation_behavior"),
                     "code_skeleton": t.get("code_skeleton") or t.get("cds_definition_structure"),
-                    "example_cds": t.get("example_cds") or t.get("valid_code_examples", [None])[0] if isinstance(t.get("valid_code_examples"), list) and t.get("valid_code_examples") else t.get("example_cds"),
+                    "pre_generation_validation_rules": t.get("pre_generation_validation_rules") or [],
+                    "post_generation_validation_rules": t.get("post_generation_validation_rules") or [],
+                    "known_error_conditions": t.get("known_error_conditions") or [],
+                    "documentation_evidence": t.get("documentation_evidence") or [],
                 }
                 for t in eff_tmpls
                 if isinstance(t, dict)
             ]
+        eff_fn = [
+            {
+                "function": f.get("function_name") or f.get("name") or f.get("function") or f.get("function_id"),
+                "syntax": f.get("syntax") or f.get("signature"),
+                "argument_data_types": f.get("argument_data_types") or [],
+                "return_type": f.get("return_data_type") or f.get("result_type") or f.get("return_type") or "DYNAMIC_BY_OPERAND",
+                "supported_entity_types": f.get("supported_entity_types") or [],
+                "unsupported_contexts": f.get("unsupported_expression_contexts") or f.get("unsupported_contexts") or [],
+                "evidence": f.get("source_evidence_ids") or f.get("evidence") or [],
+            }
+            for f in eff_fn
+            if isinstance(f, dict)
+            and not (
+                layer == "CUBE"
+                and str(f.get("function_name") or f.get("name") or f.get("function") or "").upper() == "NDIV0"
+            )
+        ]
+        supported_fn_names = {str(f["function"]).upper() for f in eff_fn if f.get("function")}
+        eff_unsup_fn = [
+            {
+                "function": f.get("function_name") or f.get("name") or f.get("function") or f.get("id"),
+                "status": f.get("status") or f.get("support_status") or "UNKNOWN",
+                "reason": f.get("reason") or f.get("alternative") or f.get("restriction") or "Not verified in this release/syntax",
+            }
+            for f in eff_unsup_fn
+            if isinstance(f, dict)
+            and str(f.get("function_name") or f.get("name") or f.get("function") or f.get("id") or "").upper() not in supported_fn_names
+        ]
+        eff_sem = [
+            {k: v for k, v in s.items() if v not in (None, [], {})}
+            for s in eff_sem
+            if isinstance(s, dict)
+        ]
+        eff_cast = [
+            {
+                "rule_id": c.get("rule_id"),
+                "src": c.get("source_type") or c.get("src"),
+                "tgt": c.get("target_type") or c.get("tgt"),
+                "status": c.get("compatibility_status") or c.get("status"),
+                "syntax": c.get("exact_syntax") or c.get("syntax") or c.get("conditions") or c.get("compatibility_status"),
+                "requires_annotation": c.get("requires_annotation"),
+            }
+            for c in eff_cast
+            if isinstance(c, dict)
+        ]
+        eff_bcast = [
+            {
+                "rule_id": c.get("rule_id"),
+                "src": c.get("source_type") or c.get("src"),
+                "tgt": c.get("target_type") or c.get("tgt"),
+                "status": c.get("compatibility_status") or c.get("status"),
+                "reason": c.get("conditions") or c.get("reason") or (
+                    f"Use {', '.join(c['alternative_functions'])}" if c.get("alternative_functions") else "Unsupported in ABAP CDS"
+                ),
+            }
+            for c in eff_bcast
+            if isinstance(c, dict)
+        ]
         ref_txt = (gen_ctx.get("reference_example_snippet") or "None for this layer") if include_ref else "Omitted optional snippet to preserve mandatory contract budget."
         sections = [
             f"=== SECTION A — GENERATION ROLE & TECHNICAL CONSTRAINTS ({cat.upper()}) ===\n"

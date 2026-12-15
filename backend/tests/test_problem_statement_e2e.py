@@ -360,6 +360,56 @@ def test_multi_table_supporting_source_reselection_resolves_excluded_text_table(
     )
 
 
+def test_real_select_tables_and_fields_with_gemini_procurement(monkeypatch) -> None:
+    """Execute real RequirementAnalyzer.select_tables_and_fields_with_gemini with mocked Gemini transport."""
+    import json
+    from types import SimpleNamespace
+    from app.analysis.gap_analyzer import GapAnalyzer
+    from app.analysis.requirement_analyzer import RequirementAnalyzer
+    from app.config.settings import Settings
+    from app.models.analysis import StructuredRequirement
+    from app.models.table import TableFieldMetadata, TableMetadataRecord
+
+    settings = Settings(gemini_api_key="offline-test-key")
+    analyzer = RequirementAnalyzer(settings)
+    req = StructuredRequirement(
+        business_domain="Procurement",
+        business_objective="Procurement Executive Overview",
+        dimensions=["PurchasingOrganization", "Vendor"],
+        measures=["NetOrderValue"],
+        required_data_grain="PurchaseOrderItem",
+    )
+    tables = [
+        TableMetadataRecord(table_name="EKKO", description="PO Header", fields=[TableFieldMetadata(field_name="EBELN", abap_data_type="CHAR", is_key=True), TableFieldMetadata(field_name="EKORG", abap_data_type="CHAR")]),
+        TableMetadataRecord(table_name="EKPO", description="PO Item", fields=[TableFieldMetadata(field_name="EBELN", abap_data_type="CHAR", is_key=True), TableFieldMetadata(field_name="EBELP", abap_data_type="NUMC", is_key=True), TableFieldMetadata(field_name="NETWR", abap_data_type="CURR")]),
+        TableMetadataRecord(table_name="EBAN", description="Purchase Requisition", fields=[TableFieldMetadata(field_name="BANFN", abap_data_type="CHAR", is_key=True)]),
+        TableMetadataRecord(table_name="EKET", description="Schedule Lines", fields=[TableFieldMetadata(field_name="EBELN", abap_data_type="CHAR", is_key=True)]),
+        TableMetadataRecord(table_name="EKBE", description="PO History", fields=[TableFieldMetadata(field_name="EBELN", abap_data_type="CHAR", is_key=True)]),
+        TableMetadataRecord(table_name="RBKP", description="Invoice Header", fields=[TableFieldMetadata(field_name="BELNR", abap_data_type="CHAR", is_key=True)]),
+        TableMetadataRecord(table_name="RSEG", description="Invoice Item", fields=[TableFieldMetadata(field_name="BELNR", abap_data_type="CHAR", is_key=True)]),
+    ]
+
+    fake_json = json.dumps({
+        "reporting_grain": "PurchaseOrderItem",
+        "primary_fact_table": "EKPO",
+        "selected_tables": [{"table_name": "EKPO", "role": "PRIMARY_FACT", "reason": "PO item net value"}],
+        "field_mappings": [{"business_field": "NetOrderValue", "table_name": "EKPO", "physical_field": "NETWR", "role": "MEASURE", "reason": "Net value"}],
+        "excluded_tables": ["EBAN"],
+        "unresolved_requirements": [],
+    })
+    monkeypatch.setattr(
+        "app.analysis.requirement_analyzer.QuotaAwareGeminiClient.generate_content",
+        lambda self, **kw: (SimpleNamespace(text=fake_json), {"request_id": "req-proc"}),
+    )
+
+    gem_sel = analyzer.select_tables_and_fields_with_gemini("Procurement Executive Overview", req, tables)
+    assert gem_sel is not None
+    assert gem_sel["primary_fact_table"] == "EKPO"
+    pairs = [(m["table_name"], m["physical_field"]) for m in gem_sel["field_mappings"]]
+    ver = GapAnalyzer.verify_selected_fields_against_index(pairs, tables)
+    assert ver["passed"] is True
+
+
 def test_gemini_table_and_field_selection_verified_against_field_index(monkeypatch) -> None:
     from app.models.analysis import StructuredRequirement
 
@@ -372,8 +422,8 @@ def test_gemini_table_and_field_selection_verified_against_field_index(monkeypat
     )
     monkeypatch.setattr(
         s.req_analyzer,
-        "analyze_tables",
-        lambda breq, tables, selected_release="2023", require_llm=True: StructuredRequirement(
+        "analyze",
+        lambda *args, **kwargs: StructuredRequirement(
             business_domain="Sales",
             business_objective="Sales Performance analytical report",
             dimensions=["SalesOrganizationName"],

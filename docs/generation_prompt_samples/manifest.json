@@ -1,0 +1,178 @@
+{
+  "export_timestamp": "2026-12-15T06:04:58.567751+00:00",
+  "source_implementation_hashes": {
+    "prompt_builders.py": "115c6b96d6ca9f2a724202b0a95c49a76f3510230aafef35bbfac8c30e90013c",
+    "context_builder.py": "97905601b0a4c17d668dad4b259c0b71bd210f9080131f2e33e96b2b840c0cbc",
+    "unified_loader.py": "3087a94b133e3c5ffc5002127acf6c7d5433a3de4f3201c8c19852d28bb939bd"
+  },
+  "prompts": [
+    {
+      "release": "2023",
+      "layer": "BASIC",
+      "filename": "basic_2023.txt",
+      "prompt_sha256": "bc0eb0fb056e49ee01610fca2a908096cdd3d156360885280854d82d0d9f9fc7",
+      "selected_template_ids": [
+        "BASIC_TRANSACTIONAL"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2023",
+      "layer": "TEXT",
+      "filename": "text_2023.txt",
+      "prompt_sha256": "e8cf07480d3906f971abc94a871919bc51d85fd043580fc3d372de8d7fe26062",
+      "selected_template_ids": [
+        "TEXT_LANGUAGE_DEPENDENT"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 0,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2023",
+      "layer": "DIMENSION",
+      "filename": "dimension_2023.txt",
+      "prompt_sha256": "8fb6a38bb9844c19f7c2075290d94063cf5f3b2f626feec7d181f959ac9f44db",
+      "selected_template_ids": [
+        "DIMENSION_STANDARD"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 0,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2023",
+      "layer": "COMPOSITE",
+      "filename": "composite_2023.txt",
+      "prompt_sha256": "fda892d45056438279a7e57f57896b04210843517a28d6b01de157815cc2c40e",
+      "selected_template_ids": [
+        "COMPOSITE_MULTI_SOURCE"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 4,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2023",
+      "layer": "CUBE",
+      "filename": "cube_2023.txt",
+      "prompt_sha256": "3b4696446366c44b803bf76d6b9d175e100f6ddd5a5bbec589972d7dfdc60817",
+      "selected_template_ids": [
+        "CUBE_STANDARD"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 4,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2023",
+      "layer": "CONSUMPTION",
+      "filename": "consumption_2023.txt",
+      "prompt_sha256": "db1a270cf130a8b0d3e5826243c1a04f0f7b3b7928646ed3f47a5b83dd2e8c2a",
+      "selected_template_ids": [
+        "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "BASIC",
+      "filename": "basic_2025.txt",
+      "prompt_sha256": "866753e00a1ab58c67af2d37fd0836db48640320aea5d096d6a5c635ce1052f2",
+      "selected_template_ids": [
+        "BASIC_TRANSACTIONAL"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "TEXT",
+      "filename": "text_2025.txt",
+      "prompt_sha256": "13d74540c00733438606a6d67e03b5b3ba7b6eb77cd5b33a5e40f696ebd0b37d",
+      "selected_template_ids": [
+        "TEXT_LANGUAGE_DEPENDENT"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 0,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "DIMENSION",
+      "filename": "dimension_2025.txt",
+      "prompt_sha256": "66b3ea3e187b4426592b45ee130fcf19f3db276e5c318cbcfc03a624411776cc",
+      "selected_template_ids": [
+        "DIMENSION_STANDARD"
+      ],
+      "function_record_count": 0,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 0,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "COMPOSITE",
+      "filename": "composite_2025.txt",
+      "prompt_sha256": "67b6eaedbf297337cd661be2f4345823c1693752db310e2cea77077cd44c4d26",
+      "selected_template_ids": [
+        "COMPOSITE_MULTI_SOURCE"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 4,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "CUBE",
+      "filename": "cube_2025.txt",
+      "prompt_sha256": "44e6bebf0060645474dc59e85cc2b46f1fc67e2b42ddc9e50c4314bd04be4418",
+      "selected_template_ids": [
+        "CUBE_STANDARD"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 4,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    },
+    {
+      "release": "2025",
+      "layer": "CONSUMPTION",
+      "filename": "consumption_2025.txt",
+      "prompt_sha256": "8a55a75a43165944113dca681cdd4027140404a9c3e746c7db6c8d129b15bf76",
+      "selected_template_ids": [
+        "CONSUMPTION_TRANSIENT_ANALYTICAL_QUERY"
+      ],
+      "function_record_count": 15,
+      "cast_rule_count": 0,
+      "structured_semantic_rule_count": 10,
+      "currency_binding_count": 1,
+      "quantity_binding_count": 0
+    }
+  ]
+}

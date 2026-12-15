@@ -18,6 +18,8 @@ class TemplateSpec(BaseModel):
     applicable_cds_layer: str
     applicable_cds_definition_type: str = CDSEntityType.VIEW_ENTITY.value
     supported_sap_releases: list[str] = Field(default_factory=lambda: ["2023", "2025"])
+    required_inputs: list[str] = Field(default_factory=list)
+    optional_inputs: list[str] = Field(default_factory=list)
     selection_conditions: list[str] = Field(default_factory=list)
     required_source_types: list[str] = Field(default_factory=list)
     required_fields: list[str] = Field(default_factory=list)
@@ -703,6 +705,7 @@ class TemplateSelector:
                 selected_ids.append("CONSUMPTION_FORMULA_MEASURES")
             if has_distinct_count:
                 selected_ids.append("CONSUMPTION_DISTINCT_COUNT")
+                selected_ids.append("CONSUMPTION_EXCEPTION_AGGREGATION")
             if has_time_comparison:
                 selected_ids.append("CONSUMPTION_TIME_COMPARISON")
             if has_restricted_measures:

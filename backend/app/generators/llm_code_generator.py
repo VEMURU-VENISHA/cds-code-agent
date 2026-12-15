@@ -131,6 +131,51 @@ class LLMCodeGenerator:
             return out
         return []
 
+    @staticmethod
+    def _parse_gemini_json_response(
+        raw_text: str,
+        *,
+        expected_object_name: str,
+        finish_reason: str = "",
+    ) -> dict[str, Any]:
+        """Parse Gemini JSON response safely, handling markdown fences and literal control chars in strings."""
+        cleaned = (raw_text or "").strip()
+        if not cleaned:
+            raise ValueError(f"GEMINI_RESPONSE_EMPTY for {expected_object_name}: Empty Gemini response")
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL).strip()
+
+        try:
+            payload = json.loads(cleaned)
+        except json.JSONDecodeError:
+            try:
+                # Allow literal control characters (\n, \r, \t) inside JSON string values
+                payload = json.loads(cleaned, strict=False)
+            except json.JSONDecodeError as exc:
+                is_trunc = finish_reason.upper() == "MAX_TOKENS" or "unterminated" in exc.msg.lower()
+                code = "GEMINI_RESPONSE_TRUNCATED" if is_trunc else "GEMINI_RESPONSE_INVALID_JSON"
+                raise ValueError(
+                    f"{code} for {expected_object_name}: {exc.msg} at line {exc.lineno} column {exc.colno} (char {exc.pos})"
+                ) from exc
+
+        if not isinstance(payload, dict):
+            raise ValueError(
+                f"GEMINI_RESPONSE_SCHEMA_INVALID for {expected_object_name}: Expected JSON object, got {type(payload).__name__}"
+            )
+        if str(payload.get("status") or "").upper() == "BLOCKED":
+            return payload
+
+        ddl = str(payload.get("ddl_source") or "")
+        if not ddl.strip():
+            raise ValueError(f"GEMINI_RESPONSE_EMPTY for {expected_object_name}: Missing or empty ddl_source")
+
+        ret_name = str(payload.get("object_name") or expected_object_name).strip()
+        if ret_name.upper() != expected_object_name.strip().upper():
+            raise ValueError(
+                f"GEMINI_OBJECT_NAME_MISMATCH for {expected_object_name}: got '{ret_name}'"
+            )
+        return payload
+
     def _call_gemini_for_object(
         self,
         obj: PlannedObjectSpec,
@@ -158,10 +203,25 @@ class LLMCodeGenerator:
         raw_text = (getattr(resp, "text", None) or "").strip()
         if not raw_text:
             self.gemini_client.update_last_validation_status(rec["request_id"], "EMPTY_RESPONSE")
-            raise ValueError("Empty Gemini response for code generation")
-        if raw_text.startswith("```"):
-            raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.DOTALL).strip()
-        payload = json.loads(raw_text)
+            raise ValueError(f"GEMINI_RESPONSE_EMPTY for {obj.object_name}: Empty Gemini response for code generation")
+        try:
+            payload = self._parse_gemini_json_response(
+                raw_text,
+                expected_object_name=obj.object_name,
+                finish_reason=str(rec.get("finish_reason") or ""),
+            )
+        except ValueError as exc:
+            self.gemini_client.update_last_validation_status(rec["request_id"], "INVALID_JSON")
+            logger.warning(
+                "Gemini response parse failed: workflow_id=%s object=%s model=%s len=%d finish_reason=%s error=%s",
+                workflow_id,
+                obj.object_name,
+                model_name,
+                len(raw_text),
+                rec.get("finish_reason"),
+                exc,
+            )
+            raise
         if str(payload.get("status") or "").upper() == "BLOCKED":
             self.gemini_client.update_last_validation_status(rec["request_id"], "GEMINI_BLOCKED")
             raise RuntimeError(f"Gemini reported BLOCKED for {obj.object_name}: {payload.get('unresolved_issues')}")

@@ -358,7 +358,7 @@ def test_multicurrency_numerical_verification_and_domain_naming(tmp_path: Path) 
     assert "INVENTORY" in names["Inventory"]
     assert "PROCUREMENT" in names["Procurement"]
 
-    # Missing authorization metadata must BLOCK planning cleanly
+    # Missing authorization metadata permits planning/generation but defers DCL and blocks deployment
     orch = _make_orch(tmp_path)
     s_no_auth = orch.create_session(
         sap_release="2023",
@@ -367,8 +367,11 @@ def test_multicurrency_numerical_verification_and_domain_naming(tmp_path: Path) 
         offline_table_metadata=[_tbl("VBRP", "Billing Item", [_f("VBELN", "CHAR", key=True), _f("NETWR", "CURR", curr="WAERK"), _f("WAERK", "CUKY")])],
     )
     r_blk = orch.run_until_pause_or_done(s_no_auth.workflow_id)
-    assert r_blk.overall_status == WorkflowStageStatus.BLOCKED
-    assert "AUTHORIZATION_METADATA_MISSING" in " ".join(r_blk.stages["architecture_planning"].blocking_errors)
+    assert r_blk.overall_status == WorkflowStageStatus.WAITING_FOR_REQUIREMENT_APPROVAL
+    arch_warnings = " ".join(r_blk.stages["architecture_planning"].warnings)
+    assert "AUTHORIZATION" in arch_warnings.upper() or r_blk.context.get("authorization_status") == "PENDING"
+    r_gen = orch.approve_requirement_plan(s_no_auth.workflow_id)
+    assert not any(a.get("cds_layer") == "DCL" for a in (r_gen.context.get("generated_artifacts") or []))
 
 
 def test_prompt_optimization_no_unsafe_trim_or_csrf_leak_and_mutations() -> None:

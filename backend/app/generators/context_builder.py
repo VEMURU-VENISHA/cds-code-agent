@@ -205,6 +205,20 @@ class GenerationContextBuilder:
                     }
                 )
 
+        template_ids = list(obj.template_candidates or [])
+        if not template_ids and layer != "DCL":
+            from app.knowledge.template_registry import TemplateSelector
+
+            selector = TemplateSelector(self.templates)
+            selected_specs = selector.select_for_object(
+                cds_layer=mapped_layer,
+                object_type=compat_entity,
+                release=release,
+                has_parameters=has_params,
+                has_formulas=has_formulas,
+                has_joins=has_joins,
+            )
+            template_ids = [t.template_id for t in selected_specs]
         selected_templates = [
             t.model_dump(
                 include={
@@ -213,22 +227,43 @@ class GenerationContextBuilder:
                     "applicable_cds_layer",
                     "applicable_cds_definition_type",
                     "supported_sap_releases",
+                    "required_inputs",
+                    "optional_inputs",
+                    "required_source_types",
+                    "required_fields",
+                    "supported_data_types",
                     "mandatory_annotations",
+                    "conditional_annotations",
+                    "optional_annotations",
                     "forbidden_annotations",
                     "parameter_definitions",
                     "parameter_forwarding_rules",
+                    "supported_joins",
+                    "supported_associations",
+                    "cardinality_rules",
+                    "formula_patterns",
+                    "supported_functions",
                     "cast_rules",
+                    "currency_handling",
+                    "quantity_handling",
+                    "aggregation_behavior",
+                    "exception_aggregation_behavior",
                     "code_skeleton",
                     "generation_instructions",
                     "pre_generation_validation_rules",
                     "post_generation_validation_rules",
                     "known_error_conditions",
+                    "verified_correction_patterns",
+                    "documentation_evidence",
                     "sac_compatibility_requirements",
                 }
             )
-            for tid in obj.template_candidates
+            for tid in template_ids
             if (t := self.templates.get(tid)) is not None
+            and (not t.supported_sap_releases or release in t.supported_sap_releases)
         ]
+        if not selected_templates and layer != "DCL":
+            raise ValueError(f"No template resolved for {obj.object_name} (layer={layer}, release={release})")
 
         # Collect direct AND transitive root SAP tables for this object so Cube/Consumption retain field provenance
         by_obj_name = {o.object_name.upper(): o for o in arch_plan.objects}
@@ -329,6 +364,10 @@ class GenerationContextBuilder:
 
         filtered_anns = bundle["annotations"][:20]
         filtered_funcs = bundle["functions"][:15] if layer in ("COMPOSITE", "CUBE", "CONSUMPTION") else []
+        if not filtered_funcs and layer in ("COMPOSITE", "CUBE", "CONSUMPTION"):
+            from app.knowledge.unified_loader import UnifiedKnowledgeLoader
+
+            filtered_funcs = UnifiedKnowledgeLoader().get_functions(release=release)[:15]
         casting_rules = bundle["casting_rules"] if layer in ("COMPOSITE", "CUBE", "CONSUMPTION") else []
         semantic_rules = [
             sr for sr in bundle["semantic_rules"]
@@ -354,6 +393,76 @@ class GenerationContextBuilder:
             "conflicts_detected": len(bundle.get("graph_conflicts", [])),
         }
 
+        local_table_cols = {
+            str(fld.get("field_name") or "").upper()
+            for t in relevant_tables
+            for fld in (t.get("fields") or [])
+            if isinstance(fld, dict) and fld.get("field_name")
+        }
+        all_table_cols: dict[str, set[str]] = {
+            str(t.get("table_name") or "").upper(): {
+                str(fld.get("field_name") or "").upper()
+                for fld in (t.get("fields") or [])
+                if isinstance(fld, dict) and fld.get("field_name")
+            }
+            for t in verified_tables
+            if isinstance(t, dict) and t.get("table_name")
+        }
+
+        def _find_ref_table(ref_field: str) -> tuple[bool, str]:
+            ru = ref_field.strip().upper()
+            if not local_table_cols or ru in local_table_cols:
+                return False, (obj.source_objects[0] if obj.source_objects else "")
+            for tname, cols in all_table_cols.items():
+                if ru in cols:
+                    return True, tname
+            return True, "UNRESOLVED"
+
+        currency_bindings = []
+        for m in (obj.measures + obj.calculations):
+            if not m.currency_reference:
+                continue
+            is_cross, ref_tbl = _find_ref_table(m.currency_reference)
+            currency_bindings.append(
+                {
+                    "source_field": m.source_field,
+                    "measure_alias": m.target_alias,
+                    "data_type": m.data_type,
+                    "currency_reference": m.currency_reference,
+                    "reference_source_table": ref_tbl,
+                    "cross_table_reference": is_cross,
+                    "resolution_layer": "COMPOSITE" if is_cross else layer,
+                    "required_annotation": (
+                        f"@Semantics.amount.currencyCode: '{m.currency_reference}'"
+                        if not is_cross
+                        else f"DEFER_TO_COMPOSITE_JOIN ({ref_tbl}.{m.currency_reference})"
+                    ),
+                    "aggregation": m.aggregation_default,
+                }
+            )
+        quantity_bindings = []
+        for m in (obj.measures + obj.calculations):
+            if not m.quantity_reference:
+                continue
+            is_cross, ref_tbl = _find_ref_table(m.quantity_reference)
+            quantity_bindings.append(
+                {
+                    "source_field": m.source_field,
+                    "measure_alias": m.target_alias,
+                    "data_type": m.data_type,
+                    "quantity_reference": m.quantity_reference,
+                    "reference_source_table": ref_tbl,
+                    "cross_table_reference": is_cross,
+                    "resolution_layer": "COMPOSITE" if is_cross else layer,
+                    "required_annotation": (
+                        f"@Semantics.quantity.unitOfMeasure: '{m.quantity_reference}'"
+                        if not is_cross
+                        else f"DEFER_TO_COMPOSITE_JOIN ({ref_tbl}.{m.quantity_reference})"
+                    ),
+                    "aggregation": m.aggregation_default,
+                }
+            )
+
         return self.sanitize_for_inspection(
             {
                 "security_framing": (
@@ -367,6 +476,8 @@ class GenerationContextBuilder:
                 "object_type_spec": bundle.get("object_type_spec") or {},
                 "object_spec": obj.model_dump(),
                 "object_contract": object_contract or {},
+                "currency_references": currency_bindings,
+                "quantity_references": quantity_bindings,
                 "approved_requirement": approved_requirement,
                 "verified_source_tables": relevant_tables,
                 "approved_field_mappings": relevant_mappings,

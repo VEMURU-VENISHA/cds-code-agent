@@ -797,6 +797,40 @@ class WorkflowOrchestrator:
                 override_sel = session.context.get("user_selected_tables_override")
                 if override_sel:
                     sel.selected_tables = [t.upper() for t in override_sel]
+                elif session.require_llm:
+                    gem_sel = self.services.req_analyzer.select_tables_and_fields_with_gemini(
+                        session.business_requirement,
+                        req,
+                        tables,
+                    )
+                    session.context["gemini_table_field_selection"] = gem_sel
+                    selected_pairs = [
+                        (str(m.get("table_name") or ""), str(m.get("physical_field") or ""))
+                        for m in (gem_sel.get("field_mappings") or [])
+                        if isinstance(m, dict)
+                    ]
+                    ver = GapAnalyzer.verify_selected_fields_against_index(
+                        selected_pairs,
+                        tables,
+                    )
+                    session.context["gemini_field_index_verification"] = ver
+                    if not ver.get("passed"):
+                        session.context["table_selection"] = sel.model_dump()
+                        return StageResult(
+                            workflow_id=wf_id, stage_id=stage_id, stage_label=label,
+                            status=WorkflowStageStatus.BLOCKED, can_continue=False, requires_user_input=True,
+                            blocking_errors=list(ver.get("errors") or ["Gemini field index verification failed."]),
+                            output=sel.model_dump(), next_stage=next_stage, duration_ms=int((time.monotonic() - t0) * 1000),
+                        )
+                    gem_tables = [
+                        str(s["table_name"]).upper()
+                        for s in (gem_sel.get("selected_tables") or [])
+                        if isinstance(s, dict) and s.get("table_name")
+                    ]
+                    if gem_tables:
+                        sel.selected_tables = gem_tables
+                        sel.rejected_tables = [t.table_name for t in tables if t.table_name.upper() not in set(gem_tables)]
+                        sel.analysis_engine = "GEMINI_VERIFIED"
                 session.context["table_selection"] = sel.model_dump()
                 if not sel.selected_tables:
                     return StageResult(
@@ -1106,6 +1140,45 @@ class WorkflowOrchestrator:
                     session.context["deployment_ready"] = True
 
                 session.context["arch_plan"] = arch_plan.model_dump()
+                try:
+                    from app.knowledge.unified_loader import UnifiedKnowledgeLoader
+
+                    uloader = UnifiedKnowledgeLoader()
+                    contracts_map = session.context.get("object_contracts", {})
+                    sel_by_obj: dict[str, Any] = {}
+                    for obj in arch_plan.objects:
+                        if obj.cds_layer == "DCL":
+                            continue
+                        oc = contracts_map.get(obj.object_name) or {}
+                        oc_fields = oc.get("fields") or []
+                        obj_has_curr = any(
+                            isinstance(f, dict) and (f.get("currency_reference") or f.get("abap_data_type") in ("CURR", "CUKY"))
+                            for f in oc_fields
+                        )
+                        obj_has_qty = any(
+                            isinstance(f, dict) and (f.get("quantity_reference") or f.get("abap_data_type") in ("QUAN", "UNIT"))
+                            for f in oc_fields
+                        )
+                        obj_has_text = bool(oc.get("text_associations"))
+                        obj_has_fk = bool(oc.get("foreign_key_associations") or oc.get("associations"))
+                        obj_has_formula = bool(oc.get("calculated_measures") or oc.get("formulas"))
+                        ann_ctx = uloader.select_annotations_for_context(
+                            release=session.sap_release,
+                            layer=obj.cds_layer,
+                            syntax_type="TRANSIENT_ANALYTICAL_QUERY" if obj.cds_layer == "CONSUMPTION" else "VIEW_ENTITY",
+                            has_currency=obj_has_curr and obj.cds_layer not in ("TEXT", "DIMENSION"),
+                            has_quantity=obj_has_qty and obj.cds_layer not in ("TEXT", "DIMENSION"),
+                            has_text_assoc=obj_has_text,
+                            has_fk_assoc=obj_has_fk,
+                            has_formula=obj_has_formula,
+                        )
+                        sel_by_obj[obj.object_name] = ann_ctx
+                        if obj.object_name in contracts_map:
+                            contracts_map[obj.object_name]["selected_annotations"] = ann_ctx
+                    session.context["selected_annotations_by_object"] = sel_by_obj
+                except Exception as ann_exc:
+                    logger.warning("TABLE_31_STAGE wf=%s annotation selection failed: %s", wf_id, ann_exc)
+                    session.context["annotation_selection_error"] = str(ann_exc)
                 if arch_plan.primary_cube_plan:
                     session.context["plan"] = arch_plan.primary_cube_plan.model_dump()
                 if arch_plan.blocking_reasons:

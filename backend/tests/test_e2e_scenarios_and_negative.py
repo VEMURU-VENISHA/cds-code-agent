@@ -107,7 +107,12 @@ def test_e2e_scenario_1_sales_performance_multi_table(tmp_path: Path) -> None:
 
     # Approve and verify full multi-layer generation + validation + SAC pending
     r2 = orch.approve_requirement_plan(s.workflow_id, approved_by="ARCHITECT")
-    assert r2.overall_status == WorkflowStageStatus.WAITING_FOR_DEPLOYMENT_APPROVAL
+    cur_stage_res = r2.stages.get(r2.current_stage)
+    assert r2.overall_status == WorkflowStageStatus.WAITING_FOR_DEPLOYMENT_APPROVAL, (
+        f"workflow_id={s.workflow_id}, stage={r2.current_stage}, "
+        f"blocking_errors={cur_stage_res.blocking_errors if cur_stage_res else []}, "
+        f"warnings={cur_stage_res.warnings if cur_stage_res else []}"
+    )
     arts = r2.context["generated_artifacts"]
     layers = {a["cds_layer"] for a in arts}
     assert {"BASIC", "COMPOSITE", "CUBE", "CONSUMPTION", "DCL"}.issubset(layers)

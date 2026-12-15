@@ -1,0 +1,132 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\venisha.vemuru\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\venisha.vemuru\Desktop\New folder\project\cds-agets-cube-code\backend
+configfile: pytest.ini
+plugins: anyio-4.14.2, langsmith-0.14.0
+collecting ... collected 184 items
+
+backend\tests\test_adt_connector_and_api.py::test_connector_defaults_to_smicm_verified_s3d_https_url PASSED [  0%]
+backend\tests\test_adt_connector_and_api.py::test_connector_blocks_writes_when_read_only_enabled PASSED [  1%]
+backend\tests\test_adt_connector_and_api.py::test_connector_rejects_html_login_page_despite_http_200 PASSED [  1%]
+backend\tests\test_adt_connector_and_api.py::test_connector_categorizes_ssl_auth_and_config_failures PASSED [  2%]
+backend\tests\test_adt_connector_and_api.py::test_fastapi_offline_cube_generation_workflow PASSED [  2%]
+backend\tests\test_adt_connector_and_api.py::test_live_s3d_read_only_connection SKIPPED [  3%]
+backend\tests\test_adt_connector_and_api.py::test_connector_get_ddic_table_or_structure_parses_xml PASSED [  3%]
+backend\tests\test_adt_connector_and_api.py::test_connector_get_ddic_table_parses_bluesource_and_abap_source PASSED [  4%]
+backend\tests\test_adt_connector_and_api.py::test_connector_expands_included_structures PASSED [  4%]
+backend\tests\test_adt_connector_and_api.py::test_connector_resolve_data_element_caches_requests PASSED [  5%]
+backend\tests\test_adt_connector_and_api.py::test_connector_resolve_data_element_parses_wbobj_dtel_xml PASSED [  5%]
+backend\tests\test_adt_connector_and_api.py::test_bounded_ddic_resolver_enriches_target_fields_via_data_elements PASSED [  6%]
+backend\tests\test_adt_discovery_and_security.py::test_discovery_uses_endpoint_accept_header_single_sap_client_and_merges_session_headers PASSED [  7%]
+backend\tests\test_adt_discovery_and_security.py::test_discovery_does_not_duplicate_sap_client_if_already_in_base_url PASSED [  7%]
+backend\tests\test_adt_discovery_and_security.py::test_http_400_extracts_sanitized_sap_xml_exception_without_leaking_secrets PASSED [  8%]
+backend\tests\test_adt_discovery_and_security.py::test_discovery_security_guards_missing_creds_ssl_redirect_html_and_readonly PASSED [  8%]
+backend\tests\test_adt_discovery_and_security.py::test_http_diagnostics_resilient_against_missing_malformed_and_non_string_metadata PASSED [  9%]
+backend\tests\test_adt_discovery_and_security.py::test_extract_accepted_types_from_406_handles_none_non_mapping_headers_and_non_string_body PASSED [  9%]
+backend\tests\test_adt_discovery_and_security.py::test_cli_check_summary_and_complete_json_report_export PASSED [ 10%]
+backend\tests\test_adt_discovery_and_security.py::test_e2e_basic_to_cube_workflow_produces_valid_ddl_and_report PASSED [ 10%]
+backend\tests\test_adt_discovery_and_security.py::test_e2e_runner_nonzero_exit_when_prevalidation_fails_and_passes_on_valid_report PASSED [ 11%]
+backend\tests\test_adt_http_and_metadata.py::test_endpoint_registry_covers_17_plus_operations_and_406_verified_media_type PASSED [ 11%]
+backend\tests\test_adt_http_and_metadata.py::test_ddls_metadata_sends_exact_accept_header_and_no_wildcard_global_accept PASSED [ 12%]
+backend\tests\test_adt_http_and_metadata.py::test_http_406_safe_get_negotiation_retries_once_and_write_never_retries PASSED [ 13%]
+backend\tests\test_adt_http_and_metadata.py::test_ddl_source_retrieval_uses_text_plain_and_source_uri PASSED [ 13%]
+backend\tests\test_adt_http_and_metadata.py::test_exact_cds_selection_distinguishes_ddls_name_from_entity_name_and_tracks_type_verification PASSED [ 14%]
+backend\tests\test_adt_http_and_metadata.py::test_ddic_merge_precedence_case_insensitive_renamed_and_conflicts PASSED [ 14%]
+backend\tests\test_adt_http_and_metadata.py::test_sap_release_detection_from_components_and_unknown_fallback PASSED [ 15%]
+backend\tests\test_adt_http_and_metadata.py::test_cli_smoke_test_fails_when_ddls_metadata_fails PASSED [ 15%]
+backend\tests\test_adt_http_and_metadata.py::test_read_only_enforcement_blocks_write_operations PASSED [ 16%]
+backend\tests\test_annotation_selection.py::test_select_annotations_for_cube_vs_consumption_and_syntax_separation PASSED [ 16%]
+backend\tests\test_annotation_selection.py::test_annotation_selection_integrates_with_object_contracts_and_prompt PASSED [ 17%]
+backend\tests\test_annotation_selection.py::test_selected_annotations_reach_gemini_prompt_builder PASSED [ 17%]
+backend\tests\test_annotation_selection.py::test_generate_all_captures_initial_and_correction_gemini_requests PASSED [ 18%]
+backend\tests\test_annotation_selection.py::test_annotation_records_have_non_null_syntax_and_release PASSED [ 19%]
+backend\tests\test_annotation_selection.py::test_cube_annotation_syntax_does_not_emit_vdm_basic PASSED [ 19%]
+backend\tests\test_annotation_selection.py::test_final_serialized_cube_prompt_sections_are_valid_json PASSED [ 20%]
+backend\tests\test_annotation_selection.py::test_template_spec_inputs_and_exception_aggregation_selection PASSED [ 20%]
+backend\tests\test_annotation_selection.py::test_context_builder_raises_when_template_missing PASSED [ 21%]
+backend\tests\test_audit_fixes.py::test_adt_session_blocks_external_host_and_redirects PASSED [ 21%]
+backend\tests\test_audit_fixes.py::test_xml_parser_rejects_dtd_and_entity_declarations PASSED [ 22%]
+backend\tests\test_audit_fixes.py::test_ddic_resolver_chains_data_element_to_domain_and_respects_request_limit PASSED [ 22%]
+backend\tests\test_audit_fixes.py::test_sqlite_cache_ttl_invalidation PASSED [ 23%]
+backend\tests\test_audit_fixes.py::test_requirement_analyzer_policy_gate_and_fallback_transparency PASSED [ 23%]
+backend\tests\test_audit_fixes.py::test_template_renderer_preserves_association_path_dimensions PASSED [ 24%]
+backend\tests\test_ddic_and_suitability.py::test_software_components_atom_feed_accept_header_and_parsing PASSED [ 25%]
+backend\tests\test_ddic_and_suitability.py::test_software_components_duplicate_conflict_empty_and_malformed PASSED [ 25%]
+backend\tests\test_ddic_and_suitability.py::test_ddic_elementinfo_parsing_and_field_level_provenance PASSED [ 26%]
+backend\tests\test_ddic_and_suitability.py::test_recursive_ddic_resolution_and_cycle_detection PASSED [ 26%]
+backend\tests\test_ddic_and_suitability.py::test_dependency_graph_self_three_node_diamond_case_limits_and_failures PASSED [ 27%]
+backend\tests\test_ddic_and_suitability.py::test_source_suitability_rejects_dimension_and_parses_grouped_vdm_annotations PASSED [ 27%]
+backend\tests\test_ddic_and_suitability.py::test_s3d_semicolon_software_components_and_release_detection PASSED [ 28%]
+backend\tests\test_ddic_and_suitability.py::test_detect_sap_release_remains_unknown_without_basis_or_s4core PASSED [ 28%]
+backend\tests\test_ddic_and_suitability.py::test_ddic_stob_dof_existence_vs_verified_type_provenance PASSED [ 29%]
+backend\tests\test_ddic_and_suitability.py::test_domain_aware_and_dependency_aware_candidate_discovery_for_sales_vs_procurement PASSED [ 29%]
+backend\tests\test_ddic_and_suitability.py::test_repository_object_type_routing_table_source_and_reconciled_counters PASSED [ 30%]
+backend\tests\test_ddic_and_suitability.py::test_private_p_prefix_cds_flagged_as_private_internal_review_not_clean_pass PASSED [ 30%]
+backend\tests\test_ddl_parser.py::test_parse_basic_view_entity_metadata PASSED [ 31%]
+backend\tests\test_ddl_parser.py::test_parse_parameterized_view_and_multiline_comments PASSED [ 32%]
+backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_1_sales_performance_multi_table FAILED [ 32%]
+backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_2_collections_aging_and_snapshot PASSED [ 33%]
+backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_3_procurement PASSED [ 33%]
+backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_4_inventory PASSED [ 34%]
+backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_5_negative_cases PASSED [ 34%]
+backend\tests\test_field_classifier.py::test_numeric_ids_and_years_not_classified_as_additive_measures PASSED [ 35%]
+backend\tests\test_gemini_response_parsing.py::test_call_gemini_handles_literal_newlines_and_tabs_in_json PASSED [ 35%]
+backend\tests\test_gemini_response_parsing.py::test_call_gemini_handles_markdown_fences_and_quotes PASSED [ 36%]
+backend\tests\test_gemini_response_parsing.py::test_call_gemini_classifies_truncated_empty_and_mismatch PASSED [ 36%]
+backend\tests\test_gemini_sdk_and_quota.py::test_missing_gemini_sdk_gives_explicit_diagnostic PASSED [ 37%]
+backend\tests\test_gemini_sdk_and_quota.py::test_usage_metadata_extraction_and_secret_sanitization PASSED [ 38%]
+backend\tests\test_gemini_sdk_and_quota.py::test_quota_budget_and_bounded_429_retry PASSED [ 38%]
+backend\tests\test_knowledge_driven_generation.py::test_knowledge_decisions_drive_planner_and_renderer PASSED [ 39%]
+backend\tests\test_knowledge_driven_generation.py::test_blocked_semantic_decision_populates_blocking_reasons PASSED [ 39%]
+backend\tests\test_knowledge_driven_generation.py::test_multi_scenario_offline_cube_generation[SALES-I_SalesDocItem-SalesDocument-Customer-NetAmount-TransactionCurrency] PASSED [ 40%]
+backend\tests\test_knowledge_driven_generation.py::test_multi_scenario_offline_cube_generation[PROCUREMENT-I_PurchaseOrderItem-PurchaseOrder-Supplier-NetAmount-DocumentCurrency] PASSED [ 40%]
+backend\tests\test_knowledge_driven_generation.py::test_multi_scenario_offline_cube_generation[INVENTORY-I_MaterialStock-Material-Plant-StockValue-CompanyCodeCurrency] PASSED [ 41%]
+backend\tests\test_knowledge_driven_generation.py::test_multi_scenario_offline_cube_generation[FINANCE-I_JournalEntryItem-AccountingDocument-CompanyCode-AmountInCompanyCodeCurrency-CompanyCodeCurrency] PASSED [ 41%]
+backend\tests\test_knowledge_driven_generation.py::test_multi_scenario_offline_cube_generation[MANUFACTURING-I_ProductionOrder-ManufacturingOrder-Plant-ActualCost-CompanyCodeCurrency] PASSED [ 42%]
+backend\tests\test_knowledge_driven_generation.py::test_gap_analyzer_strips_aggregation_prefixes_and_resolves_concepts PASSED [ 42%]
+backend\tests\test_knowledge_driven_generation.py::test_gap_analyzer_analyze_resolves_sales_and_billing_concepts PASSED [ 43%]
+backend\tests\test_knowledge_driven_generation.py::test_gap_analyzer_analyze_resolves_procurement_concepts PASSED [ 44%]
+backend\tests\test_knowledge_driven_generation.py::test_currency_named_monetary_amounts_pass_aggregation_validation[AmountInCompanyCodeCurrency-CompanyCodeCurrency] PASSED [ 44%]
+backend\tests\test_knowledge_driven_generation.py::test_currency_named_monetary_amounts_pass_aggregation_validation[AmountInTransactionCurrency-TransactionCurrency] PASSED [ 45%]
+backend\tests\test_knowledge_driven_generation.py::test_currency_named_monetary_amounts_pass_aggregation_validation[AmountInGlobalCurrency-GlobalCurrency] PASSED [ 45%]
+backend\tests\test_knowledge_driven_generation.py::test_currency_named_monetary_amounts_pass_aggregation_validation[NetAmountInDisplayCurrency-DisplayCurrency] PASSED [ 46%]
+backend\tests\test_multi_layer_generation.py::test_multi_layer_basic_cube_consumption_generation[SALES-I_SalesDocItem-SalesDocument-Customer-NetAmount-TransactionCurrency] PASSED [ 46%]
+backend\tests\test_multi_layer_generation.py::test_multi_layer_basic_cube_consumption_generation[PROCUREMENT-I_PurchaseOrderItem-PurchaseOrder-Supplier-NetAmount-DocumentCurrency] PASSED [ 47%]
+backend\tests\test_multi_layer_generation.py::test_multi_layer_basic_cube_consumption_generation[INVENTORY-I_MaterialStock-Material-Plant-StockValue-CompanyCodeCurrency] PASSED [ 47%]
+backend\tests\test_multi_layer_generation.py::test_multi_layer_basic_cube_consumption_generation[FINANCE-I_JournalEntryItem-AccountingDocument-CompanyCode-AmountInCompanyCodeCurrency-CompanyCodeCurrency] PASSED [ 48%]
+backend\tests\test_multi_layer_generation.py::test_multi_layer_basic_cube_consumption_generation[MANUFACTURING-I_ProductionOrder-ManufacturingOrder-Plant-ActualCost-CompanyCodeCurrency] PASSED [ 48%]
+backend\tests\test_multi_layer_generation.py::test_cross_layer_rejects_cube_referencing_original_source PASSED [ 49%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_unified_loader_loads_all_27_categories_and_conflicts_resolved PASSED [ 50%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_12_object_types_and_release_2023_vs_2025_compatibility PASSED [ 50%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_all_47_templates_generation_ready_and_honest_provenance PASSED [ 51%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_formula_compiler_and_parameter_dependency_graph PASSED [ 51%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_16_layer_prompts_and_context_builder_retains_mandatory_rules PASSED [ 52%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_ddl_parser_transient_query_union_dcl_and_location PASSED [ 52%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_offline_lab_all_10_fixtures_2023_and_2025_mutations_and_math PASSED [ 53%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_cross_layer_lineage_and_error_correction_invariant_guard PASSED [ 53%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_knowledge_coverage_and_phase2_fastapi_endpoints PASSED [ 54%]
+backend\tests\test_phase2_knowledge_validators_lab.py::test_all_layer_renderers_context_inspector_and_regression_errors 
+
+================================== FAILURES ===================================
+______________ test_e2e_scenario_1_sales_performance_multi_table ______________
+backend\tests\test_e2e_scenarios_and_negative.py:111: in test_e2e_scenario_1_sales_performance_multi_table
+    assert r2.overall_status == WorkflowStageStatus.WAITING_FOR_DEPLOYMENT_APPROVAL, (
+E   AssertionError: workflow_id=wf-5e0b52efde, stage=llm_generation, blocking_errors=['PromptBudgetExceededError: PROMPT_BUDGET_EXCEEDED: Essential contract/knowledge prompt for ZI_SALES_PERFORMANCE_CUBE requires 67704 chars > hard limit 56000.'], warnings=[]
+E   assert <WorkflowStag...LED: 'FAILED'> == <WorkflowStag...ENT_APPROVAL'>
+E     
+E     - WAITING_FOR_DEPLOYMENT_APPROVAL
+E     + FAILED
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\_pytest\config\__init__.py:1464
+  C:\Users\venisha.vemuru\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\_pytest\config\__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend\tests\test_e2e_scenarios_and_negative.py::test_e2e_scenario_1_sales_performance_multi_table
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py:355: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+============= 1 failed, 98 passed, 1 skipped, 1 warning in 37.83s =============

@@ -2,6 +2,7 @@
 
 import re
 import uuid
+from typing import Any
 
 from app.knowledge.annotations_registry import resolve_aggregation_annotation_name
 from app.knowledge.registry_service import KnowledgeBaseService
@@ -17,9 +18,11 @@ from app.models.common import (
 )
 from app.models.planning import (
     CubeGenerationPlan,
+    MultiLayerArchitecturePlan,
     PlannedAnnotation,
     PlannedAssociation,
     PlannedDimension,
+    PlannedJoin,
     PlannedMeasure,
     PlannedParameter,
 )
@@ -769,4 +772,98 @@ class ArchitecturePlanner:
         plan.canonical_knowledge_ids = canon_ids
         plan.blocking_reasons = blockers
         plan.deferred_kpi_specs = deferred_specs
+        return plan
+
+    @staticmethod
+    def resolve_cross_table_semantic_dependencies(
+        plan: MultiLayerArchitecturePlan,
+        tables: list[dict[str, Any]],
+        relationships: list[dict[str, Any]],
+    ) -> MultiLayerArchitecturePlan:
+        """Resolve cross-table currency/quantity references before plan approval."""
+        table_cols: dict[str, set[str]] = {}
+        for t in tables:
+            tname = str(t.get("table_name") or "").upper()
+            if not tname:
+                continue
+            table_cols[tname] = {
+                str(f.get("field_name") or "").upper()
+                for f in (t.get("fields") or [])
+                if isinstance(f, dict) and f.get("field_name")
+            }
+
+        rel_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+        for r in relationships:
+            if not isinstance(r, dict):
+                continue
+            src = str(r.get("source_table") or "").upper()
+            tgt = str(r.get("target_table") or "").upper()
+            if src and tgt:
+                rel_by_pair[(src, tgt)] = r
+                rel_by_pair[(tgt, src)] = {
+                    **r,
+                    "source_table": tgt,
+                    "target_table": src,
+                    "source_fields": r.get("target_fields"),
+                    "target_fields": r.get("source_fields"),
+                }
+
+        for obj in plan.objects:
+            if obj.cds_layer.upper() != "BASIC" or not obj.source_objects:
+                continue
+            primary_src = str(obj.source_objects[0]).upper()
+            local_cols: set[str] = set()
+            for s in obj.source_objects:
+                local_cols |= table_cols.get(str(s).upper(), set())
+
+            for m in obj.measures + obj.calculations:
+                ref = (m.currency_reference or m.quantity_reference or "").strip().upper()
+                if not ref or ref in local_cols:
+                    continue
+                is_curr = bool(m.currency_reference)
+                # Find a related table that owns the reference field
+                resolved_tbl = None
+                resolved_rel = None
+                for cand_tbl, cols in table_cols.items():
+                    if ref in cols and (primary_src, cand_tbl) in rel_by_pair:
+                        resolved_tbl = cand_tbl
+                        resolved_rel = rel_by_pair[(primary_src, cand_tbl)]
+                        break
+                if resolved_tbl and resolved_rel:
+                    if resolved_tbl not in [s.upper() for s in obj.source_objects]:
+                        obj.source_objects.append(resolved_tbl)
+                        local_cols |= table_cols.get(resolved_tbl, set())
+                    src_flds = resolved_rel.get("source_fields") or []
+                    tgt_flds = resolved_rel.get("target_fields") or []
+                    on_cond = " and ".join(
+                        f"{primary_src}.{sf} = {resolved_tbl}.{tf}"
+                        for sf, tf in zip(src_flds, tgt_flds)
+                    ) or f"{primary_src}.EBELN = {resolved_tbl}.EBELN"
+                    if not any(j.target_entity.upper() == resolved_tbl for j in obj.joins):
+                        obj.joins.append(
+                            PlannedJoin(
+                                join_type="INNER",
+                                target_entity=resolved_tbl,
+                                alias=resolved_tbl,
+                                on_condition=on_cond,
+                                verified=True,
+                            )
+                        )
+                    ref_dim = PlannedDimension(
+                        source_alias=resolved_tbl,
+                        source_field=ref,
+                        target_alias=ref,
+                        data_type="CUKY" if is_curr else "UNIT",
+                    )
+                    if is_curr and not any(d.target_alias.upper() == ref for d in obj.currency_references):
+                        obj.currency_references.append(ref_dim)
+                    elif not is_curr and not any(d.target_alias.upper() == ref for d in obj.quantity_references):
+                        obj.quantity_references.append(ref_dim)
+                else:
+                    msg = (
+                        f"UNRESOLVED_SEMANTIC_REFERENCE: {obj.object_name}.{m.source_field} "
+                        f"requires {ref} which is absent from {obj.source_objects} and has no verified relationship."
+                    )
+                    if msg not in plan.blocking_reasons:
+                        plan.blocking_reasons.append(msg)
         return plan
