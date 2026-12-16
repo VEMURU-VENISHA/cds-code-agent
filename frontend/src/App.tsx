@@ -6,6 +6,7 @@ import { KnowledgeExplorer } from "./components/KnowledgeExplorer";
 import { OfflineTestLab } from "./components/OfflineTestLab";
 import { PlanReviewScreen } from "./components/PlanReviewScreen";
 import { StatusBadge } from "./components/StatusBadge";
+import { StudioShell } from "./components/StudioShell";
 import { TableListInput } from "./components/TableListInput";
 import type {
   BatchTableExtractionResult,
@@ -44,7 +45,7 @@ const SCREENS = [
 ];
 
 export default function App() {
-  const [mainView, setMainView] = useState<"workflow" | "explorer" | "inspector" | "lab">("workflow");
+  const [mainView, setMainView] = useState<"workflow" | "explorer" | "inspector" | "lab" | "connection">("workflow");
   const [sapStatus, setSapStatus] = useState<SAPStatusSummary | null>(null);
   const [sapConnTest, setSapConnTest] = useState<SAPConnectionResult | null>(null);
   const [geminiConnTest, setGeminiConnTest] = useState<GeminiConnectionResult | null>(null);
@@ -304,167 +305,61 @@ export default function App() {
   );
 
   return (
-    <div className="app-shell">
-      <div className="topbar">
-        <div>
-          <h1 style={{ margin: 0, fontSize: 20 }}>
-            SAP S/4HANA Intelligent Analytical CDS Generation Agent
-          </h1>
-          <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 4 }}>
-            Target: <strong>{sapStatus?.sap_system_id || "S3D"}</strong> | Client{" "}
-            <strong>{sapStatus?.sap_client || "UNSET"}</strong> | Release Target{" "}
-            <strong>S/4HANA {workflow?.sap_release || sapRelease}</strong> | Mode:{" "}
-            <strong>{sapStatus?.sap_live_read_only === false ? "WRITE ENABLED" : "READ-ONLY SAFE"}</strong>
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          {workflow && <StatusBadge status={workflow.overall_status} />}
-          {workflow && (
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => {
-                localStorage.removeItem(WORKFLOW_STORAGE_KEY);
-                setWorkflow(null);
-                setActiveScreen(1);
-              }}
-            >
-              New Workflow
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Primary Workspace Switcher */}
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "12px 0" }}>
-        {[
-          { id: "workflow" as const, label: "Workflow Agent" },
-          { id: "explorer" as const, label: "Knowledge & Template Explorer" },
-          { id: "inspector" as const, label: "Generation Context Inspector" },
-          { id: "lab" as const, label: "Offline Test Lab" },
-        ].map((nav) => (
-          <button
-            key={nav.id}
-            type="button"
-            className={mainView === nav.id ? "btn-primary" : "btn-secondary"}
-            onClick={() => setMainView(nav.id)}
-          >
-            {nav.label}
-          </button>
-        ))}
-      </div>
-
+    <StudioShell
+      activeView={mainView}
+      onSelectView={setMainView}
+      sapStatus={sapStatus}
+      sapConnTest={sapConnTest}
+      geminiConnTest={geminiConnTest}
+      sapRelease={sapRelease}
+      workflowName={workflow?.workflow_id}
+      screens={SCREENS}
+      workflow={workflow}
+      activeScreen={activeScreen}
+      onSelectScreen={(id) => {
+        setMainView("workflow");
+        setActiveScreen(id);
+      }}
+      onNewWorkflow={() => {
+        localStorage.removeItem(WORKFLOW_STORAGE_KEY);
+        setWorkflow(null);
+        setActiveScreen(1);
+        setMainView("workflow");
+      }}
+    >
       {mainView === "explorer" && <KnowledgeExplorer />}
       {mainView === "inspector" && <GenerationContextInspector activeWorkflowId={workflow?.workflow_id} />}
       {mainView === "lab" && <OfflineTestLab />}
+      {mainView === "connection" && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>Connection Details</h2>
+          <div className="grid-2">
+            <div>
+              <strong>SAP System:</strong> {sapStatus?.sap_system_id || "S3D"} (Client {sapStatus?.sap_client || "100"})<br />
+              <strong>Selected Release:</strong> S/4HANA {sapRelease}<br />
+              <strong>Detected Release:</strong> {sapConnTest?.sap_release || "Unknown"}<br />
+              <strong>SAP Status:</strong> {sapConnTest?.connected ? "Connected" : "Disconnected"}
+            </div>
+            <div>
+              <strong>Gemini Model:</strong> {sapStatus?.gemini_model || "N/A"}<br />
+              <strong>Gemini Status:</strong> {geminiConnTest ? (geminiConnTest.connected ? "Ready" : "Unavailable") : (sapStatus?.gemini_status || "Unknown")}<br />
+              <strong>Safety Mode:</strong> {sapStatus?.sap_live_read_only === false ? "WRITE ENABLED" : "READ-ONLY SAFE"}
+            </div>
+          </div>
+          <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
+            <button type="button" className="btn-primary" disabled={testingConn} onClick={() => void refreshPreflight()}>
+              {testingConn ? "Testing..." : "Test Connection"}
+            </button>
+          </div>
+        </div>
+      )}
 
       {mainView === "workflow" && (
         <>
-      {/* 19-Screen Workflow Stepper */}
-      <div className="stepper">
-        {SCREENS.map((scr) => {
-          const st = workflow?.stages?.[scr.stage];
-          const isCurrent = workflow?.current_stage === scr.stage;
-          return (
-            <button
-              key={scr.id}
-              type="button"
-              className={`step-pill ${activeScreen === scr.id ? "active" : ""}`}
-              onClick={() => setActiveScreen(scr.id)}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4 }}>
-                <span>{scr.label}</span>
-                {isCurrent && <span style={{ fontSize: 10, color: "#1d4ed8" }}>●</span>}
-              </div>
-              {st && (
-                <div style={{ marginTop: 4 }}>
-                  <StatusBadge status={st.status} />
-                </div>
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Connection & Preflight Status Card */}
-      <div className="card" style={{ marginBottom: 14, padding: "12px 16px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", fontSize: 13 }}>
-            <span><strong>SAP System:</strong> {sapStatus?.sap_system_id || "S3D"}</span>
-            <span><strong>Client:</strong> {sapStatus?.sap_client || "UNSET"}</span>
-            <span><strong>Selected Release:</strong> S/4HANA {sapRelease}</span>
-            <span>
-              <strong>Detected Release:</strong>{" "}
-              {preflight?.release_context?.detected_release || sapConnTest?.sap_release || releaseCtx?.detected_release || "NOT_DETECTED"}
-            </span>
-            <span>
-              <strong>SAP Status:</strong>{" "}
-              <StatusBadge status={sapConnTest?.connected ? "PASS" : (sapConnTest?.status || (sapStatus?.missing_connection_fields?.length ? "BLOCKED" : "NOT_RUN"))} />
-            </span>
-            <span>
-              <strong>Gemini Status:</strong>{" "}
-              <StatusBadge status={geminiConnTest?.connected ? "PASS" : (sapStatus?.gemini_status === "READY" ? "READY" : (sapStatus?.gemini_status || "NOT_RUN"))} />{" "}
-              ({sapStatus?.gemini_model || "gemini-2.5-flash"})
-            </span>
-            <span>
-              <strong>LLM Mode:</strong>{" "}
-              {requireLlm ? "LIVE GEMINI REQUIRED" : "DETERMINISTIC FALLBACK ALLOWED"}
-            </span>
-            <span>
-              <strong>Safety:</strong> {sapStatus?.sap_live_read_only === false ? "WRITE ENABLED" : "READ-ONLY SAFE"}
-            </span>
-          </div>
-          <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" className="btn-secondary" disabled={testingConn || busy} onClick={handleTestConnections}>
-              {testingConn ? "Testing SAP & Gemini..." : "Test Connection"}
-            </button>
-            {workflow && (workflow.overall_status === "BLOCKED" || failedStages.length > 0) && (
-              <button type="button" className="btn-primary" disabled={busy || testingConn} onClick={handleResumeBlocked}>
-                Reload .env &amp; Resume Workflow
-              </button>
-            )}
-          </div>
-        </div>
-
-        {((sapStatus?.missing_sap_fields && sapStatus.missing_sap_fields.length > 0) ||
-          (sapStatus?.missing_gemini_fields && sapStatus.missing_gemini_fields.length > 0) ||
-          (sapConnTest && !sapConnTest.connected) ||
-          (geminiConnTest && !geminiConnTest.connected)) && (
-          <div style={{ marginTop: 10, padding: "8px 10px", background: "#fffbeb", border: "1px solid #f59e0b", borderRadius: 6, fontSize: 12 }}>
-            {sapStatus?.missing_sap_fields && sapStatus.missing_sap_fields.length > 0 && (
-              <div><strong>Missing SAP Config:</strong> {sapStatus.missing_sap_fields.join(", ")}</div>
-            )}
-            {sapStatus?.missing_gemini_fields && sapStatus.missing_gemini_fields.length > 0 && (
-              <div><strong>Missing Gemini Config:</strong> {sapStatus.missing_gemini_fields.join(", ")}</div>
-            )}
-            {sapConnTest && !sapConnTest.connected && (
-              <div><strong>SAP S3D:</strong> {sapConnTest.message}</div>
-            )}
-            {geminiConnTest && !geminiConnTest.connected && (
-              <div><strong>Gemini:</strong> {geminiConnTest.message}</div>
-            )}
-            {sapStatus?.env_file_status && (
-              <div>
-                <strong>.env File:</strong>{" "}
-                {sapStatus.env_file_status.env_file_exists
-                  ? `Loaded from ${sapStatus.env_file_status.active_env_path || sapStatus.env_file_status.project_env_path}`
-                  : `NOT FOUND (expected at ${sapStatus.env_file_status.project_env_path})`}
-              </div>
-            )}
-            {sapStatus?.configuration_instructions && sapStatus.configuration_instructions.length > 0 && (
-              <ul style={{ margin: "6px 0 0 18px", padding: 0 }}>
-                {sapStatus.configuration_instructions.map((ins, i) => (
-                  <li key={i}>{ins}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </div>
 
       {error && <div className="alert-error" style={{ marginBottom: 14 }}>{error}</div>}
 
-      {failedStages.map((fs) => (
+      {activeScreen !== 1 && failedStages.map((fs) => (
         <div key={fs.stage_id} className="alert-error" style={{ marginBottom: 12 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
             <strong>{fs.stage_label} ({fs.status})</strong>
@@ -481,49 +376,36 @@ export default function App() {
         </div>
       ))}
 
-      {/* SCREEN 1: SAP Version, Business Requirement & Available SAP Tables */}
+      {/* SCREEN 1: Business Requirement */}
       {activeScreen === 1 && (
-        <div className="card">
-          <h2 style={{ marginTop: 0 }}>1. SAP Release, Business Requirement &amp; Available SAP Tables</h2>
-          <div className="grid-2">
-            <div>
-              <label>SAP S/4HANA Version</label>
-              <select
-                value={sapRelease}
-                onChange={(e) => setSapRelease(e.target.value as "2023" | "2025")}
-              >
-                <option value="2023">SAP S/4HANA 2023 (SAP_BASIS 758)</option>
-                <option value="2025">SAP S/4HANA 2025 (SAP_BASIS 816)</option>
-              </select>
-            </div>
-            <div>
-              <label>Optional Existing Basic CDS View (Advanced / Backward Compatibility)</label>
-              <input
-                value={optionalBasicView}
-                onChange={(e) => setOptionalBasicView(e.target.value.toUpperCase())}
-                placeholder="Leave blank to generate from SAP tables"
-              />
-            </div>
+        <div
+          className="card"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+            padding: "16px 20px",
+          }}
+        >
+
+          <div style={{ maxWidth: 300 }}>
+            <label style={{ fontSize: 14, fontWeight: 500 }}>SAP S/4HANA Version</label>
+            <select
+              value={sapRelease}
+              onChange={(e) => setSapRelease(e.target.value as "2023" | "2025")}
+              style={{ fontSize: 14, height: 36 }}
+            >
+              <option value="2023">SAP S/4HANA 2023 (SAP_BASIS 758)</option>
+              <option value="2025">SAP S/4HANA 2025 (SAP_BASIS 816)</option>
+            </select>
           </div>
 
-          <div style={{ marginTop: 12 }}>
-            <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={requireLlm}
-                onChange={(e) => setRequireLlm(e.target.checked)}
-                style={{ width: "auto" }}
-              />
-              <span>Require Live Gemini LLM for requirement analysis &amp; CDS code generation (block silent deterministic fallback)</span>
-            </label>
-          </div>
-
-          <div style={{ marginTop: 14 }}>
-            <label>Natural-Language Business Requirement</label>
+          <div style={{ display: "flex", flexDirection: "column", flexShrink: 0 }}>
+            <label style={{ fontSize: 14, fontWeight: 500 }}>Natural-Language Business Requirement</label>
             <textarea
               value={businessRequirement}
               onChange={(e) => setBusinessRequirement(e.target.value)}
-              style={{ minHeight: 130 }}
+              style={{ height: 150, minHeight: 120, fontSize: 14, overflowY: "auto", resize: "vertical" }}
               placeholder="Describe business objectives, KPIs, calculations (YoY, margins, aging, distinct counts), dimensions, currency conversion, filters, parameters, and authorization needs..."
             />
           </div>
@@ -586,7 +468,6 @@ export default function App() {
       {/* SCREEN 3: LLM Business Requirement Analysis */}
       {activeScreen === 3 && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>3. LLM Business Requirement Analysis</h2>
           <div style={{ marginBottom: 12, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <StatusBadge status={String(reqData.analysis_engine || "").startsWith("GEMINI:") ? "PASS" : "WARNING"} />
             <strong>Engine:</strong> <span>{String(reqData.analysis_engine || "—")}</span>
@@ -760,7 +641,6 @@ export default function App() {
       {/* SCREEN 9: CDS Architecture */}
       {activeScreen === 9 && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>9. Multi-Layer CDS Architecture & Topological Order</h2>
           {archPlan ? (
             <>
               <div style={{ marginBottom: 10 }}><strong>Topological Build Order:</strong> {archPlan.topological_order.join(" → ")}</div>
@@ -835,7 +715,6 @@ export default function App() {
       {/* SCREEN 14: Validation Results */}
       {activeScreen === 14 && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>14. Static & Cross-Layer Validation Results</h2>
           <div style={{ display: "flex", gap: 14, marginBottom: 12 }}>
             <span><strong>Static Validation:</strong> <StatusBadge status={ctx.static_validation?.passed ? "PASS" : "FAIL"} /></span>
             <span><strong>Cross-Layer Validation:</strong> <StatusBadge status={ctx.cross_layer_validation?.passed ? "PASS" : "FAIL"} /></span>
@@ -849,7 +728,6 @@ export default function App() {
       {/* SCREEN 15: Mandatory Deployment Approval */}
       {activeScreen === 15 && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>15. SAP Deployment Approval (S3D)</h2>
           <p style={{ color: "#475467", fontSize: 13 }}>
             Target: <strong>{sapStatus?.sap_system_id || "S3D"}</strong> | Read-Only: <strong>{String(sapStatus?.sap_live_read_only ?? true)}</strong> | Release Compatible: <strong>{String(releaseCtx?.live_deployment_allowed ?? false)}</strong>
           </p>
@@ -912,7 +790,6 @@ export default function App() {
       {/* SCREEN 18: Final Summary & Activated CDS Output */}
       {activeScreen === 18 && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>18. Final Activated CDS Output & Summary</h2>
           {workflow ? (
             <div>
               <p><strong>Workflow ID:</strong> <code>{workflow.workflow_id}</code> | <strong>Release:</strong> S/4HANA {workflow.sap_release}</p>
@@ -992,6 +869,6 @@ export default function App() {
           </button>
         </div>
       )}
-    </div>
+    </StudioShell>
   );
 }
