@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0.0",
+  "status": "PROPOSED",
+  "description": "Input contract from CDS Search Agent to CDS Generation Agent",
+  "fields": {
+    "business_requirement": "string",
+    "target_sap_system": "S3D",
+    "sap_release": "2023 | 2025",
+    "required_cds_layers": ["BASIC", "TEXT", "DIMENSION", "COMPOSITE", "HELPER", "CUBE", "CONSUMPTION", "DCL"],
+    "verified_standard_cds_objects": ["object"],
+    "verified_source_metadata": ["TableMetadataRecord"],
+    "field_mappings": ["FieldMappingItem"],
+    "field_lineage": ["object"],
+    "required_granularity": "string",
+    "kpi_definitions": ["object"],
+    "currency_and_quantity_semantics": ["object"],
+    "parameters": ["PlannedParameter"],
+    "filters": ["string"],
+    "join_conditions": ["PlannedJoin"],
+    "associations": ["PlannedAssociation"],
+    "reuse_decisions": ["object"],
+    "extension_decisions": ["object"],
+    "missing_layers": ["string"],
+    "missing_fields": ["string"],
+    "dependency_graph": "object",
+    "authorization_requirements": "object",
+    "unresolved_issues": ["string"],
+    "evidence": ["string"]
+  }
+}

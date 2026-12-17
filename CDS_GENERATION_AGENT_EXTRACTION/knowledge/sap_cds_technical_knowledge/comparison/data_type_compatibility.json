@@ -1,0 +1,10 @@
+{
+  "2023_count": 19,
+  "2025_count": 19,
+  "common_confirmed": [
+    "abap.cuky", "abap.curr", "abap.quan", "abap.unit", "abap.dec",
+    "abap.decfloat16", "abap.decfloat34", "abap.int1", "abap.int2",
+    "abap.int4", "abap.int8", "abap.fltp", "abap.dats", "abap.datn",
+    "abap.tims", "abap.char", "abap.numc", "abap.clnt", "abap.lang"
+  ]
+}

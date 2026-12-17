@@ -1,0 +1,5 @@
+[
+  {"pattern_id": "PARAM_WITH_PARAMETERS", "syntax": "with parameters P_Name : DataType", "reference": "$parameters.P_Name", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"pattern_id": "PARAM_DISPLAY_CURRENCY", "syntax": "@Consumption.defaultValue: 'EUR' P_DisplayCurrency : vdm_v_display_currency", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"pattern_id": "PARAM_SYSTEM_CLIENT", "syntax": "@Environment.systemField: #CLIENT clnt : abap.clnt", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

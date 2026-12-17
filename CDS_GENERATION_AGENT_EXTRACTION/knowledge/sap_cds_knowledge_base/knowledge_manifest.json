@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "source_libraries": [
+    "sap_cds_annotation_knowledge",
+    "sap_cds_technical_knowledge",
+    "sap_cds_graph_knowledge"
+  ],
+  "canonical_record_count": 390,
+  "duplicates_removed": 0,
+  "graph_node_count": 25,
+  "graph_edge_count": 10,
+  "conflict_count": 1
+}

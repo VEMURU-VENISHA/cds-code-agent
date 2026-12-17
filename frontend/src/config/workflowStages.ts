@@ -89,6 +89,14 @@ export function deriveVisibleStageStatus(
   if (statuses.some((s) => s === "WAITING_FOR_DEPLOYMENT_APPROVAL")) {
     return "WAITING_FOR_DEPLOYMENT_APPROVAL";
   }
+  if (stageDef.id === 7) {
+    const actStatus = String(
+      (workflow.context?.final_output_summary as Record<string, unknown> | undefined)?.sap_activation_status || ""
+    ).toUpperCase();
+    if (actStatus === "SAP_ACTIVATION_PENDING") {
+      return "WAITING_FOR_DEPLOYMENT_APPROVAL";
+    }
+  }
   if (statuses.every((s) => s === "SUCCESS" || s === "SUCCESS_WITH_WARNINGS" || s === "SKIPPED")) {
     if (statuses.some((s) => s === "SUCCESS_WITH_WARNINGS")) return "SUCCESS_WITH_WARNINGS";
     if (statuses.some((s) => s === "SUCCESS")) return "SUCCESS";

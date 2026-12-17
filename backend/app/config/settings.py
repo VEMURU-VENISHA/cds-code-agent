@@ -43,6 +43,18 @@ class Settings(BaseSettings):
     sap_https_port: int = Field(default=44301)
 
     sap_base_url: str = Field(default="https://YAWSS4HDEV.sapyash.com:44301")
+    gemini_fallback_models: str = Field(default="gemini-3.6-flash,gemini-3.8-flash")
+
+    def gemini_model_candidates(self) -> list[str]:
+        """Return deduplicated ordered Gemini model priority list."""
+        primary = (getattr(self, "gemini_model", "") or "").strip() or "gemini-3.5-flash"
+        raw_fb = (self.gemini_fallback_models or "").split(",")
+        out = [primary]
+        for m in raw_fb:
+            ms = m.strip()
+            if ms and ms not in out:
+                out.append(ms)
+        return out
     sap_client: str = Field(default="")
     sap_username: str = Field(default="")
     sap_password: str = Field(default="")

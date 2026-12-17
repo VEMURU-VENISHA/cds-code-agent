@@ -1,0 +1,10 @@
+{
+  "template_id": "tech_consumption_query_2025",
+  "entity_type": "DEFINE VIEW ENTITY",
+  "layer": "CONSUMPTION",
+  "release": "2025",
+  "code_skeleton": "@VDM.viewType: #CONSUMPTION\n@Analytics.query: true\n@AccessControl.authorizationCheck: #NOT_ALLOWED\ndefine view entity <Name> as select from <CubeView> { <Dimensions>, <Measures> }",
+  "source_evidence_ids": ["ev_tech_s4_2025"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

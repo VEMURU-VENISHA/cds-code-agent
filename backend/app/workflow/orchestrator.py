@@ -1007,9 +1007,11 @@ class WorkflowOrchestrator:
                                         u for u in (gem_sel.get("unresolved_requirements") or []) if str(u).strip()
                                     ]
                                     gap.blockers = []
+                                    total_cnt = len(gap.mappings) + len(gap.unresolved_mandatory_fields)
+                                    gap.field_coverage = round(len(gap.mappings) / total_cnt, 3) if total_cnt else 0.0
+                                    dim_cnt = sum(1 for m in gap.mappings if m.role in ("DIMENSION", "IDENTIFIER"))
+                                    gap.dimension_coverage = 1.0 if (dim_cnt and not gap.unresolved_mandatory_fields) else (0.0 if not dim_cnt else gap.field_coverage)
                                     if not gap.unresolved_mandatory_fields:
-                                        gap.field_coverage_pct = 100.0
-                                        gap.dimension_coverage_pct = 100.0
                                         gap.recommended_architecture = (
                                             "MULTI_TABLE_COMPOSITE_AND_CUBE"
                                             if len(sel.selected_tables) > 1
@@ -1118,6 +1120,15 @@ class WorkflowOrchestrator:
                     for obj in arch_plan.objects:
                         if obj.object_name in name_overrides:
                             obj.object_name = name_overrides[obj.object_name].upper()
+                from app.planning.architecture_planner import ArchitecturePlanner
+
+                rels_list = [r.model_dump() if hasattr(r, "model_dump") else r for r in (graph.edges or [])]
+                arch_plan = ArchitecturePlanner.resolve_cross_table_semantic_dependencies(
+                    arch_plan,
+                    [t.model_dump() if hasattr(t, "model_dump") else t for t in tables],
+                    rels_list,
+                )
+                arch_plan = ArchitecturePlanner.propagate_downstream_field_requirements(arch_plan)
                 b_rules = BusinessRuleExtractor.extract_rules(req=req, arch_plan=arch_plan, table_records=tables)
                 contracts = ContractBuilder.build_contracts(
                     arch_plan,

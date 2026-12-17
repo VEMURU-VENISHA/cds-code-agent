@@ -1,0 +1,4 @@
+[
+  {"rule_id": "ARITH_CURR_QUAN_STRIP", "description": "Raw CURR and QUAN fields cannot be used directly in arbitrary division/multiplication; use GET_NUMERIC_VALUE() or CURR_TO_DECFLOAT_AMOUNT().", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "ARITH_DIVISION_DEC", "description": "Use division(arg1, arg2, decimals) for decimal division with explicit scale.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

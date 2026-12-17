@@ -1,0 +1,27 @@
+{
+  "last_updated": "2026-12-10T09:50:00+05:30",
+  "tasks": [
+    {"task_id": "01", "namespace": "AbapCatalog", "status": "PARTIALLY_COMPLETED", "records": 1},
+    {"task_id": "02", "namespace": "AccessControl", "status": "COMPLETED", "records": 1},
+    {"task_id": "03", "namespace": "EndUserText", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "04", "namespace": "VDM", "status": "COMPLETED", "records": 1},
+    {"task_id": "05", "namespace": "Metadata", "status": "COMPLETED", "records": 1},
+    {"task_id": "06", "namespace": "ObjectModel", "status": "COMPLETED", "records": 3},
+    {"task_id": "07", "namespace": "Semantics", "status": "COMPLETED", "records": 2},
+    {"task_id": "08", "namespace": "Analytics", "status": "COMPLETED", "records": 2},
+    {"task_id": "09", "namespace": "AnalyticsDetails", "status": "COMPLETED", "records": 3},
+    {"task_id": "10", "namespace": "Aggregation", "status": "COMPLETED", "records": 1},
+    {"task_id": "11", "namespace": "DefaultAggregation", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "12", "namespace": "Consumption", "status": "COMPLETED", "records": 4},
+    {"task_id": "13", "namespace": "Environment", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "14", "namespace": "ClientHandling", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "15", "namespace": "UI", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "16", "namespace": "Search", "status": "PARTIALLY_COMPLETED", "records": 0},
+    {"task_id": "17", "namespace": "OData", "status": "COMPLETED", "records": 2},
+    {"task_id": "18", "namespace": "Hierarchy", "status": "COMPLETED", "records": 1},
+    {"task_id": "19", "namespace": "PersonalData", "status": "COMPLETED", "records": 1},
+    {"task_id": "20", "namespace": "DataAging", "status": "COMPLETED", "records": 1},
+    {"task_id": "21", "namespace": "EnterpriseSearch", "status": "COMPLETED", "records": 1},
+    {"task_id": "22", "namespace": "API", "status": "COMPLETED", "records": 1}
+  ]
+}

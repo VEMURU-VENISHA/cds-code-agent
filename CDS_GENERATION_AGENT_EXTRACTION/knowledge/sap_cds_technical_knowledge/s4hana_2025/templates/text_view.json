@@ -1,0 +1,11 @@
+{
+  "template_id": "tech_text_view_2025",
+  "entity_type": "DEFINE VIEW ENTITY",
+  "layer": "TEXT",
+  "release": "2025",
+  "code_skeleton": "@EndUserText.label: '<Label>'\n@ObjectModel.dataCategory: #TEXT\n@ObjectModel.representativeKey: '<KeyField>'\n@AccessControl.authorizationCheck: #NOT_REQUIRED\ndefine view entity <TextViewName>\n  as select from <TextTable> as Source\n{\n  @Semantics.language: true\n  key Source.<LanguageField> as Language,\n  key Source.<KeyField>,\n      @Semantics.text: true\n      Source.<TextField>\n}",
+  "placeholders": ["<Label>", "<TextViewName>", "<TextTable>", "<LanguageField>", "<KeyField>", "<TextField>"],
+  "source_evidence_ids": ["ev_tech_s4_2025"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

@@ -1,0 +1,42 @@
+{
+  "mode": "delete",
+  "status": "FAILED",
+  "sap_system": "S3D",
+  "sap_client": "100",
+  "read_only": false,
+  "steps": [
+    {
+      "operation": "sap_connectivity",
+      "status": "SUCCESS",
+      "duration_ms": 3546,
+      "details": {
+        "system_id": "S3D",
+        "client": "100",
+        "detected_release": "S4CORE 108",
+        "sap_basis": null,
+        "s4core": null,
+        "read_only": false,
+        "message": "Connected to S3D ADT via HTTPS and validated discovery service document."
+      }
+    },
+    {
+      "operation": "object_existence_check",
+      "status": "SUCCESS",
+      "duration_ms": 359,
+      "details": {
+        "object_name": "ZI_ADT_CONNECTOR_TEST",
+        "package": "ZR_TEST",
+        "exists": true,
+        "error": null
+      }
+    },
+    {
+      "operation": "delete_ddls_object",
+      "status": "FAILED",
+      "duration_ms": 0,
+      "details": {
+        "error": "AttributeError: 'SAPADTClient' object has no attribute '_request'"
+      }
+    }
+  ]
+}

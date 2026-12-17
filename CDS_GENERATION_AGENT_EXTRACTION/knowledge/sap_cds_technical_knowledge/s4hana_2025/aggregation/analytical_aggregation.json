@@ -1,0 +1,4 @@
+[
+  {"rule_id": "AGG_CUBE_DEFAULT", "description": "Cube measures use @Aggregation.default: #SUM, #MIN, #MAX, or #NOP; #FORMULA is used at query/projection level.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "AGG_EXCEPTION_STEPS", "description": "Use @AnalyticsDetails.exceptionAggregationSteps for COUNT_DISTINCT, AVG, MIN, MAX over specific elements in analytical queries.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

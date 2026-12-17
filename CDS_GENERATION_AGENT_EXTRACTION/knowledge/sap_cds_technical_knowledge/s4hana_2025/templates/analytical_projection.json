@@ -1,0 +1,11 @@
+{
+  "template_id": "tech_analytical_projection_2025",
+  "entity_type": "DEFINE TRANSIENT VIEW ENTITY ... PROVIDER CONTRACT ANALYTICAL_QUERY",
+  "layer": "ANALYTICAL_PROJECTION",
+  "release": "2025",
+  "code_skeleton": "@EndUserText.label: '<Label>'\n@AccessControl.authorizationCheck: #NOT_ALLOWED\ndefine transient view entity <QueryName>\n  provider contract analytical_query\n  as projection on <CubeView>\n{\n  @AnalyticsDetails.query.axis: #ROWS\n  <DimensionField>,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @Aggregation.default: #SUM\n  <MeasureField>,\n  @AnalyticsDetails.query.axis: #COLUMNS\n  @Aggregation.default: #FORMULA\n  <FormulaExpr> as <CalculatedMeasure>\n}",
+  "placeholders": ["<Label>", "<QueryName>", "<CubeView>", "<DimensionField>", "<MeasureField>", "<FormulaExpr>", "<CalculatedMeasure>"],
+  "source_evidence_ids": ["ev_tech_s4_2025"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

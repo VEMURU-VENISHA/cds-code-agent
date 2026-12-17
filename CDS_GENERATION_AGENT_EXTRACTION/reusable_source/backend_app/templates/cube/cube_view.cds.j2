@@ -1,0 +1,33 @@
+{% for ann in header_annotations %}
+{{ ann }}
+{% endfor %}
+define view entity {{ cube_name }}
+{% if parameters %}
+  with parameters
+{% for p in parameters %}
+    {{ p.declaration }}{{ "," if not loop.last else "" }}
+{% endfor %}
+{% endif %}
+  as select from {{ source_view }}{% if source_param_bindings %}({% for b in source_param_bindings %} {{ b }}{{ "," if not loop.last else "" }}{% endfor %} ){% endif %} as Source
+{% for join in joins %}
+  {{ join.join_type }} join {{ join.target_entity }} as {{ join.alias }}
+    on {{ join.on_condition }}
+{% endfor %}
+{% for assoc in associations %}
+  association [{{ assoc.cardinality }}] to {{ assoc.target_entity }} as {{ assoc.name }}
+    on {{ assoc.on_condition }}
+{% endfor %}
+{
+{% for elem in elements %}
+{% for fann in elem.annotations %}
+  {{ fann }}
+{% endfor %}
+  {{ elem.line }}{{ "," if not loop.last else "" }}
+{% endfor %}
+}
+{% if conditions %}
+where
+{% for cond in conditions %}
+  {{ cond }}{{ " and" if not loop.last else "" }}
+{% endfor %}
+{% endif %}

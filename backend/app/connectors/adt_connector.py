@@ -443,7 +443,7 @@ class SAPADTConnector:
         return self.client.lock_ddls(ddls_name)
 
     def get_ddl_source_etag(self, ddls_name: str) -> Optional[str]:
-        return self.client.get_ddls_source_main(ddls_name).get("etag")
+        return self.client.get_ddls_source_etag(ddls_name)
 
     def upload_ddl_source(
         self,
@@ -466,17 +466,33 @@ class SAPADTConnector:
     def run_syntax_check(self, ddls_name: str) -> dict[str, Any]:
         raw_res = self.client.run_checkrun(ddls_name)
         root: ET.Element = raw_res["xml_root"]
+
+        def _attr(el: ET.Element, key: str, default: str = "") -> str:
+            if key in el.attrib:
+                return el.attrib[key]
+            suffix = f"}}{key}"
+            for k, v in el.attrib.items():
+                if k.endswith(suffix):
+                    return v
+            return default
+
         diagnostics: list[SAPDiagnostic] = []
         for elem in root.iter():
             if elem.tag.endswith("checkMessage"):
-                sev = elem.attrib.get("type", "E").upper()
+                sev = _attr(elem, "type", "").upper()
+                if not sev:
+                    continue
                 mapped_sev = {"E": "ERROR", "A": "ERROR", "W": "WARNING", "I": "INFO"}.get(sev, sev)
-                msg = elem.attrib.get("shortText", "") or (elem.text or "")
-                line_val = elem.attrib.get("line")
+                short_child = next((c for c in elem if c.tag.endswith("shortText") and c.text), None)
+                msg = _attr(elem, "shortText", "") or (short_child.text if short_child is not None else "") or (elem.text or "")
+                msg_clean = msg.strip()
+                if not msg_clean:
+                    continue
+                line_val = _attr(elem, "line", "")
                 diagnostics.append(
                     SAPDiagnostic(
                         severity=mapped_sev,
-                        message=msg.strip(),
+                        message=msg_clean,
                         line=int(line_val) if line_val and line_val.isdigit() else None,
                         object_name=ddls_name.upper(),
                     )

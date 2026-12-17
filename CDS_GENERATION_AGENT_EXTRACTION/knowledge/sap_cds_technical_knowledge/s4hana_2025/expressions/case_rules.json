@@ -1,0 +1,4 @@
+[
+  {"rule_id": "CASE_TYPED_LITERAL", "description": "Use typed literals (e.g. abap.int4'0', abap.decfloat34'0') in CASE THEN/ELSE branches to avoid untyped zero errors.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "CASE_DIV_ZERO_GUARD", "description": "Guard denominators with CASE WHEN denom <> 0 THEN ... ELSE abap.decfloat34'0' END instead of BW NDIV0.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

@@ -1,0 +1,9 @@
+{
+  "target_loader": "backend/app/knowledge/unified_loader.py",
+  "consolidated_source": "sap_cds_knowledge_base/master_knowledge.json",
+  "migration_steps": [
+    "Run sap_cds_knowledge_base/consolidate.py and validate_knowledge.py",
+    "Update UnifiedKnowledgeLoader to read master_knowledge.json and knowledge_index.json",
+    "Preserve KnowledgeBase in backend/app/knowledge/registry.py until all regression tests pass"
+  ]
+}

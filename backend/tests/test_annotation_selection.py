@@ -445,6 +445,38 @@ def test_architecture_planner_resolves_ekpo_ekko_and_rseg_rbkp_cross_table_curre
     assert any(d.target_alias == "WAERS" for d in rseg_obj.currency_references)
 
 
+def test_backward_dependency_propagation_ensures_upstream_composite_exposes_cube_dimension() -> None:
+    from app.models.planning import MultiLayerArchitecturePlan, PlannedDimension, PlannedObjectSpec
+    from app.planning.architecture_planner import ArchitecturePlanner
+
+    comp = PlannedObjectSpec(
+        object_name="ZI_SALES_COMP",
+        cds_layer="COMPOSITE",
+        object_type="DDLS",
+        entity_type="VIEW_ENTITY",
+        source_objects=["ZI_VBRP_B"],
+        keys=[PlannedDimension(source_field="BillingDocument", target_alias="BillingDocument", data_type="CHAR", is_key=True)],
+        dimensions=[],
+    )
+    cube = PlannedObjectSpec(
+        object_name="ZI_SALES_COMP_CUBE",
+        cds_layer="CUBE",
+        object_type="DDLS",
+        entity_type="VIEW_ENTITY",
+        source_objects=["ZI_SALES_COMP"],
+        keys=[PlannedDimension(source_field="BillingDocument", target_alias="BillingDocument", data_type="CHAR", is_key=True)],
+        dimensions=[PlannedDimension(source_field="CustomerName", target_alias="CustomerName", data_type="CHAR")],
+    )
+    plan = MultiLayerArchitecturePlan(
+        plan_id="plan-prop",
+        selected_release="2023",
+        topological_order=["ZI_SALES_COMP", "ZI_SALES_COMP_CUBE"],
+        objects=[comp, cube],
+    )
+    ArchitecturePlanner.propagate_downstream_field_requirements(plan)
+    assert any(d.target_alias == "CustomerName" for d in comp.dimensions)
+
+
 def test_context_builder_raises_when_template_missing() -> None:
     import pytest
     from app.generators.context_builder import GenerationContextBuilder

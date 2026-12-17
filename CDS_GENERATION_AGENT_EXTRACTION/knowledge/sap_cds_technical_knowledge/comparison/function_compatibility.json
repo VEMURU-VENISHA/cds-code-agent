@@ -1,0 +1,12 @@
+{
+  "2023_count": 23,
+  "2025_count": 23,
+  "common_confirmed": [
+    "DIVISION", "COALESCE", "DATS_DAYS_BETWEEN", "CONCAT_WITH_SPACE",
+    "CURRENCY_CONVERSION", "UNIT_CONVERSION", "GET_NUMERIC_VALUE", "CURR_TO_DECFLOAT_AMOUNT",
+    "ABS", "CEIL", "FLOOR", "ROUND", "MOD", "DIV",
+    "CONCAT", "SUBSTRING", "LENGTH", "UPPER", "LOWER",
+    "DATS_IS_VALID", "DATS_ADD_DAYS", "DATS_ADD_MONTHS"
+  ],
+  "unsupported_in_abap_cds_ddl": ["NDIV0"]
+}

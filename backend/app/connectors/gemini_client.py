@@ -222,7 +222,12 @@ class QuotaAwareGeminiClient:
 
         genai, types = ensure_gemini_sdk()
         model_name = (self.settings.gemini_model or "").strip() or "gemini-3.8-flash"
-        timeout_ms = max(5000, int(getattr(self.settings, "gemini_timeout_seconds", 60) or 60) * 1000)
+        timeout_sec = int(
+            getattr(self.settings, "gemini_request_timeout_seconds", None)
+            or getattr(self.settings, "gemini_timeout_seconds", 120)
+            or 120
+        )
+        timeout_ms = max(5000, timeout_sec * 1000)
         cap_out = int(getattr(self.settings, "gemini_max_output_tokens", 8192) or 8192)
         effective_out = min(max_output_tokens or cap_out, cap_out)
         max_retries = int(getattr(self.settings, "gemini_retry_max_attempts", 3) or 0)
@@ -246,49 +251,34 @@ class QuotaAwareGeminiClient:
 
         last_exc: Optional[Exception] = None
         secret_hints = (self.settings.gemini_api_key, self.settings.sap_password)
+        candidates = (
+            self.settings.gemini_model_candidates()
+            if hasattr(self.settings, "gemini_model_candidates")
+            else [model_name]
+        )
+        if not hasattr(self, "_model_cooldowns"):
+            self._model_cooldowns: dict[str, float] = {}
+        model_switch_history: list[dict[str, str]] = []
 
         with self._sem:
-            for retry_idx in range(max_retries + 1):
-                t0 = time.monotonic()
-                try:
-                    self._total_requests += 1
-                    resp = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt_text,
-                        config=cfg,
-                    )
-                    dur_ms = int((time.monotonic() - t0) * 1000)
-                    usage = extract_usage_metadata(resp)
-                    self._total_tokens += int(usage["total_token_count"] or 0)
-                    raw_text = sanitize_text((getattr(resp, "text", None) or "").strip(), secret_hints=secret_hints)
-                    rec = {
-                        "request_id": req_id,
-                        "workflow_id": workflow_id,
-                        "scenario": scenario,
-                        "sap_release": sap_release,
-                        "object_name": object_name,
-                        "object_type": object_type,
-                        "generation_stage": generation_stage,
-                        "requested_model": model_name,
-                        **usage,
-                        "duration_ms": dur_ms,
-                        "validation_result": "PENDING",
-                        "correction_attempt": correction_attempt,
-                        "retry_count": retry_idx,
-                        "api_error_status": None,
-                        "sanitized_prompt": sanitize_text(prompt_text, secret_hints=secret_hints),
-                        "sanitized_response": raw_text,
-                    }
-                    self.ledger.append(rec)
-                    return resp, rec
-                except Exception as exc:
-                    dur_ms = int((time.monotonic() - t0) * 1000)
-                    last_exc = exc
-                    retryable, err_tag = _is_retryable_rate_or_transient(exc)
-                    if err_tag.startswith("HTTP_429_"):
-                        self._rate_limit_errors += 1
-                    self.ledger.append(
-                        {
+            for cand_model in candidates:
+                if self._model_cooldowns.get(cand_model, 0.0) > time.monotonic():
+                    model_switch_history.append({"model": cand_model, "reason": "COOLDOWN_ACTIVE"})
+                    continue
+                for retry_idx in range(max_retries + 1):
+                    t0 = time.monotonic()
+                    try:
+                        self._total_requests += 1
+                        resp = client.models.generate_content(
+                            model=cand_model,
+                            contents=prompt_text,
+                            config=cfg,
+                        )
+                        dur_ms = int((time.monotonic() - t0) * 1000)
+                        usage = extract_usage_metadata(resp)
+                        self._total_tokens += int(usage["total_token_count"] or 0)
+                        raw_text = sanitize_text((getattr(resp, "text", None) or "").strip(), secret_hints=secret_hints)
+                        rec = {
                             "request_id": req_id,
                             "workflow_id": workflow_id,
                             "scenario": scenario,
@@ -296,35 +286,48 @@ class QuotaAwareGeminiClient:
                             "object_name": object_name,
                             "object_type": object_type,
                             "generation_stage": generation_stage,
-                            "requested_model": model_name,
-                            "returned_model_version": None,
-                            "usage_metadata_present": False,
-                            "prompt_token_count": 0,
-                            "candidates_token_count": 0,
-                            "thinking_token_count": 0,
-                            "cached_token_count": 0,
-                            "total_token_count": 0,
-                            "finish_reason": None,
+                            "requested_model": cand_model,
+                            "model_switch_history": model_switch_history,
+                            **usage,
                             "duration_ms": dur_ms,
-                            "validation_result": "API_ERROR",
+                            "validation_result": "PENDING",
                             "correction_attempt": correction_attempt,
                             "retry_count": retry_idx,
-                            "api_error_status": f"{err_tag}: {sanitize_text(str(exc)[:220], secret_hints=secret_hints)}",
+                            "api_error_status": None,
                             "sanitized_prompt": sanitize_text(prompt_text, secret_hints=secret_hints),
-                            "sanitized_response": "",
+                            "sanitized_response": raw_text,
                         }
-                    )
-                    if retryable and retry_idx < max_retries and self._total_requests < max_reqs:
-                        delay = _extract_retry_after_seconds(exc, retry_idx)
-                        logger.warning(
-                            "Gemini transient/429 error (%s) for %s; bounded retry %s/%s after %.1fs",
-                            err_tag, object_name or generation_stage, retry_idx + 1, max_retries, delay,
+                        self.ledger.append(rec)
+                        return resp, rec
+                    except Exception as exc:
+                        dur_ms = int((time.monotonic() - t0) * 1000)
+                        last_exc = exc
+                        msg_low = str(exc).lower()
+                        is_auth_err = any(k in msg_low for k in ("401", "403", "api_key_invalid", "permission_denied", "invalid_argument"))
+                        if is_auth_err:
+                            raise
+                        retryable, reason = _is_retryable_rate_or_transient(exc)
+                        if "429" in msg_low or "resource_exhausted" in msg_low or "rate limit" in msg_low:
+                            self._rate_limit_errors += 1
+                        if retryable and retry_idx < max_retries:
+                            sleep_fn(_extract_retry_after_seconds(exc, retry_idx))
+                            continue
+                        is_fallback = retryable or any(
+                            k in msg_low for k in ("429", "resource_exhausted", "quota", "rate limit", "503", "unavailable", "overloaded", "404", "not_found", "not found")
                         )
-                        sleep_fn(delay)
-                        continue
-                    if err_tag.startswith("HTTP_429_"):
-                        raise GeminiQuotaExceededError(
-                            f"Gemini HTTP 429 / RESOURCE_EXHAUSTED after {retry_idx + 1} attempt(s): {sanitize_text(str(exc)[:220], secret_hints=secret_hints)}"
-                        ) from exc
-                    raise
+                        if is_fallback:
+                            self._model_cooldowns[cand_model] = time.monotonic() + 60.0
+                            model_switch_history.append({"model": cand_model, "reason": reason})
+                            logger.warning(
+                                "Gemini fallback: workflow_id=%s stage=%s model=%s attempt=%d duration_ms=%d timeout_ms=%d reason=%s",
+                                workflow_id,
+                                generation_stage,
+                                cand_model,
+                                retry_idx + 1,
+                                dur_ms,
+                                timeout_ms,
+                                reason,
+                            )
+                            break
+                        break
         raise last_exc or RuntimeError("Gemini call failed without exception details.")

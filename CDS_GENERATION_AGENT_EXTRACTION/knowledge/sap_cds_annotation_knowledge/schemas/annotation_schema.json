@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SAP CDS Annotation Canonical Schema",
+  "type": "object",
+  "required": [
+    "annotation_id",
+    "annotation_name",
+    "namespace",
+    "parent_annotation",
+    "description",
+    "syntax",
+    "value_type",
+    "allowed_values",
+    "default_value",
+    "supported_scopes",
+    "applicable_layers",
+    "supported_entity_types",
+    "requirement_level",
+    "mandatory_conditions",
+    "dependencies",
+    "restrictions",
+    "conflicts",
+    "propagation_behavior",
+    "override_behavior",
+    "release_compatibility",
+    "examples",
+    "source_evidence_ids",
+    "documentation_verified",
+    "adt_verified",
+    "verification_status"
+  ]
+}

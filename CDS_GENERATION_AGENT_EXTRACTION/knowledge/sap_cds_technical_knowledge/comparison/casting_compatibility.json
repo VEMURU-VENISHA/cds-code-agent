@@ -1,0 +1,7 @@
+{
+  "2023_count": 8,
+  "2025_count": 8,
+  "supported_in_both": ["CAST_CHAR_TO_CUKY", "CAST_INT4_TO_INT8", "CAST_INT4_TO_DECFLOAT34"],
+  "conditionally_supported_in_both": ["CAST_DECFLOAT34_TO_CURR"],
+  "unsupported_in_both": ["CAST_CUKY_TO_CHAR", "CAST_CURR_TO_DECFLOAT34", "CAST_QUAN_TO_DECFLOAT34", "CAST_DATS_TO_DATN"]
+}

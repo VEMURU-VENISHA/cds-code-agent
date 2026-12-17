@@ -1,0 +1,4 @@
+[
+  {"pattern_id": "RM_CASE_YEAR", "description": "CASE WHEN FiscalYear = $parameters.P_CurrentYear THEN NetAmount ELSE abap.curr'0.00' END", "layer": "CUBE_OR_CONSUMPTION", "source_evidence_ids": ["ev_tech_literals_session"], "documentation_verified": true, "adt_verified": false},
+  {"pattern_id": "RM_CASE_YTD", "description": "CASE WHEN FiscalYear = $parameters.P_CurrentYear AND FiscalPeriod <= $parameters.P_ToPeriod THEN NetAmount ELSE abap.curr'0.00' END", "layer": "CUBE_OR_CONSUMPTION", "source_evidence_ids": ["ev_tech_literals_session"], "documentation_verified": true, "adt_verified": false}
+]

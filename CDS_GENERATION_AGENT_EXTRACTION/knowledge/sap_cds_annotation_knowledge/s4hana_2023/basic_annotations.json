@@ -1,0 +1,16 @@
+{
+  "release": "2023",
+  "layer": "BASIC",
+  "header_annotations": {
+    "mandatory": ["@EndUserText.label", "@VDM.viewType", "@AccessControl.authorizationCheck", "@AbapCatalog.viewEnhancementCategory", "@Metadata.ignorePropagatedAnnotations"],
+    "optional": ["@ObjectModel.usageType.serviceQuality", "@ObjectModel.usageType.sizeCategory", "@ObjectModel.usageType.dataClass", "@ObjectModel.representativeKey", "@ObjectModel.supportedCapabilities", "@ClientHandling.type", "@ClientHandling.algorithm"]
+  },
+  "field_annotations": {
+    "conditional": ["@Semantics.amount.currencyCode", "@Semantics.quantity.unitOfMeasure", "@Semantics.currencyCode", "@Semantics.unitOfMeasure"],
+    "optional": ["@ObjectModel.foreignKey.association", "@ObjectModel.text.association", "@Semantics.text", "@Semantics.language", "@Semantics.businessDate.at", "@Semantics.calendar.year"]
+  },
+  "parameter_annotations": {
+    "optional": ["@Environment.systemField", "@Consumption.defaultValue"]
+  },
+  "canonical_ids": ["vdm_viewType", "accessControl_authorizationCheck", "metadata_ignorePropagatedAnnotations", "abapCatalog_viewEnhancementCategory", "objectModel_supportedCapabilities", "objectModel_representativeKey", "semantics_amount_currencyCode", "semantics_quantity_unitOfMeasure"]
+}

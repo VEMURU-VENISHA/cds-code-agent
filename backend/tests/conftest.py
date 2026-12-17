@@ -13,7 +13,16 @@ _ALLOWED_OFFLINE_HOSTS = {"127.0.0.1", "localhost", "::1", "testserver", "testcl
 @pytest.fixture(autouse=True)
 def offline_sap_network_guard(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
     """Fail immediately if an offline test attempts outbound network TCP/HTTP calls (e.g. SAP S3D)."""
-    if os.environ.get("SAP_LIVE_TEST", "").lower() == "true" and request.node.get_closest_marker("live_sap"):
+    live_enabled = (
+        os.environ.get("SAP_RUN_LIVE_TESTS", "").lower() == "true"
+        or os.environ.get("SAP_LIVE_TEST", "").lower() == "true"
+    )
+    read_only = os.environ.get("SAP_LIVE_READ_ONLY", "true").lower() == "true"
+    is_live_node = bool(
+        request.node.get_closest_marker("live_sap")
+        or request.node.name == "test_live_s3d_read_only_connection"
+    )
+    if live_enabled and read_only and is_live_node:
         return
 
     orig_connect = socket.socket.connect

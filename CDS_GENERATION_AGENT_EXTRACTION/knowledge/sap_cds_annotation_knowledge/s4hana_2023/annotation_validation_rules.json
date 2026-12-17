@@ -1,0 +1,5 @@
+[
+  {"id": "VAL_CUBE_DATACAT", "layer": "CUBE", "condition": "@Analytics.dataCategory == #CUBE", "severity": "ERROR", "message": "Cube views must declare @Analytics.dataCategory: #CUBE and @VDM.viewType: #COMPOSITE."},
+  {"id": "VAL_PARAM_CONSUMPTION_DEFAULT", "layer": "CUBE", "scope": "PARAMETER", "condition": "@Consumption.defaultValue", "severity": "PASS", "message": "@Consumption.defaultValue is valid on Cube parameters."},
+  {"id": "VAL_QUERY_AUTH_NOT_ALLOWED", "layer": "ANALYTICAL_PROJECTION", "condition": "provider contract analytical_query", "severity": "ERROR", "message": "Transient analytical_query projection views must set @AccessControl.authorizationCheck: #NOT_ALLOWED."}
+]

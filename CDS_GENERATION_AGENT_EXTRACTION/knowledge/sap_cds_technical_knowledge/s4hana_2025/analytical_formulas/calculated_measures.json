@@ -1,0 +1,5 @@
+[
+  {"pattern_id": "CM_GROSS_PROFIT", "business_formula": "Revenue - Cost", "layer": "CUBE_OR_CONSUMPTION", "aggregation": "#SUM", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"pattern_id": "CM_GROSS_MARGIN_PCT", "business_formula": "(GrossProfit / Revenue) * 100", "layer": "CONSUMPTION", "aggregation": "#FORMULA", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"pattern_id": "CM_YOY_GROWTH_PCT", "business_formula": "((CurrentYear - PreviousYear) / PreviousYear) * 100", "layer": "CONSUMPTION", "aggregation": "#FORMULA", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

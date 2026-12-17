@@ -1,0 +1,4 @@
+[
+  {"rule_id": "CQF_QUERY_FORMULA", "syntax": "@AnalyticsDetails.query.formula: '<expr>'", "entity_type": "DDIC_BASED_VIEW_OR_VIEW_ENTITY", "required_header": ["@Analytics.query: true"], "required_element": ["@Aggregation.default: #FORMULA"], "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "CQF_EXCEPTION_AGG", "syntax": "@AnalyticsDetails.exceptionAggregationSteps: [{ exceptionAggregationBehavior: #COUNT_DISTINCT, exceptionAggregationElements: ['Customer'] }]", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

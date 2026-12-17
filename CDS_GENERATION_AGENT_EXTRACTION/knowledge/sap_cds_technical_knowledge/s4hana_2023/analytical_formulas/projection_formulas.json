@@ -1,0 +1,3 @@
+[
+  {"rule_id": "PROJ_FORMULA_TRANSIENT", "entity_type": "DEFINE TRANSIENT VIEW ENTITY ... PROVIDER CONTRACT ANALYTICAL_QUERY", "aggregation": "@Aggregation.default: #FORMULA", "source_evidence_ids": ["ev_tech_functions"], "documentation_verified": true, "adt_verified": false}
+]

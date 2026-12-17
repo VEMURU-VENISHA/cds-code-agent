@@ -1,0 +1,77 @@
+{
+  "mode": "resume",
+  "status": "SUCCESS",
+  "sap_system": "S3D",
+  "sap_client": "100",
+  "read_only": false,
+  "steps": [
+    {
+      "operation": "sap_connectivity",
+      "status": "SUCCESS",
+      "duration_ms": 2969,
+      "details": {
+        "system_id": "S3D",
+        "client": "100",
+        "detected_release": "S4CORE 108",
+        "sap_basis": null,
+        "s4core": null,
+        "read_only": false,
+        "message": "Connected to S3D ADT via HTTPS and validated discovery service document."
+      }
+    },
+    {
+      "operation": "object_existence_check",
+      "status": "SUCCESS",
+      "duration_ms": 343,
+      "details": {
+        "object_name": "ZI_ADT_CONNECTOR_TEST_V2",
+        "package": "ZR_TEST",
+        "exists": true,
+        "error": null
+      }
+    },
+    {
+      "operation": "lock_ddls_object",
+      "status": "SUCCESS",
+      "duration_ms": 390,
+      "details": {
+        "locked": true
+      }
+    },
+    {
+      "operation": "upload_ddl_source",
+      "status": "SUCCESS",
+      "duration_ms": 0,
+      "details": {
+        "status_code": 200,
+        "etag": "202612170537500001"
+      }
+    },
+    {
+      "operation": "unlock_ddls",
+      "status": "SUCCESS",
+      "duration_ms": 0,
+      "details": {
+        "unlocked": true
+      }
+    },
+    {
+      "operation": "run_syntax_check",
+      "status": "SUCCESS",
+      "duration_ms": 0,
+      "details": {
+        "status_code": 200,
+        "errors": [],
+        "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?><chkrun:checkRunReports xmlns:chkrun=\"http://www.sap.com/adt/checkrun\"><chkrun:checkReport chkrun:reporter=\"abapCheckRun\" chkrun:triggeringUri=\"/sap/bc/adt/ddic/ddl/sources/zi_adt_connector_test_v2\" chkrun:status=\"processed\" chkrun:statusText=\"Object ZI_ADT_CONNECTOR_TEST_V2 has been checked\"><chkrun:checkMessageList><chkrun:checkMessage chkrun:uri=\"/sap/bc/adt/ddic/ddl/sources/zi_adt_connector_test_v2/source/main#start=7,15\" chkrun:type=\"W\" chkrun:shortText=\"Search help assignment for field 'BillingDocument' is not inherited from base object\"><atom:link href=\"/sap/bc/adt/messageclass/SD_CDS_ENTITY/messages/151/longtext?language=E&amp;msgv1=BillingDocument\" rel=\"http://www.sap.com/adt/relations/longtext\" type=\"text/html\" xmlns:atom=\"http://www.w3.org/2005/Atom\"/><chkrun:t100Key chkrun:msgid=\"SD_CDS_ENTITY\" chkrun:msgno=\"151\" chkrun:msgv1=\"BillingDocument\"/></chkrun:checkMessage></chkrun:checkMessageList></chkrun:checkReport></chkrun:checkRunReports>"
+      }
+    },
+    {
+      "operation": "activate_ddls_object",
+      "status": "SUCCESS",
+      "duration_ms": 0,
+      "details": {
+        "errors": []
+      }
+    }
+  ]
+}

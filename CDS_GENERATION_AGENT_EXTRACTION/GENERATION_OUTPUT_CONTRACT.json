@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "status": "PROPOSED",
+  "description": "Output contract from CDS Generation Agent",
+  "fields": {
+    "final_cds_architecture": "MultiLayerArchitecturePlan",
+    "reused_standard_objects": ["string"],
+    "extended_objects": ["string"],
+    "newly_generated_objects": ["GeneratedObjectArtifact"],
+    "object_dependencies": "object",
+    "generated_source_code": "object",
+    "template_references": ["string"],
+    "knowledge_references": ["string"],
+    "validation_results": "MultiStageValidationReport",
+    "sap_syntax_results": ["object"],
+    "approval_status": "string",
+    "creation_results": ["object"],
+    "activation_results": ["object"],
+    "source_verification_results": ["object"],
+    "remaining_errors": ["string"]
+  }
+}

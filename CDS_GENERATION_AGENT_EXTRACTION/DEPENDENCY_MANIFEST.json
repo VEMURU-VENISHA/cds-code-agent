@@ -1,0 +1,14 @@
+{
+  "backend_python": {
+    "requirements_file": "backend/requirements.txt",
+    "key_packages": ["fastapi", "uvicorn", "pydantic", "pydantic-settings", "requests", "google-genai", "python-dotenv", "pytest"]
+  },
+  "frontend_node": {
+    "package_file": "frontend/package.json",
+    "react": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6"
+  },
+  "config_files": [".env.example", "frontend/index.html", "frontend/tsconfig.json", "frontend/vite.config.ts"],
+  "out_of_scope_excluded": ["S3X", "Datasphere", "SAC execution", "RSRT execution"]
+}

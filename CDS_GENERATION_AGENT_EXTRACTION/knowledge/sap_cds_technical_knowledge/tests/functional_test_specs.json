@@ -1,0 +1,7 @@
+[
+  {"test_id": "FT_01_BASIC_VIEW_ENTITY", "layer": "BASIC", "synthetic_fixture": {"table": "vbrp", "keys": ["BillingDocument", "BillingDocumentItem"]}, "expected_annotations": ["@VDM.viewType: #BASIC", "@AccessControl.authorizationCheck: #CHECK"]},
+  {"test_id": "FT_02_REVENUE_CUBE", "layer": "CUBE", "synthetic_fixture": {"measure": "NetAmount", "currency": "TransactionCurrency"}, "expected_annotations": ["@Analytics.dataCategory: #CUBE", "@Aggregation.default: #SUM", "@Semantics.amount.currencyCode: 'TransactionCurrency'"]},
+  {"test_id": "FT_03_QUANTITY_CUBE", "layer": "CUBE", "synthetic_fixture": {"measure": "BillingQuantity", "unit": "BillingQuantityUnit"}, "expected_annotations": ["@Aggregation.default: #SUM", "@Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'"]},
+  {"test_id": "FT_04_CURRENCY_CONVERSION", "layer": "CUBE", "expected_function": "CURRENCY_CONVERSION", "expected_parameters": ["P_DisplayCurrency", "P_ExchangeRateType"]},
+  {"test_id": "FT_05_ANALYTICAL_PROJECTION", "layer": "ANALYTICAL_PROJECTION", "expected_syntax": "define transient view entity ... provider contract analytical_query", "expected_annotations": ["@AccessControl.authorizationCheck: #NOT_ALLOWED"]}
+]

@@ -87,6 +87,12 @@ class LLMCodeGenerator:
         if "@Datasphere" in ddl_source:
             issues.append("Forbidden @Datasphere annotation detected.")
 
+        for m in re.finditer(r"(?:cast\s*\(\s*''\s+as\s+[^)]+(?:\([^)]*\))?[^)]*\)|'')\s+as\s+([A-Za-z0-9_]+)\b", ddl_source, re.IGNORECASE):
+            issues.append(
+                f"REQUIRED_BUSINESS_FIELD_LINEAGE_MISSING: Fabricated empty-string placeholder for '{m.group(1)}' in {obj.object_name}; "
+                "expose the verified source field from upstream instead of casting ''."
+            )
+
         if obj.cds_layer.upper() == "DCL":
             if "define role" not in ddl_source.lower():
                 issues.append("DCL source missing 'define role'.")
@@ -344,7 +350,19 @@ class LLMCodeGenerator:
             table_catalog=tbl_type_map,
         )
         parsed_summary["actual_schema"] = actual_schema.model_dump()
-        return (ok and msv_rep.passed), err_msgs, parsed_summary
+        if obj.cds_layer.upper() in ("BASIC", "COMPOSITE", "CUBE", "DIMENSION", "TEXT") and actual_schema.fields:
+            actual_aliases = {f.alias.lower() for f in actual_schema.fields if f.alias}
+            for item in (obj.dimensions + obj.measures):
+                alias = (item.target_alias or "").strip()
+                if alias and alias.lower() not in actual_aliases:
+                    msg = (
+                        f"[CONTRACT_MISSING_OUTPUT] {obj.object_name} ({obj.cds_layer}) omits mandatory planned output "
+                        f"'{alias}' required by downstream consumers."
+                    )
+                    if msg not in err_msgs:
+                        err_msgs.append(msg)
+        has_contract_gap = any("CONTRACT_MISSING_OUTPUT" in e for e in err_msgs)
+        return (ok and msv_rep.passed and not has_contract_gap), err_msgs, parsed_summary
 
     def generate_all(
         self,

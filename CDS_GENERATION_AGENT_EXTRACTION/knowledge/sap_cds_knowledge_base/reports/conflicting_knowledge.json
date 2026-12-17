@@ -1,0 +1,14 @@
+[
+  {
+    "external_id": "view_entity_delta.remove.@Semantics.currencyCode",
+    "existing_id": "semantics_currencyCode",
+    "classification": "RESOLVED_BY_OBJECT_TYPE",
+    "resolution_status": "DOCUMENTATION_VERIFIED",
+    "note": "External YAML claims @Semantics.currencyCode is removed in View Entities, while legacy S/4HANA Cube/Basic examples still carry @Semantics.currencyCode: true.",
+    "official_guidance": {
+      "DDIC_BASED_VIEW": "SUPPORTED/STANDARD: @Semantics.currencyCode: true marks CUKY element alongside @Semantics.amount.currencyCode on CURR.",
+      "VIEW_ENTITY_2023_2025": "DEPRECATED/OPTIONAL: Mandatory currency binding in CDS View Entities MUST be placed on the CURR element via @Semantics.amount.currencyCode: '<CurrencyField>'. Standalone @Semantics.currencyCode: true on CUKY triggers compiler deprecation notices in strict View Entities.",
+      "source_url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abencds_entity_annotations_semantics.htm"
+    }
+  }
+]

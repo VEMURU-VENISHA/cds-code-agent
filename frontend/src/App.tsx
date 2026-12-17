@@ -8,6 +8,7 @@ import { PlanReviewScreen } from "./components/PlanReviewScreen";
 import { StatusBadge } from "./components/StatusBadge";
 import { StudioShell } from "./components/StudioShell";
 import { TableListInput } from "./components/TableListInput";
+import { formatLocalTimestamp } from "./utils/formatTimestamp";
 import type {
   BatchTableExtractionResult,
   GeminiConnectionResult,
@@ -62,6 +63,7 @@ export default function App() {
   const [workflow, setWorkflow] = useState<WorkflowSessionResponse | null>(null);
   const [deployPackage, setDeployPackage] = useState("");
   const [deployTransport, setDeployTransport] = useState("");
+  const [readinessCheckedAt, setReadinessCheckedAt] = useState<string | null>(null);
 
   const refreshPreflight = async (rel: "2023" | "2025" = sapRelease, reqLlm: boolean = requireLlm) => {
     try {
@@ -69,6 +71,7 @@ export default function App() {
       setPreflight(pf);
       setSapStatus(pf.settings_summary);
       setSapConnTest(pf.sap_connection);
+      setReadinessCheckedAt(new Date().toISOString());
       if (pf.settings_summary.sap_package) setDeployPackage(pf.settings_summary.sap_package);
       if (pf.settings_summary.sap_transport_request) setDeployTransport(pf.settings_summary.sap_transport_request);
     } catch {
@@ -249,10 +252,16 @@ export default function App() {
 
   const handleDeployApprove = async () => {
     if (!workflow) return;
+    const pkg = (deployPackage || (workflow.context?.deployment_journal as any)?.package || "").trim();
+    const tr = (deployTransport || (workflow.context?.deployment_journal as any)?.transport_request || "").trim();
+    if (!pkg || !tr) {
+      setError("Package and transport_request are required for deployment approval.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
-      const data = await apiClient.approveAndDeploy(workflow.workflow_id, deployPackage, deployTransport, "ARCHITECT");
+      const data = await apiClient.approveAndDeploy(workflow.workflow_id, pkg, tr, "ARCHITECT");
       syncWorkflow(data);
     } catch (e) {
       setError((e as Error).message);
@@ -729,27 +738,103 @@ export default function App() {
       {activeScreen === 15 && (
         <div className="card">
           <p style={{ color: "#475467", fontSize: 13 }}>
-            Target: <strong>{sapStatus?.sap_system_id || "S3D"}</strong> | Read-Only: <strong>{String(sapStatus?.sap_live_read_only ?? true)}</strong> | Release Compatible: <strong>{String(releaseCtx?.live_deployment_allowed ?? false)}</strong>
+            Target: <strong>{sapStatus?.sap_system_id || "S3D"}</strong> (Client {sapStatus?.sap_client || "100"}) | Read-Only: <strong>{String(sapStatus?.sap_live_read_only ?? true)}</strong> | Release Compatible: <strong>{String(releaseCtx?.live_deployment_allowed ?? false)}</strong> | Generated Objects: <strong>{artifacts.length}</strong>
           </p>
+          <div style={{ padding: "10px 12px", background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 6, marginBottom: 12, fontSize: 13 }}>
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>Current Deployment Readiness</div>
+            <div>
+              SAP: <strong>{sapConnTest?.connected ? "Connected" : "Disconnected"}</strong> |
+              Write Mode: <strong>{sapStatus?.sap_live_read_only === false ? "Write Enabled" : "Read-Only Safe"}</strong> |
+              Release Compatible: <strong>{String((preflight?.release_context as any)?.release_compatible ?? (releaseCtx as any)?.release_compatible ?? "UNKNOWN")}</strong> |
+              Deployment Allowed: <strong>{String(preflight?.release_context?.live_deployment_allowed ?? releaseCtx?.live_deployment_allowed ?? false)}</strong> |
+              Validation: <strong>{ctx.static_validation?.passed && ctx.cross_layer_validation?.passed ? "PASS" : "NOT_VERIFIED"}</strong>
+              {readinessCheckedAt && <> | Checked: <strong>{formatLocalTimestamp(readinessCheckedAt)}</strong></>}
+            </div>
+          </div>
           <div className="grid-2">
             <div>
               <label>SAP Target Package</label>
-              <input value={deployPackage} onChange={(e) => setDeployPackage(e.target.value.toUpperCase())} placeholder="e.g. ZCDS_ANALYTICS" />
+              <input value={deployPackage || depJournal?.package || ""} onChange={(e) => setDeployPackage(e.target.value.toUpperCase())} placeholder="e.g. ZCDS_ANALYTICS" />
             </div>
             <div>
               <label>Transport Request</label>
-              <input value={deployTransport} onChange={(e) => setDeployTransport(e.target.value.toUpperCase())} placeholder="e.g. S3DK900123" />
+              <input value={deployTransport || depJournal?.transport_request || ""} onChange={(e) => setDeployTransport(e.target.value.toUpperCase())} placeholder="e.g. S3DK900123" />
             </div>
           </div>
-          <button
-            type="button"
-            className="btn-primary"
-            style={{ marginTop: 14 }}
-            disabled={busy || !deployPackage || !deployTransport || !artifacts.length}
-            onClick={handleDeployApprove}
-          >
-            Approve Deployment & Execute ADT Lifecycle
-          </button>
+          <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={busy || !(deployPackage || depJournal?.package) || !(deployTransport || depJournal?.transport_request) || !artifacts.length}
+              onClick={handleDeployApprove}
+            >
+              Approve Deployment &amp; Execute ADT Lifecycle
+            </button>
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={testingConn || busy}
+              onClick={() => void refreshPreflight()}
+            >
+              {testingConn ? "Refreshing..." : "Refresh Deployment Readiness"}
+            </button>
+            {depJournal && (
+              <span style={{ fontSize: 12, color: "#64748B" }}>
+                Last Deployment Attempt: <strong>{depJournal.overall_status || "—"}</strong> ({formatLocalTimestamp(depJournal.updated_at || depJournal.created_at || depJournal.timestamp)})
+              </span>
+            )}
+          </div>
+
+          {artifacts.length > 0 && (
+            <div style={{ marginTop: 16, overflowX: "auto" }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>CDS Object</th>
+                    <th>Layer</th>
+                    <th>Creation</th>
+                    <th>Source Upload</th>
+                    <th>SAP Syntax</th>
+                    <th>Activation</th>
+                    <th>Source Verification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {artifacts.map((art) => {
+                    const journalRows = Array.isArray(depJournal?.objects)
+                      ? depJournal.objects
+                      : Array.isArray(depJournal?.entries)
+                        ? depJournal.entries
+                        : [];
+                    const entry = journalRows.find(
+                      (e: any) => String(e.object_name || "").toUpperCase() === String(art.object_name || "").toUpperCase()
+                    ) || null;
+                    const fallbackSt = entry?.dependency_status || entry?.status || "PENDING";
+                    return (
+                      <tr key={art.object_name}>
+                        <td><code>{art.object_name}</code></td>
+                        <td>{art.cds_layer}</td>
+                        <td><StatusBadge status={entry?.creation_status || fallbackSt} /></td>
+                        <td><StatusBadge status={entry?.source_upload_status || entry?.upload_status || fallbackSt} /></td>
+                        <td><StatusBadge status={entry?.syntax_check_status || fallbackSt} /></td>
+                        <td><StatusBadge status={entry?.activation_status || fallbackSt} /></td>
+                        <td><StatusBadge status={entry?.source_verification_status || (art.sap_verified ? "VERIFIED" : fallbackSt)} /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {depJournal && (
+            <details style={{ marginTop: 12 }}>
+              <summary style={{ cursor: "pointer", fontSize: 13, fontWeight: 500 }}>Technical Details (ADT Journal)</summary>
+              <pre style={{ background: "#f8fafc", padding: 10, borderRadius: 8, overflowX: "auto", fontSize: 12, marginTop: 8 }}>
+                {JSON.stringify(depJournal, null, 2)}
+              </pre>
+            </details>
+          )}
         </div>
       )}
 

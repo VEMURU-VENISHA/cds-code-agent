@@ -867,3 +867,51 @@ class ArchitecturePlanner:
                     if msg not in plan.blocking_reasons:
                         plan.blocking_reasons.append(msg)
         return plan
+
+    @staticmethod
+    def propagate_downstream_field_requirements(
+        plan: MultiLayerArchitecturePlan,
+    ) -> MultiLayerArchitecturePlan:
+        """Propagate required downstream dimensions/measures to upstream planned CDS objects."""
+        by_name = {o.object_name.upper(): o for o in plan.objects}
+        order = list(plan.topological_order or [o.object_name for o in plan.objects])
+        for obj_name in reversed(order):
+            child = by_name.get(obj_name.upper())
+            if not child:
+                continue
+            upstreams = [by_name[s.upper()] for s in child.source_objects if s.upper() in by_name]
+            if len(upstreams) != 1:
+                continue
+            up = upstreams[0]
+            if up.cds_layer.upper() == "BASIC":
+                continue
+            up_dim_aliases = {d.target_alias.upper() for d in (up.keys + up.dimensions)}
+            for d in child.dimensions:
+                if d.target_alias.upper() not in up_dim_aliases:
+                    up.dimensions.append(
+                        PlannedDimension(
+                            source_field=d.source_field or d.target_alias,
+                            target_alias=d.target_alias,
+                            data_type=d.data_type,
+                            is_key=False,
+                        )
+                    )
+                    up_dim_aliases.add(d.target_alias.upper())
+            up_meas_aliases = {m.target_alias.upper() for m in up.measures}
+            for m in child.measures:
+                is_calc = bool(m.is_calculated or m.expression or m.formula_id or (m.currency_reference or "").lower() == "displaycurrency")
+                if is_calc:
+                    continue
+                if m.target_alias.upper() not in up_meas_aliases:
+                    up.measures.append(
+                        PlannedMeasure(
+                            source_field=m.source_field or m.target_alias,
+                            target_alias=m.target_alias,
+                            data_type=m.data_type,
+                            currency_reference=m.currency_reference,
+                            quantity_reference=m.quantity_reference,
+                            aggregation_default=m.aggregation_default,
+                        )
+                    )
+                    up_meas_aliases.add(m.target_alias.upper())
+        return plan

@@ -1,0 +1,4 @@
+[
+  {"rule_id": "QUAN_REF_ANNOTATION", "description": "Every QUAN quantity field must reference a UNIT field via @Semantics.quantity.unitOfMeasure.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "UNIT_CONVERSION_SYNTAX", "description": "UNIT_CONVERSION converts quantities between units of the same physical dimension (T006/T006D).", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

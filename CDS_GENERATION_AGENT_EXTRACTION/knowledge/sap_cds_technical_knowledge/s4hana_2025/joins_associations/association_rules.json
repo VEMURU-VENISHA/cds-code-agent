@@ -1,0 +1,4 @@
+[
+  {"rule_id": "ASSOC_EXPOSURE", "description": "Associations exposed in Cube views must have valid ON conditions and must not cause to-many measure multiplication.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false},
+  {"rule_id": "CARDINALITY_TO_MANY_RISK", "description": "Unrestricted [0..*] / [1..*] associations must not be projected as single-valued dimensions on additive measures.", "source_evidence_ids": ["ev_tech_s4_2025"], "documentation_verified": true, "adt_verified": false}
+]

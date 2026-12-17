@@ -1,0 +1,11 @@
+{
+  "template_id": "tech_cube_view_entity_2025",
+  "entity_type": "DEFINE VIEW ENTITY",
+  "layer": "CUBE",
+  "release": "2025",
+  "code_skeleton": "@EndUserText.label: '<Label>'\n@VDM.viewType: #COMPOSITE\n@Analytics.dataCategory: #CUBE\n@AccessControl.authorizationCheck: #CHECK\n@Metadata.ignorePropagatedAnnotations: true\n@AbapCatalog.viewEnhancementCategory: [#NONE]\ndefine view entity <CubeName>\n  as select from <BasicView> as Source\n{\n  key Source.<KeyField>,\n      Source.<DimensionField>,\n      @Semantics.currencyCode: true\n      Source.<CurrencyField>,\n      @Aggregation.default: #SUM\n      @Semantics.amount.currencyCode: '<CurrencyField>'\n      Source.<AmountField>\n}",
+  "placeholders": ["<Label>", "<CubeName>", "<BasicView>", "<KeyField>", "<DimensionField>", "<CurrencyField>", "<AmountField>"],
+  "source_evidence_ids": ["ev_tech_s4_2025"],
+  "documentation_verified": true,
+  "adt_verified": false
+}

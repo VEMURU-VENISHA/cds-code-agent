@@ -558,6 +558,22 @@ class SAPADTClient:
             "uri": path,
         }
 
+    def get_ddls_source_etag(self, ddls_name: str) -> Optional[str]:
+        """Retrieve the ETag for a DDLS source (allows empty inactive shells; rejects HTML/XML)."""
+        path = f"/sap/bc/adt/ddic/ddl/sources/{ddls_name.strip().lower()}/source/main"
+        resp = self._get_with_406_negotiation(
+            path,
+            action=f"get DDLS source ETag ({ddls_name})",
+            accept_header="text/plain, */*",
+            allowed_fallbacks=["text/plain", "*/*"],
+        )
+        stripped = (resp.text or "").strip().lower()
+        if stripped.startswith("<!doctype html") or stripped.startswith("<html"):
+            raise ADTClientError(
+                f"DDL source ETag response for {ddls_name} returned HTML instead of ADT source."
+            )
+        return resp.headers.get("ETag")
+
     def get_ddic_element_info(self, entity_name: str) -> dict[str, dict[str, Any]]:
         """Retrieve read-only DDIC element metadata supporting ADT elementinfo XML shapes."""
         spec = self.registry.get("ddic_metadata")

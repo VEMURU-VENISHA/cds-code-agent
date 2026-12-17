@@ -1,0 +1,6 @@
+[
+  {"rule_id": "DEP_CURR_REF", "trigger": "@Semantics.amount.currencyCode", "requires": "Target currency field with @Semantics.currencyCode: true (abap.cuky)", "scope": "FIELD"},
+  {"rule_id": "DEP_UNIT_REF", "trigger": "@Semantics.quantity.unitOfMeasure", "requires": "Target unit field with @Semantics.unitOfMeasure: true (abap.unit)", "scope": "FIELD"},
+  {"rule_id": "DEP_DERIVATION_FILTER", "trigger": "@Consumption.derivation", "requires": "@Consumption.filter on the same element or parameter", "scope": "FIELD"},
+  {"rule_id": "DEP_ANALYTICAL_QUERY_AUTH", "trigger": "provider contract analytical_query", "requires": "@AccessControl.authorizationCheck: #NOT_ALLOWED", "scope": "VIEW_HEADER"}
+]
